@@ -186,11 +186,35 @@ git check-ignore -v Library/
 
 ---
 
-## 9. 关于 GitHub 访问
+## 9. 本机 GitHub 访问现状（已打通，2026-12-31 验证）
 
-这台电脑当前 **`github.com` 被解析到 `127.0.0.1`**，直接访问会"连接被拒绝"；而百度、Gitee、npm 镜像都正常。
+仓库已上线：**https://github.com/caicai-gao/mini-arena**
 
-也就是说：**不是 git 的问题，是网络出不去**。两条路：
+这台电脑 **`github.com` 仍被 DNS 解析到 `127.0.0.1`**，靠加速器接管本地端口才能出网。所以：
 
-- **A. 用 Gitee 保底**：`https://gitee.com` 国内直连，操作和 GitHub 几乎一样（第 5 节的命令只换地址）。
-- **B. 等能访问 GitHub 再推**：网络恢复后，第 5.2 节的两条命令直接跑通，仓库和提交都已经在本地准备好了。
+- 只要加速器开着，`git push` / `git pull` 正常；
+- 加速器关掉，git 会报"连接被拒绝"，网页也打不开——这不是仓库坏了。
+
+已经做过的三处配置（**别删，删了就得重配**）：
+
+| 配置 | 值 | 作用 |
+| --- | --- | --- |
+| `http.sslBackend` | `openssl` | 加速器会做 TLS 中间人，Windows 自带的 schannel 后端会报 `CRYPT_E_NO_REVOCATION_CHECK`，换成 openssl |
+| `http.sslCAInfo` | `C:/Users/你的用户名/Tools/git-ca-bundle.pem` | 把系统里 245 张根证书导出合并成 PEM，让 git 能验证加速器的证书（不是关掉校验） |
+| 凭据 | Windows 凭据管理器里的 `git:https://github.com` | 用户名 `caicai-gao` + 个人访问令牌，已存好，`push` 不用再输密码 |
+
+**注意**：浏览器 OAuth 那条路（`git-credential-manager` 弹"Connect to GitHub"）在本机会卡在换 token 那一步不动——已验证踩过坑。遇到再弹这个窗口，直接关掉，改走第 5.2 节说的 Personal Access Token 方式。
+
+### 日常只要这三条
+
+```powershell
+cd 'G:\Unity\游戏项目\My project'
+git add -A
+git commit -m "feat: 说明这次改了什么"
+git push
+```
+
+### 网络真出不去时的两条保底路
+
+- **换 Gitee**：`https://gitee.com` 国内直连，命令一样，只把 `origin` 地址换成 gitee 的。
+- **等网络恢复再推**：提交已经在本地了，网络一通 `git push` 就上去了，不会丢。
