@@ -1,0 +1,66 @@
+# ======================================================
+# 《迷你竞技场》MiniArena — Git 忽略规则
+# 原则：只提交源码与配置，不提交任何可再生成的产物
+# ======================================================
+
+# ---------- Unity 编辑器缓存 / 中间产物 ----------
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+[Bb]uild/
+[Bb]uilds/
+
+# ---------- Unity 自动生成的工程文件（每次打开工程会重建） ----------
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# ---------- 系统与 IDE ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vs/
+.idea/
+*.iml
+*.tmp
+
+# ---------- Java / Maven ----------
+server/target/
+target/
+*.class
+*.jar
+*.war
+*.log
+hs_err_pid*
+replay_pid*
+
+# ---------- Tuanjie AI (Codely) 本地缓存 ----------
+.codely-cli/
+.codely.packages/
+.agents/
+
+# ---------- 其他 ----------
+UpgradeLog.htm
+*.stackdump
+crashlytics-build.properties
+
+# ---------- 本地临时备份 ----------
+*.bak
+*.bak.meta
+*.orig
+*~
+
