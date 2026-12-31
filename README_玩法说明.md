@@ -9,7 +9,7 @@
 ## 一、30 秒上手
 
 1. 双击 `Build/MiniArena/启动服务端.bat`（会弹一个黑窗口，**别关**，它监听 8888 端口）
-2. 双击 `Build/MiniArena/MiniArena.exe`
+2. 双击 `Build/MiniArena/MiniArena.exe`（窗口标题就是 **迷你竞技场 MiniArena**）
 3. 主菜单点「**人机对战**」→ 直接进房，左上角「本局 03:00」的倒计时立刻开始走
 4. 满场找**金色圆球**（6 个固定点），`WASD` 走过去距 0.9 米内自动吃掉，左上「积分」+10
 5. 顺手用 `J` 轻击、`K` 旋风斩去打训练机：击杀 +20 分，还能抢走它一半金币分
@@ -318,6 +318,6 @@ Start-Process -FilePath $unity -ArgumentList $argLine -PassThru -WindowStyle Hid
 # 日志里出现 [Build] 成功 即完成（约 12 秒构建、40 秒含启动）
 ```
 
-产物在 `Build/MiniArena/`：`MiniArena.exe` + `MiniArena_Data` + `UnityPlayer.dll` + `启动服务端.bat` + 四份文档，约 **72.3 MB / 154 个文件**。
+产物在 `Build/MiniArena/`：`MiniArena.exe` + `MiniArena_Data` + `UnityPlayer.dll` + `启动服务端.bat` + 四份文档，约 **72.5 MB / 161 个文件**。
 
 > **增量打包的坑**：源码没变时 Unity 不会重写 `MiniArena.exe` 和 `Assembly-CSharp.dll`，时间戳看着还是旧的——这不代表没打包。要判断产物是不是最新，看日志的 `[Build] 成功`，或核对 `MiniArena_Data\Managed\Assembly-CSharp.dll` 与源码是否同步。想拿到干净时间戳，先删掉 `Build\MiniArena` 再打包。
