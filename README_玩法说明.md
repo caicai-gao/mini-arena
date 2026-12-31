@@ -8,6 +8,8 @@
 
 ## 一、30 秒上手
 
+> **只是想让别人玩一下？** 不用编译，去 [Releases](https://github.com/caicai-gao/mini-arena/releases/latest) 下 `MiniArena-Server-v1.0.zip`（自带 JRE）+ `MiniArena-Client-v1.0.zip`，解压后先跑服务端的 `启动服务端.bat`、再双击 `MiniArena.exe` 就行。下面是从源码/打包产物开始的路子。
+
 1. 双击 `Build/MiniArena/启动服务端.bat`（会弹一个黑窗口，**别关**，它监听 8888 端口）
 2. 双击 `Build/MiniArena/MiniArena.exe`（窗口标题就是 **迷你竞技场 MiniArena**）
 3. 主菜单点「**人机对战**」→ 直接进房，左上角「本局 03:00」的倒计时立刻开始走
