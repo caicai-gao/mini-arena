@@ -64,3 +64,9 @@ crashlytics-build.properties
 *.orig
 *~
 
+# ---------- 仅本地保留、不上传仓库的文档 ----------
+# 这三份留给评审自用，仓库首页只放玩法说明
+README_技术亮点.md
+README_核心价值.md
+README_内部笔记.md
+
