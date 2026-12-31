@@ -4,6 +4,21 @@
 
 个人独立开发，用于支撑游戏服务端 / Unity 客户端方向的展示。
 
+## 直接下载试玩（Windows，免安装、免装 JDK）
+
+不想编译？到 **[Releases](https://github.com/caicai-gao/mini-arena/releases/latest)** 下这两个包：
+
+| 包 | 大小 | 说明 |
+| --- | --- | --- |
+| `MiniArena-Server-v1.0.zip` | 20 MB | 服务端，自带精简 JRE 17，双击 `启动服务端.bat` 即可 |
+| `MiniArena-Client-v1.0.zip` | 28 MB | 客户端，双击 `MiniArena.exe` 即可 |
+
+1. 两个包都解压（放哪都行）
+2. 先双击服务端的 `启动服务端.bat`，看到 `游戏服务器已启动，监听端口 8888` 就别关
+3. 再双击客户端的 `MiniArena.exe` → 点「人机对战」直接进房开打，或「联机对战」两人打
+
+包里都带 `如何开始.txt` / `如何启动.txt`，键位、计分规则、双开联机步骤都写了。
+
 ![实机画面](screenshots/MainCamera_2026-12-30_17-11-27-051.png)
 
 ---
