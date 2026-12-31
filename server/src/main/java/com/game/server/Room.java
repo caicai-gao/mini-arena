@@ -22,8 +22,8 @@ public class Room {
 
     // playerId -> Session，保持成员与连接的对应关系，便于精准推送给房间内客户端
     private final Map<Long, Session> members = new ConcurrentHashMap<>();
-    // 房间内的 AI 训练机（每房 1 个，无 TCP 连接，由 ArenaWorld 的 tick 驱动）
-    private volatile Bot bot;
+    // 房间内的 AI 训练机（无 TCP 连接，由 ArenaWorld 的 tick 驱动；一房可多个，便于单人局也能打出连杀）
+    private final java.util.List<Bot> bots = new java.util.ArrayList<>();
 
     // ---- 第 22 轮：3 分钟计分赛每房间状态（仅 ArenaWorld 的 tick 线程读写） ----
     public static final long MATCH_DURATION_MS = 180000L; // 单局时长 3 分钟
@@ -95,8 +95,12 @@ public class Room {
     public long getOwnerId() { return ownerId; }
     public long getCreateTime() { return createTime; }
     public Map<Long, Session> getMembers() { return members; }
-    public Bot getBot() { return bot; }
-    public void setBot(Bot bot) { this.bot = bot; }
+    /** 房间内全部训练机（顺序即生成顺序） */
+    public java.util.List<Bot> bots() { return bots; }
+    /** 兼容旧调用：取第一个训练机，没有则返回 null */
+    public Bot getBot() { return bots.isEmpty() ? null : bots.get(0); }
+    public void addBot(Bot b) { bots.add(b); }
+    public void setBot(Bot b) { bots.clear(); if (b != null) bots.add(b); }
     public int size() { return members.size(); }
     public boolean isEmpty() { return members.isEmpty(); }
     public boolean isFull(int maxPlayers) { return members.size() >= maxPlayers; }

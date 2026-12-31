@@ -15,12 +15,15 @@ public class Bot {
     public static final long WINDUP_MS = 350L;            // 出招前 0.35 秒前摇（先播挥砍前摇再结算伤害）
     public static final int ATTACK_DAMAGE = 10;
     public static final long RESPAWN_DELAY_MS = 3000L;
+    /** 打完一轮后撤去捡金币的时长（hit-and-run）：避免多个训练机一直贴身把玩家按住打 */
+    public static final long RETREAT_MS = 2500L;
 
     public final long playerId;
     public final String roomId;
     public long lastAttackMs = -ATTACK_INTERVAL_MS; // 保证首次可立即攻击
     public long windupStartMs = -1L;                // 前摇开始时刻，-1 表示未在前摇
     public long windupTargetId = -1L;               // 前摇锁定的目标 playerId
+    public long retreatUntilMs = 0L;                // 后撤/捡金币阶段的截止时刻
 
     public Bot(long playerId, String roomId) {
         this.playerId = playerId;

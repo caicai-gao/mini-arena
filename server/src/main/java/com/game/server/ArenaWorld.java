@@ -78,6 +78,8 @@ public final class ArenaWorld {
     public static final long STREAK_WINDOW_MS = 2000L;                  // 连杀窗口 2 秒
     public static final int KILL_BASE_SCORE = 20;                       // 击杀基础分
     public static final String BOT_DISPLAY_NAME = "AI 训练机";          // 排行榜中 bot 的昵称
+    public static final int BOTS_PER_ROOM = 2;                          // 每房自动补的训练机数量（单人局也能打出连杀）
+    public static final float BOT_COIN_CHASE_RADIUS = 14f;              // bot 后撤去捡金币时，能追的最大距离（米）
 
     /**
      * 3 个占点能量柱（与客户端 Assets/Scripts/Battle/ArenaCaptureZones.cs 位置一致）：
@@ -177,15 +179,18 @@ public final class ArenaWorld {
 
     public static ArenaWorld getInstance() { return INSTANCE; }
 
-    /** 房间创建后自动补 1 个 AI 训练机（仅 tick 线程调用） */
+    /** 房间创建后自动补 AI 训练机（仅 tick 线程调用）。补到 BOTS_PER_ROOM 个：单人局也能连杀 */
     public void spawnBot(Room room) {
-        if (room == null || room.getBot() != null) return;
-        long botId = botIdGenerator.incrementAndGet();
-        Bot bot = new Bot(botId, room.getRoomId());
-        room.setBot(bot);
-        positions.put(botId, botSpawnState(botId));
-        combatState(botId); // 初始化满血存活、score=0 的战斗状态
-        System.out.println("[训练机] 房间 " + room.getRoomId() + " 生成 bot playerId=" + botId);
+        if (room == null) return;
+        while (room.bots().size() < BOTS_PER_ROOM) {
+            long botId = botIdGenerator.incrementAndGet();
+            Bot bot = new Bot(botId, room.getRoomId());
+            room.addBot(bot);
+            positions.put(botId, botSpawnState(botId));
+            combatState(botId); // 初始化满血存活、score=0 的战斗状态
+            System.out.println("[训练机] 房间 " + room.getRoomId() + " 生成 bot playerId=" + botId
+                    + "（本房第 " + room.bots().size() + " 个）");
+        }
     }
 
     /** 收到 MoveInputReq：保存方向；死亡玩家的输入直接忽略 */
@@ -261,13 +266,13 @@ public final class ArenaWorld {
                     members.add(session);
                 }
             }
-            Bot bot = room.getBot();
-            if (members.isEmpty() && bot == null) continue;
+            List<Bot> bots = room.bots();
+            if (members.isEmpty() && bots.isEmpty()) continue;
 
             // 本房间全部权威参战者 ID（真人 + bot）
             List<Long> participantIds = new ArrayList<>();
             for (Session session : members) participantIds.add(session.getPlayerId());
-            if (bot != null) participantIds.add(bot.playerId);
+            for (Bot b : bots) participantIds.add(b.playerId);
 
             // ---- 第 22 轮：比赛生命周期（房间有真人且 phase!=1 时开新局；无真人 phase 归 0） ----
             if (members.isEmpty()) {
@@ -281,7 +286,7 @@ public final class ArenaWorld {
             }
             // 时间到：结束本局、立即广播结算排行榜
             if (room.phase == 1 && nowMs >= room.matchEndMs) {
-                endRound(room, nowMs, members, bot);
+                endRound(room, nowMs, members, bots);
                 pushMatchState(room, nowMs, true); // 阶段切换立刻补发
             }
 
@@ -337,9 +342,9 @@ public final class ArenaWorld {
                     }
                 }
 
-                // 4. AI 训练机行为：朝最近存活真人移动 + 近身攻击
-                if (bot != null) {
-                    stepBot(nowMs, room, bot, participantIds);
+                // 4. AI 训练机行为：朝最近存活真人移动 + 近身攻击（一房可多个，逐个跑）
+                for (Bot b : bots) {
+                    stepBot(nowMs, room, b, participantIds);
                 }
 
                 // 4.5 第 22 轮：金币拾取与冷却重生
@@ -396,7 +401,7 @@ public final class ArenaWorld {
             combatState(pid).resetForNewRound();
             inputs.put(pid, new int[] { 0, 0 });
         }
-        if (room.getBot() != null) room.getBot().windupStartMs = -1L;
+        for (Bot b : room.bots()) b.windupStartMs = -1L;
         pendingHeavies.removeIf(h -> participantIds.contains(h.attackerId));
         broadcastToRoom(room, GameProto.Packet.newBuilder().setCoinSync(buildCoinSync(room)).build());
         System.out.println("[比赛] 房间 " + room.getRoomId() + " 第 " + room.roundIndex
@@ -404,7 +409,7 @@ public final class ArenaWorld {
     }
 
     /** 结束本局：phase=2、记录结算时刻、立即广播按总积分排序的 MatchResultEvent */
-    private void endRound(Room room, long nowMs, List<Session> members, Bot bot) {
+    private void endRound(Room room, long nowMs, List<Session> members, List<Bot> bots) {
         room.endRound(nowMs);
         List<GameProto.ScoreEntry> entries = new ArrayList<>();
         for (Session s : members) {
@@ -414,9 +419,11 @@ public final class ArenaWorld {
                     ? ("玩家" + pid) : s.getAccount();
             entries.add(buildScoreEntry(pid, name, cs, false));
         }
-        if (bot != null) {
-            entries.add(buildScoreEntry(bot.playerId, BOT_DISPLAY_NAME,
-                    combatState(bot.playerId), true));
+        int bi = 1;
+        for (Bot b : bots) {
+            String botName = bots.size() > 1 ? (BOT_DISPLAY_NAME + " " + bi) : BOT_DISPLAY_NAME;
+            entries.add(buildScoreEntry(b.playerId, botName, combatState(b.playerId), true));
+            bi++;
         }
         // 排序：total_score 降序，同分 kills 降序，再 deaths 升序
         Collections.sort(entries, new Comparator<GameProto.ScoreEntry>() {
@@ -554,7 +561,10 @@ public final class ArenaWorld {
 
     /** 判断某 playerId 是否是房间里的 bot */
     private static boolean isBot(Room room, long playerId) {
-        return room.getBot() != null && room.getBot().playerId == playerId;
+        for (Bot b : room.bots()) {
+            if (b.playerId == playerId) return true;
+        }
+        return false;
     }
 
     /** AI 训练机：朝最近存活真人移动（速度 4.0，走碰撞），距离 <=1.8 每 1.3 秒造成 10 伤害，出招前 0.35 秒前摇 */
@@ -579,6 +589,7 @@ public final class ArenaWorld {
                 if (ts != null && ts.alive) {
                     applyDamage(nowMs, room, participantIds, bot.playerId, target, Bot.ATTACK_DAMAGE);
                 }
+                bot.retreatUntilMs = nowMs + Bot.RETREAT_MS; // 打完一轮先撤：去捡金币或拉开距离
             }
             return;
         }
@@ -604,6 +615,32 @@ public final class ArenaWorld {
             return;
         }
 
+        // 后撤期（hit-and-run）：优先跑向最近刷出的金币，把金币变成自己的分；
+        // 附近没金币就朝远离玩家方向拉开。作用：① bot 也有金币分可被抢 ② 两个 bot 不会一起贴身把玩家按住打
+        if (nowMs < bot.retreatUntilMs) {
+            float[] dest = pickBotCoinTarget(room, bot, bp);
+            if (dest == null && targetId >= 0) {
+                float[] tp0 = positions.get(targetId);
+                if (tp0 != null) dest = new float[] { bp[0] * 2f - tp0[0], bp[1] * 2f - tp0[1] };
+            }
+            if (dest != null) {
+                float rdx = dest[0] - bp[0];
+                float rdy = dest[1] - bp[1];
+                float rdist = (float) Math.sqrt(rdx * rdx + rdy * rdy);
+                bp[2] = (float) Math.atan2(rdy, rdx);
+                if (rdist > 0.4f) {
+                    int rmx = Math.abs(rdx) > 0.15f ? (rdx > 0 ? 1 : -1) : 0;
+                    int rmy = Math.abs(rdy) > 0.15f ? (rdy > 0 ? 1 : -1) : 0;
+                    inputs.put(bot.playerId, new int[] { rmx, rmy });
+                } else {
+                    inputs.put(bot.playerId, new int[] { 0, 0 });
+                }
+            } else {
+                inputs.put(bot.playerId, new int[] { 0, 0 });
+            }
+            return;
+        }
+
         float[] tp = positions.get(targetId);
         float dx = tp[0] - bp[0];
         float dy = tp[1] - bp[1];
@@ -625,6 +662,26 @@ public final class ArenaWorld {
             bot.windupTargetId = targetId;
             broadcastBotWindup(room, bot.playerId, bp[0], bp[1], bp[2]);
         }
+    }
+
+    /** 给 bot 挑一个金币点：按 botId 错开起点避免两个 bot 抢同一枚，只挑当前刷出且在追逐半径内的最近一枚 */
+    private static float[] pickBotCoinTarget(Room room, Bot bot, float[] bp) {
+        List<Room.CoinSpot> coinList = room.coins();
+        int n = coinList.size();
+        if (n == 0) return null;
+        int start = (int) Math.floorMod(bot.playerId, (long) n);
+        float[] best = null;
+        float bestD = Float.MAX_VALUE;
+        for (int i = 0; i < n; i++) {
+            Room.CoinSpot c = coinList.get((start + i) % n);
+            if (!c.active) continue;
+            float d = (float) Math.sqrt((c.x - bp[0]) * (c.x - bp[0]) + (c.y - bp[1]) * (c.y - bp[1]));
+            if (d <= BOT_COIN_CHASE_RADIUS && d < bestD) {
+                bestD = d;
+                best = new float[] { c.x, c.y };
+            }
+        }
+        return best;
     }
 
     /** 广播训练机挥砍前摇（复用 SkillEvent：hit_count=-4 表示前摇，x/y=bot 坐标，radius=持续秒数） */

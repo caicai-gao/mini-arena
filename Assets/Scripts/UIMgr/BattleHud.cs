@@ -153,7 +153,18 @@ namespace Game.UIMgr
             matchRemainMs = ev.RemainMs;
             matchRoundIndex = ev.RoundIndex;
             // 收到 phase=1 的新一局：自动隐藏上一局排行榜面板
-            if (ev.Phase == 1 && resultRoot != null) resultRoot.SetActive(false);
+            if (ev.Phase == 1)
+            {
+                if (resultRoot != null) resultRoot.SetActive(false);
+                // 第 25 轮：新一局必须解冻输入与战场表现，否则上一局结算冻结的输入会一直卡住（WASD 不动）
+                if (combat != null) combat.RestartRound();
+                else
+                {
+                    var pi0 = GetComponent<PlayerInput>();
+                    if (pi0 != null) pi0.SetPaused(false);
+                    BattleFreeze.Set(false);
+                }
+            }
         }
 
         private void HandleStreakEvent(Game.Protocol.StreakEvent ev)
@@ -210,6 +221,10 @@ namespace Game.UIMgr
             resultBody.rectTransform.sizeDelta = new Vector2(620f, 180f);
             resultBody.rectTransform.anchoredPosition = new Vector2(0f, -10f);
             resultRoot.SetActive(true);
+            // 第 25 轮：结算期间定格战场（画面停住、连人机动作也不推进）+ 冻结输入，下一局 phase=1 自动解冻
+            BattleFreeze.Set(true);
+            var piNow = GetComponent<PlayerInput>();
+            if (piNow != null) piNow.SetPaused(true);
             Debug.Log($"[排行榜] 第 {ev.RoundIndex} 局 champion={ev.ChampionId} rows={rows}");
         }
 

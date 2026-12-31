@@ -630,22 +630,11 @@ namespace Game.Battle
             if (ev.VictimId == localPlayerId)
             {
                 LocalDeaths++;
-                // 死亡不弹结算，正常复活；仅累计死亡达到 3 次判失败弹结算
-                if (LocalDeaths >= LoseDeathThreshold)
-                {
-                    ScheduleResult(false);
-                }
-                else
-                {
-                    CenterBanner = "复活中…";
-                    centerBannerTimer = 1.2f;
-                }
+                // 第 25 轮：3 分钟计分赛里死亡不再判负，由服务端 2.5 秒后复活，这里只播报一下
+                CenterBanner = "复活中…";
+                centerBannerTimer = 1.2f;
             }
-            else if (ev.KillerId == localPlayerId && ev.VictimId >= 90000)
-            {
-                // 击杀训练机判胜利，先播击杀播报，1.6 秒后弹结算
-                ScheduleResult(true);
-            }
+            // 第 25 轮：击杀训练机也不再本地判胜利，胜负/冠军完全交给服务端的 MatchResultEvent
         }
 
         /// <summary>
