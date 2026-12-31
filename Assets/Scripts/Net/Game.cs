@@ -24,7 +24,7 @@ namespace Game.Protocol {
     static GameReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "CgpnYW1lLnByb3RvEgRnYW1lIt8HCgZQYWNrZXQSLAoOaGVhcnRfYmVhdF9y",
+            "CgpnYW1lLnByb3RvEgRnYW1lIskJCgZQYWNrZXQSLAoOaGVhcnRfYmVhdF9y",
             "ZXEYASABKAsyEi5nYW1lLkhlYXJ0QmVhdFJlcUgAEiwKDmhlYXJ0X2JlYXRf",
             "cnNwGAIgASgLMhIuZ2FtZS5IZWFydEJlYXRSc3BIABIjCglsb2dpbl9yZXEY",
             "AyABKAsyDi5nYW1lLkxvZ2luUmVxSAASIwoJbG9naW5fcnNwGAQgASgLMg4u",
@@ -46,49 +46,73 @@ namespace Game.Protocol {
             "Cg5jb29sZG93bl9ldmVudBgTIAEoCzITLmdhbWUuQ29vbGRvd25FdmVudEgA",
             "EjAKEGNsYXNzX3NlbGVjdF9yZXEYFCABKAsyFC5nYW1lLkNsYXNzU2VsZWN0",
             "UmVxSAASNAoSY2xhc3Nfc2VsZWN0X2V2ZW50GBUgASgLMhYuZ2FtZS5DbGFz",
-            "c1NlbGVjdEV2ZW50SABCBgoEYm9keSIjCgxIZWFydEJlYXRSZXESEwoLY2xp",
-            "ZW50X3RpbWUYASABKAMiOAoMSGVhcnRCZWF0UnNwEhMKC2NsaWVudF90aW1l",
-            "GAEgASgDEhMKC3NlcnZlcl90aW1lGAIgASgDIi0KCExvZ2luUmVxEg8KB2Fj",
-            "Y291bnQYASABKAkSEAoIcGFzc3dvcmQYAiABKAkiPAoITG9naW5Sc3ASDAoE",
-            "Y29kZRgBIAEoBRIPCgdtZXNzYWdlGAIgASgJEhEKCXBsYXllcl9pZBgDIAEo",
-            "AyJXCgpSb29tUGxheWVyEhEKCXBsYXllcl9pZBgBIAEoAxITCgtwbGF5ZXJf",
-            "bmFtZRgCIAEoCRIPCgdpc19ob3N0GAMgASgIEhAKCGlzX3JlYWR5GAQgASgI",
-            "IiIKDUNyZWF0ZVJvb21SZXESEQoJcm9vbV9uYW1lGAEgASgJIlEKDUNyZWF0",
-            "ZVJvb21Sc3ASDAoEY29kZRgBIAEoBRIPCgdtZXNzYWdlGAIgASgJEg8KB3Jv",
-            "b21faWQYAyABKAkSEAoIb3duZXJfaWQYBCABKAMiHgoLSm9pblJvb21SZXES",
-            "DwoHcm9vbV9pZBgBIAEoCSJlChdSb29tUGxheWVyTGlzdEJyb2FkY2FzdBIP",
-            "Cgdyb29tX2lkGAEgASgJEhYKDmhvc3RfcGxheWVyX2lkGAIgASgDEiEKB3Bs",
-            "YXllcnMYAyADKAsyEC5nYW1lLlJvb21QbGF5ZXIiLgoMTW92ZUlucHV0UmVx",
-            "Eg4KBm1vdmVfeBgBIAEoBRIOCgZtb3ZlX3kYAiABKAUirgEKC1BsYXllclN0",
-            "YXRlEhEKCXBsYXllcl9pZBgBIAEoAxINCgVwb3NfeBgCIAEoAhINCgVwb3Nf",
-            "eRgDIAEoAhIOCgZmYWNpbmcYBCABKAISCgoCaHAYBSABKAUSDgoGbWF4X2hw",
-            "GAYgASgFEg0KBWFsaXZlGAcgASgIEg0KBXNjb3JlGAggASgFEhIKCmJ1ZmZf",
-            "ZmxhZ3MYCSABKAUSEAoIY2xhc3NfaWQYCiABKAUiUQoXUGxheWVyUG9zaXRp",
-            "b25Ccm9hZGNhc3QSIQoGc3RhdGVzGAEgAygLMhEuZ2FtZS5QbGF5ZXJTdGF0",
-            "ZRITCgtzZXJ2ZXJfdGltZRgCIAEoAyJDCglBdHRhY2tSZXESEQoJcGxheWVy",
-            "X2lkGAEgASgFEg4KBmZhY2luZxgCIAEoAhITCgthdHRhY2tfdHlwZRgDIAEo",
-            "BSJYCgtEYW1hZ2VFdmVudBIRCgl0YXJnZXRfaWQYASABKAUSEwoLYXR0YWNr",
-            "ZXJfaWQYAiABKAUSDgoGZGFtYWdlGAMgASgFEhEKCXJlbWFpbl9ocBgEIAEo",
-            "BSIxCglLaWxsRXZlbnQSEQoJa2lsbGVyX2lkGAEgASgFEhEKCXZpY3RpbV9p",
-            "ZBgCIAEoBSIfCgpSZXNwYXduUmVxEhEKCXBsYXllcl9pZBgBIAEoBSJLCgxS",
-            "ZXNwYXduRXZlbnQSEQoJcGxheWVyX2lkGAEgASgFEg0KBXBvc194GAIgASgC",
-            "Eg0KBXBvc195GAMgASgCEgoKAmhwGAQgASgFIkcKDlpvbmVDbGFpbUV2ZW50",
-            "EhEKCXBsYXllcl9pZBgBIAEoBRIPCgd6b25lX2lkGAIgASgFEhEKCWJ1ZmZf",
-            "dHlwZRgDIAEoBSI/CghTa2lsbFJlcRIRCglwbGF5ZXJfaWQYASABKAUSEAoI",
-            "c2tpbGxfaWQYAiABKAUSDgoGZmFjaW5nGAMgASgCInoKClNraWxsRXZlbnQS",
-            "EQoJY2FzdGVyX2lkGAEgASgFEhAKCHNraWxsX2lkGAIgASgFEgkKAXgYAyAB",
-            "KAISCQoBeRgEIAEoAhIOCgZyYWRpdXMYBSABKAISDgoGZGFtYWdlGAYgASgF",
-            "EhEKCWhpdF9jb3VudBgHIAEoBSJKCg1Db29sZG93bkV2ZW50EhEKCXBsYXll",
-            "cl9pZBgBIAEoBRITCgthdHRhY2tfdHlwZRgCIAEoBRIRCglyZW1haW5fbXMY",
-            "AyABKAUiNQoOQ2xhc3NTZWxlY3RSZXESEQoJcGxheWVyX2lkGAEgASgFEhAK",
-            "CGNsYXNzX2lkGAIgASgFIkcKEENsYXNzU2VsZWN0RXZlbnQSEQoJcGxheWVy",
-            "X2lkGAEgASgFEhAKCGNsYXNzX2lkGAIgASgFEg4KBm1heF9ocBgDIAEoBUIw",
+            "c1NlbGVjdEV2ZW50SAASIwoJY29pbl9zeW5jGBYgASgLMg4uZ2FtZS5Db2lu",
+            "U3luY0gAEi4KD2NvaW5fcGlja19ldmVudBgXIAEoCzITLmdhbWUuQ29pblBp",
+            "Y2tFdmVudEgAEjIKEW1hdGNoX3N0YXRlX2V2ZW50GBggASgLMhUuZ2FtZS5N",
+            "YXRjaFN0YXRlRXZlbnRIABI0ChJtYXRjaF9yZXN1bHRfZXZlbnQYGSABKAsy",
+            "Fi5nYW1lLk1hdGNoUmVzdWx0RXZlbnRIABIpCgxzdHJlYWtfZXZlbnQYGiAB",
+            "KAsyES5nYW1lLlN0cmVha0V2ZW50SABCBgoEYm9keSIjCgxIZWFydEJlYXRS",
+            "ZXESEwoLY2xpZW50X3RpbWUYASABKAMiOAoMSGVhcnRCZWF0UnNwEhMKC2Ns",
+            "aWVudF90aW1lGAEgASgDEhMKC3NlcnZlcl90aW1lGAIgASgDIi0KCExvZ2lu",
+            "UmVxEg8KB2FjY291bnQYASABKAkSEAoIcGFzc3dvcmQYAiABKAkiPAoITG9n",
+            "aW5Sc3ASDAoEY29kZRgBIAEoBRIPCgdtZXNzYWdlGAIgASgJEhEKCXBsYXll",
+            "cl9pZBgDIAEoAyJXCgpSb29tUGxheWVyEhEKCXBsYXllcl9pZBgBIAEoAxIT",
+            "CgtwbGF5ZXJfbmFtZRgCIAEoCRIPCgdpc19ob3N0GAMgASgIEhAKCGlzX3Jl",
+            "YWR5GAQgASgIIiIKDUNyZWF0ZVJvb21SZXESEQoJcm9vbV9uYW1lGAEgASgJ",
+            "IlEKDUNyZWF0ZVJvb21Sc3ASDAoEY29kZRgBIAEoBRIPCgdtZXNzYWdlGAIg",
+            "ASgJEg8KB3Jvb21faWQYAyABKAkSEAoIb3duZXJfaWQYBCABKAMiHgoLSm9p",
+            "blJvb21SZXESDwoHcm9vbV9pZBgBIAEoCSJlChdSb29tUGxheWVyTGlzdEJy",
+            "b2FkY2FzdBIPCgdyb29tX2lkGAEgASgJEhYKDmhvc3RfcGxheWVyX2lkGAIg",
+            "ASgDEiEKB3BsYXllcnMYAyADKAsyEC5nYW1lLlJvb21QbGF5ZXIiLgoMTW92",
+            "ZUlucHV0UmVxEg4KBm1vdmVfeBgBIAEoBRIOCgZtb3ZlX3kYAiABKAUimgIK",
+            "C1BsYXllclN0YXRlEhEKCXBsYXllcl9pZBgBIAEoAxINCgVwb3NfeBgCIAEo",
+            "AhINCgVwb3NfeRgDIAEoAhIOCgZmYWNpbmcYBCABKAISCgoCaHAYBSABKAUS",
+            "DgoGbWF4X2hwGAYgASgFEg0KBWFsaXZlGAcgASgIEg0KBXNjb3JlGAggASgF",
+            "EhIKCmJ1ZmZfZmxhZ3MYCSABKAUSEAoIY2xhc3NfaWQYCiABKAUSEwoLdG90",
+            "YWxfc2NvcmUYCyABKAUSEgoKY29pbl9zY29yZRgMIAEoBRISCgpraWxsX3Nj",
+            "b3JlGA0gASgFEg0KBWtpbGxzGA4gASgFEg4KBmRlYXRocxgPIAEoBRIOCgZz",
+            "dHJlYWsYECABKAUiUQoXUGxheWVyUG9zaXRpb25Ccm9hZGNhc3QSIQoGc3Rh",
+            "dGVzGAEgAygLMhEuZ2FtZS5QbGF5ZXJTdGF0ZRITCgtzZXJ2ZXJfdGltZRgC",
+            "IAEoAyJDCglBdHRhY2tSZXESEQoJcGxheWVyX2lkGAEgASgFEg4KBmZhY2lu",
+            "ZxgCIAEoAhITCgthdHRhY2tfdHlwZRgDIAEoBSJYCgtEYW1hZ2VFdmVudBIR",
+            "Cgl0YXJnZXRfaWQYASABKAUSEwoLYXR0YWNrZXJfaWQYAiABKAUSDgoGZGFt",
+            "YWdlGAMgASgFEhEKCXJlbWFpbl9ocBgEIAEoBSIxCglLaWxsRXZlbnQSEQoJ",
+            "a2lsbGVyX2lkGAEgASgFEhEKCXZpY3RpbV9pZBgCIAEoBSIfCgpSZXNwYXdu",
+            "UmVxEhEKCXBsYXllcl9pZBgBIAEoBSJLCgxSZXNwYXduRXZlbnQSEQoJcGxh",
+            "eWVyX2lkGAEgASgFEg0KBXBvc194GAIgASgCEg0KBXBvc195GAMgASgCEgoK",
+            "AmhwGAQgASgFIkcKDlpvbmVDbGFpbUV2ZW50EhEKCXBsYXllcl9pZBgBIAEo",
+            "BRIPCgd6b25lX2lkGAIgASgFEhEKCWJ1ZmZfdHlwZRgDIAEoBSI/CghTa2ls",
+            "bFJlcRIRCglwbGF5ZXJfaWQYASABKAUSEAoIc2tpbGxfaWQYAiABKAUSDgoG",
+            "ZmFjaW5nGAMgASgCInoKClNraWxsRXZlbnQSEQoJY2FzdGVyX2lkGAEgASgF",
+            "EhAKCHNraWxsX2lkGAIgASgFEgkKAXgYAyABKAISCQoBeRgEIAEoAhIOCgZy",
+            "YWRpdXMYBSABKAISDgoGZGFtYWdlGAYgASgFEhEKCWhpdF9jb3VudBgHIAEo",
+            "BSJKCg1Db29sZG93bkV2ZW50EhEKCXBsYXllcl9pZBgBIAEoBRITCgthdHRh",
+            "Y2tfdHlwZRgCIAEoBRIRCglyZW1haW5fbXMYAyABKAUiNQoOQ2xhc3NTZWxl",
+            "Y3RSZXESEQoJcGxheWVyX2lkGAEgASgFEhAKCGNsYXNzX2lkGAIgASgFIkcK",
+            "EENsYXNzU2VsZWN0RXZlbnQSEQoJcGxheWVyX2lkGAEgASgFEhAKCGNsYXNz",
+            "X2lkGAIgASgFEg4KBm1heF9ocBgDIAEoBSJFCgRDb2luEg8KB2NvaW5faWQY",
+            "ASABKAUSDQoFcG9zX3gYAiABKAISDQoFcG9zX3kYAyABKAISDgoGYWN0aXZl",
+            "GAQgASgIIk0KCENvaW5TeW5jEhkKBWNvaW5zGAEgAygLMgouZ2FtZS5Db2lu",
+            "EhIKCnJlc3Bhd25fbXMYAiABKAUSEgoKcGlja19zY29yZRgDIAEoBSJ6Cg1D",
+            "b2luUGlja0V2ZW50Eg8KB2NvaW5faWQYASABKAUSEQoJcGxheWVyX2lkGAIg",
+            "ASgDEhIKCmdhaW5fc2NvcmUYAyABKAUSDQoFcG9zX3gYBCABKAISDQoFcG9z",
+            "X3kYBSABKAISEwoLdG90YWxfc2NvcmUYBiABKAUiSAoPTWF0Y2hTdGF0ZUV2",
+            "ZW50Eg0KBXBoYXNlGAEgASgFEhEKCXJlbWFpbl9tcxgCIAEoBRITCgtyb3Vu",
+            "ZF9pbmRleBgDIAEoBSLHAQoKU2NvcmVFbnRyeRIRCglwbGF5ZXJfaWQYASAB",
+            "KAMSEwoLcGxheWVyX25hbWUYAiABKAkSEwoLdG90YWxfc2NvcmUYAyABKAUS",
+            "EgoKY29pbl9zY29yZRgEIAEoBRISCgpraWxsX3Njb3JlGAUgASgFEg0KBWtp",
+            "bGxzGAYgASgFEg4KBmRlYXRocxgHIAEoBRIQCghjbGFzc19pZBgIIAEoBRIT",
+            "Cgtpc19jaGFtcGlvbhgJIAEoCBIOCgZpc19ib3QYCiABKAgiXwoQTWF0Y2hS",
+            "ZXN1bHRFdmVudBIhCgdlbnRyaWVzGAEgAygLMhAuZ2FtZS5TY29yZUVudHJ5",
+            "EhMKC2NoYW1waW9uX2lkGAIgASgDEhMKC3JvdW5kX2luZGV4GAMgASgFIlkK",
+            "C1N0cmVha0V2ZW50EhEKCXBsYXllcl9pZBgBIAEoAxIOCgZzdHJlYWsYAiAB",
+            "KAUSEgoKbXVsdGlwbGllchgDIAEoBRITCgtib251c19zY29yZRgEIAEoBUIw",
             "ChFjb20uZ2FtZS5wcm90b2NvbEIJR2FtZVByb3RvUACqAg1HYW1lLlByb3Rv",
             "Y29sYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.Packet), global::Game.Protocol.Packet.Parser, new[]{ "HeartBeatReq", "HeartBeatRsp", "LoginReq", "LoginRsp", "CreateRoomReq", "CreateRoomRsp", "JoinRoomReq", "RoomPlayerListBroadcast", "MoveInputReq", "PlayerPositionBroadcast", "AttackReq", "DamageEvent", "KillEvent", "RespawnReq", "RespawnEvent", "ZoneClaimEvent", "SkillReq", "SkillEvent", "CooldownEvent", "ClassSelectReq", "ClassSelectEvent" }, new[]{ "Body" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.Packet), global::Game.Protocol.Packet.Parser, new[]{ "HeartBeatReq", "HeartBeatRsp", "LoginReq", "LoginRsp", "CreateRoomReq", "CreateRoomRsp", "JoinRoomReq", "RoomPlayerListBroadcast", "MoveInputReq", "PlayerPositionBroadcast", "AttackReq", "DamageEvent", "KillEvent", "RespawnReq", "RespawnEvent", "ZoneClaimEvent", "SkillReq", "SkillEvent", "CooldownEvent", "ClassSelectReq", "ClassSelectEvent", "CoinSync", "CoinPickEvent", "MatchStateEvent", "MatchResultEvent", "StreakEvent" }, new[]{ "Body" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.HeartBeatReq), global::Game.Protocol.HeartBeatReq.Parser, new[]{ "ClientTime" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.HeartBeatRsp), global::Game.Protocol.HeartBeatRsp.Parser, new[]{ "ClientTime", "ServerTime" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.LoginReq), global::Game.Protocol.LoginReq.Parser, new[]{ "Account", "Password" }, null, null, null, null),
@@ -99,7 +123,7 @@ namespace Game.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.JoinRoomReq), global::Game.Protocol.JoinRoomReq.Parser, new[]{ "RoomId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.RoomPlayerListBroadcast), global::Game.Protocol.RoomPlayerListBroadcast.Parser, new[]{ "RoomId", "HostPlayerId", "Players" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.MoveInputReq), global::Game.Protocol.MoveInputReq.Parser, new[]{ "MoveX", "MoveY" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.PlayerState), global::Game.Protocol.PlayerState.Parser, new[]{ "PlayerId", "PosX", "PosY", "Facing", "Hp", "MaxHp", "Alive", "Score", "BuffFlags", "ClassId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.PlayerState), global::Game.Protocol.PlayerState.Parser, new[]{ "PlayerId", "PosX", "PosY", "Facing", "Hp", "MaxHp", "Alive", "Score", "BuffFlags", "ClassId", "TotalScore", "CoinScore", "KillScore", "Kills", "Deaths", "Streak" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.PlayerPositionBroadcast), global::Game.Protocol.PlayerPositionBroadcast.Parser, new[]{ "States", "ServerTime" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.AttackReq), global::Game.Protocol.AttackReq.Parser, new[]{ "PlayerId", "Facing", "AttackType" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.DamageEvent), global::Game.Protocol.DamageEvent.Parser, new[]{ "TargetId", "AttackerId", "Damage", "RemainHp" }, null, null, null, null),
@@ -111,7 +135,14 @@ namespace Game.Protocol {
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.SkillEvent), global::Game.Protocol.SkillEvent.Parser, new[]{ "CasterId", "SkillId", "X", "Y", "Radius", "Damage", "HitCount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.CooldownEvent), global::Game.Protocol.CooldownEvent.Parser, new[]{ "PlayerId", "AttackType", "RemainMs" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.ClassSelectReq), global::Game.Protocol.ClassSelectReq.Parser, new[]{ "PlayerId", "ClassId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.ClassSelectEvent), global::Game.Protocol.ClassSelectEvent.Parser, new[]{ "PlayerId", "ClassId", "MaxHp" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.ClassSelectEvent), global::Game.Protocol.ClassSelectEvent.Parser, new[]{ "PlayerId", "ClassId", "MaxHp" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.Coin), global::Game.Protocol.Coin.Parser, new[]{ "CoinId", "PosX", "PosY", "Active" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.CoinSync), global::Game.Protocol.CoinSync.Parser, new[]{ "Coins", "RespawnMs", "PickScore" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.CoinPickEvent), global::Game.Protocol.CoinPickEvent.Parser, new[]{ "CoinId", "PlayerId", "GainScore", "PosX", "PosY", "TotalScore" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.MatchStateEvent), global::Game.Protocol.MatchStateEvent.Parser, new[]{ "Phase", "RemainMs", "RoundIndex" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.ScoreEntry), global::Game.Protocol.ScoreEntry.Parser, new[]{ "PlayerId", "PlayerName", "TotalScore", "CoinScore", "KillScore", "Kills", "Deaths", "ClassId", "IsChampion", "IsBot" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.MatchResultEvent), global::Game.Protocol.MatchResultEvent.Parser, new[]{ "Entries", "ChampionId", "RoundIndex" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Game.Protocol.StreakEvent), global::Game.Protocol.StreakEvent.Parser, new[]{ "PlayerId", "Streak", "Multiplier", "BonusScore" }, null, null, null, null)
           }));
     }
     #endregion
@@ -222,6 +253,21 @@ namespace Game.Protocol {
           break;
         case BodyOneofCase.ClassSelectEvent:
           ClassSelectEvent = other.ClassSelectEvent.Clone();
+          break;
+        case BodyOneofCase.CoinSync:
+          CoinSync = other.CoinSync.Clone();
+          break;
+        case BodyOneofCase.CoinPickEvent:
+          CoinPickEvent = other.CoinPickEvent.Clone();
+          break;
+        case BodyOneofCase.MatchStateEvent:
+          MatchStateEvent = other.MatchStateEvent.Clone();
+          break;
+        case BodyOneofCase.MatchResultEvent:
+          MatchResultEvent = other.MatchResultEvent.Clone();
+          break;
+        case BodyOneofCase.StreakEvent:
+          StreakEvent = other.StreakEvent.Clone();
           break;
       }
 
@@ -549,6 +595,81 @@ namespace Game.Protocol {
       }
     }
 
+    /// <summary>Field number for the "coin_sync" field.</summary>
+    public const int CoinSyncFieldNumber = 22;
+    /// <summary>
+    /// ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Game.Protocol.CoinSync CoinSync {
+      get { return bodyCase_ == BodyOneofCase.CoinSync ? (global::Game.Protocol.CoinSync) body_ : null; }
+      set {
+        body_ = value;
+        bodyCase_ = value == null ? BodyOneofCase.None : BodyOneofCase.CoinSync;
+      }
+    }
+
+    /// <summary>Field number for the "coin_pick_event" field.</summary>
+    public const int CoinPickEventFieldNumber = 23;
+    /// <summary>
+    /// 金币被拾取：服务端 -> 房间内所有客户端
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Game.Protocol.CoinPickEvent CoinPickEvent {
+      get { return bodyCase_ == BodyOneofCase.CoinPickEvent ? (global::Game.Protocol.CoinPickEvent) body_ : null; }
+      set {
+        body_ = value;
+        bodyCase_ = value == null ? BodyOneofCase.None : BodyOneofCase.CoinPickEvent;
+      }
+    }
+
+    /// <summary>Field number for the "match_state_event" field.</summary>
+    public const int MatchStateEventFieldNumber = 24;
+    /// <summary>
+    /// 本局状态与倒计时：服务端 -> 房间内所有客户端
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Game.Protocol.MatchStateEvent MatchStateEvent {
+      get { return bodyCase_ == BodyOneofCase.MatchStateEvent ? (global::Game.Protocol.MatchStateEvent) body_ : null; }
+      set {
+        body_ = value;
+        bodyCase_ = value == null ? BodyOneofCase.None : BodyOneofCase.MatchStateEvent;
+      }
+    }
+
+    /// <summary>Field number for the "match_result_event" field.</summary>
+    public const int MatchResultEventFieldNumber = 25;
+    /// <summary>
+    /// 本局结算排行榜：服务端 -> 房间内所有客户端
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Game.Protocol.MatchResultEvent MatchResultEvent {
+      get { return bodyCase_ == BodyOneofCase.MatchResultEvent ? (global::Game.Protocol.MatchResultEvent) body_ : null; }
+      set {
+        body_ = value;
+        bodyCase_ = value == null ? BodyOneofCase.None : BodyOneofCase.MatchResultEvent;
+      }
+    }
+
+    /// <summary>Field number for the "streak_event" field.</summary>
+    public const int StreakEventFieldNumber = 26;
+    /// <summary>
+    /// 连杀播报：服务端 -> 房间内所有客户端
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Game.Protocol.StreakEvent StreakEvent {
+      get { return bodyCase_ == BodyOneofCase.StreakEvent ? (global::Game.Protocol.StreakEvent) body_ : null; }
+      set {
+        body_ = value;
+        bodyCase_ = value == null ? BodyOneofCase.None : BodyOneofCase.StreakEvent;
+      }
+    }
+
     private object body_;
     /// <summary>Enum of possible cases for the "body" oneof.</summary>
     public enum BodyOneofCase {
@@ -574,6 +695,11 @@ namespace Game.Protocol {
       CooldownEvent = 19,
       ClassSelectReq = 20,
       ClassSelectEvent = 21,
+      CoinSync = 22,
+      CoinPickEvent = 23,
+      MatchStateEvent = 24,
+      MatchResultEvent = 25,
+      StreakEvent = 26,
     }
     private BodyOneofCase bodyCase_ = BodyOneofCase.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -625,6 +751,11 @@ namespace Game.Protocol {
       if (!object.Equals(CooldownEvent, other.CooldownEvent)) return false;
       if (!object.Equals(ClassSelectReq, other.ClassSelectReq)) return false;
       if (!object.Equals(ClassSelectEvent, other.ClassSelectEvent)) return false;
+      if (!object.Equals(CoinSync, other.CoinSync)) return false;
+      if (!object.Equals(CoinPickEvent, other.CoinPickEvent)) return false;
+      if (!object.Equals(MatchStateEvent, other.MatchStateEvent)) return false;
+      if (!object.Equals(MatchResultEvent, other.MatchResultEvent)) return false;
+      if (!object.Equals(StreakEvent, other.StreakEvent)) return false;
       if (BodyCase != other.BodyCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -654,6 +785,11 @@ namespace Game.Protocol {
       if (bodyCase_ == BodyOneofCase.CooldownEvent) hash ^= CooldownEvent.GetHashCode();
       if (bodyCase_ == BodyOneofCase.ClassSelectReq) hash ^= ClassSelectReq.GetHashCode();
       if (bodyCase_ == BodyOneofCase.ClassSelectEvent) hash ^= ClassSelectEvent.GetHashCode();
+      if (bodyCase_ == BodyOneofCase.CoinSync) hash ^= CoinSync.GetHashCode();
+      if (bodyCase_ == BodyOneofCase.CoinPickEvent) hash ^= CoinPickEvent.GetHashCode();
+      if (bodyCase_ == BodyOneofCase.MatchStateEvent) hash ^= MatchStateEvent.GetHashCode();
+      if (bodyCase_ == BodyOneofCase.MatchResultEvent) hash ^= MatchResultEvent.GetHashCode();
+      if (bodyCase_ == BodyOneofCase.StreakEvent) hash ^= StreakEvent.GetHashCode();
       hash ^= (int) bodyCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -757,6 +893,26 @@ namespace Game.Protocol {
         output.WriteRawTag(170, 1);
         output.WriteMessage(ClassSelectEvent);
       }
+      if (bodyCase_ == BodyOneofCase.CoinSync) {
+        output.WriteRawTag(178, 1);
+        output.WriteMessage(CoinSync);
+      }
+      if (bodyCase_ == BodyOneofCase.CoinPickEvent) {
+        output.WriteRawTag(186, 1);
+        output.WriteMessage(CoinPickEvent);
+      }
+      if (bodyCase_ == BodyOneofCase.MatchStateEvent) {
+        output.WriteRawTag(194, 1);
+        output.WriteMessage(MatchStateEvent);
+      }
+      if (bodyCase_ == BodyOneofCase.MatchResultEvent) {
+        output.WriteRawTag(202, 1);
+        output.WriteMessage(MatchResultEvent);
+      }
+      if (bodyCase_ == BodyOneofCase.StreakEvent) {
+        output.WriteRawTag(210, 1);
+        output.WriteMessage(StreakEvent);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -851,6 +1007,26 @@ namespace Game.Protocol {
         output.WriteRawTag(170, 1);
         output.WriteMessage(ClassSelectEvent);
       }
+      if (bodyCase_ == BodyOneofCase.CoinSync) {
+        output.WriteRawTag(178, 1);
+        output.WriteMessage(CoinSync);
+      }
+      if (bodyCase_ == BodyOneofCase.CoinPickEvent) {
+        output.WriteRawTag(186, 1);
+        output.WriteMessage(CoinPickEvent);
+      }
+      if (bodyCase_ == BodyOneofCase.MatchStateEvent) {
+        output.WriteRawTag(194, 1);
+        output.WriteMessage(MatchStateEvent);
+      }
+      if (bodyCase_ == BodyOneofCase.MatchResultEvent) {
+        output.WriteRawTag(202, 1);
+        output.WriteMessage(MatchResultEvent);
+      }
+      if (bodyCase_ == BodyOneofCase.StreakEvent) {
+        output.WriteRawTag(210, 1);
+        output.WriteMessage(StreakEvent);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -923,6 +1099,21 @@ namespace Game.Protocol {
       }
       if (bodyCase_ == BodyOneofCase.ClassSelectEvent) {
         size += 2 + pb::CodedOutputStream.ComputeMessageSize(ClassSelectEvent);
+      }
+      if (bodyCase_ == BodyOneofCase.CoinSync) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(CoinSync);
+      }
+      if (bodyCase_ == BodyOneofCase.CoinPickEvent) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(CoinPickEvent);
+      }
+      if (bodyCase_ == BodyOneofCase.MatchStateEvent) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(MatchStateEvent);
+      }
+      if (bodyCase_ == BodyOneofCase.MatchResultEvent) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(MatchResultEvent);
+      }
+      if (bodyCase_ == BodyOneofCase.StreakEvent) {
+        size += 2 + pb::CodedOutputStream.ComputeMessageSize(StreakEvent);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1062,6 +1253,36 @@ namespace Game.Protocol {
             ClassSelectEvent = new global::Game.Protocol.ClassSelectEvent();
           }
           ClassSelectEvent.MergeFrom(other.ClassSelectEvent);
+          break;
+        case BodyOneofCase.CoinSync:
+          if (CoinSync == null) {
+            CoinSync = new global::Game.Protocol.CoinSync();
+          }
+          CoinSync.MergeFrom(other.CoinSync);
+          break;
+        case BodyOneofCase.CoinPickEvent:
+          if (CoinPickEvent == null) {
+            CoinPickEvent = new global::Game.Protocol.CoinPickEvent();
+          }
+          CoinPickEvent.MergeFrom(other.CoinPickEvent);
+          break;
+        case BodyOneofCase.MatchStateEvent:
+          if (MatchStateEvent == null) {
+            MatchStateEvent = new global::Game.Protocol.MatchStateEvent();
+          }
+          MatchStateEvent.MergeFrom(other.MatchStateEvent);
+          break;
+        case BodyOneofCase.MatchResultEvent:
+          if (MatchResultEvent == null) {
+            MatchResultEvent = new global::Game.Protocol.MatchResultEvent();
+          }
+          MatchResultEvent.MergeFrom(other.MatchResultEvent);
+          break;
+        case BodyOneofCase.StreakEvent:
+          if (StreakEvent == null) {
+            StreakEvent = new global::Game.Protocol.StreakEvent();
+          }
+          StreakEvent.MergeFrom(other.StreakEvent);
           break;
       }
 
@@ -1269,6 +1490,51 @@ namespace Game.Protocol {
             ClassSelectEvent = subBuilder;
             break;
           }
+          case 178: {
+            global::Game.Protocol.CoinSync subBuilder = new global::Game.Protocol.CoinSync();
+            if (bodyCase_ == BodyOneofCase.CoinSync) {
+              subBuilder.MergeFrom(CoinSync);
+            }
+            input.ReadMessage(subBuilder);
+            CoinSync = subBuilder;
+            break;
+          }
+          case 186: {
+            global::Game.Protocol.CoinPickEvent subBuilder = new global::Game.Protocol.CoinPickEvent();
+            if (bodyCase_ == BodyOneofCase.CoinPickEvent) {
+              subBuilder.MergeFrom(CoinPickEvent);
+            }
+            input.ReadMessage(subBuilder);
+            CoinPickEvent = subBuilder;
+            break;
+          }
+          case 194: {
+            global::Game.Protocol.MatchStateEvent subBuilder = new global::Game.Protocol.MatchStateEvent();
+            if (bodyCase_ == BodyOneofCase.MatchStateEvent) {
+              subBuilder.MergeFrom(MatchStateEvent);
+            }
+            input.ReadMessage(subBuilder);
+            MatchStateEvent = subBuilder;
+            break;
+          }
+          case 202: {
+            global::Game.Protocol.MatchResultEvent subBuilder = new global::Game.Protocol.MatchResultEvent();
+            if (bodyCase_ == BodyOneofCase.MatchResultEvent) {
+              subBuilder.MergeFrom(MatchResultEvent);
+            }
+            input.ReadMessage(subBuilder);
+            MatchResultEvent = subBuilder;
+            break;
+          }
+          case 210: {
+            global::Game.Protocol.StreakEvent subBuilder = new global::Game.Protocol.StreakEvent();
+            if (bodyCase_ == BodyOneofCase.StreakEvent) {
+              subBuilder.MergeFrom(StreakEvent);
+            }
+            input.ReadMessage(subBuilder);
+            StreakEvent = subBuilder;
+            break;
+          }
         }
       }
     #endif
@@ -1471,6 +1737,51 @@ namespace Game.Protocol {
             }
             input.ReadMessage(subBuilder);
             ClassSelectEvent = subBuilder;
+            break;
+          }
+          case 178: {
+            global::Game.Protocol.CoinSync subBuilder = new global::Game.Protocol.CoinSync();
+            if (bodyCase_ == BodyOneofCase.CoinSync) {
+              subBuilder.MergeFrom(CoinSync);
+            }
+            input.ReadMessage(subBuilder);
+            CoinSync = subBuilder;
+            break;
+          }
+          case 186: {
+            global::Game.Protocol.CoinPickEvent subBuilder = new global::Game.Protocol.CoinPickEvent();
+            if (bodyCase_ == BodyOneofCase.CoinPickEvent) {
+              subBuilder.MergeFrom(CoinPickEvent);
+            }
+            input.ReadMessage(subBuilder);
+            CoinPickEvent = subBuilder;
+            break;
+          }
+          case 194: {
+            global::Game.Protocol.MatchStateEvent subBuilder = new global::Game.Protocol.MatchStateEvent();
+            if (bodyCase_ == BodyOneofCase.MatchStateEvent) {
+              subBuilder.MergeFrom(MatchStateEvent);
+            }
+            input.ReadMessage(subBuilder);
+            MatchStateEvent = subBuilder;
+            break;
+          }
+          case 202: {
+            global::Game.Protocol.MatchResultEvent subBuilder = new global::Game.Protocol.MatchResultEvent();
+            if (bodyCase_ == BodyOneofCase.MatchResultEvent) {
+              subBuilder.MergeFrom(MatchResultEvent);
+            }
+            input.ReadMessage(subBuilder);
+            MatchResultEvent = subBuilder;
+            break;
+          }
+          case 210: {
+            global::Game.Protocol.StreakEvent subBuilder = new global::Game.Protocol.StreakEvent();
+            if (bodyCase_ == BodyOneofCase.StreakEvent) {
+              subBuilder.MergeFrom(StreakEvent);
+            }
+            input.ReadMessage(subBuilder);
+            StreakEvent = subBuilder;
             break;
           }
         }
@@ -4022,6 +4333,12 @@ namespace Game.Protocol {
       score_ = other.score_;
       buffFlags_ = other.buffFlags_;
       classId_ = other.classId_;
+      totalScore_ = other.totalScore_;
+      coinScore_ = other.coinScore_;
+      killScore_ = other.killScore_;
+      kills_ = other.kills_;
+      deaths_ = other.deaths_;
+      streak_ = other.streak_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -4181,6 +4498,96 @@ namespace Game.Protocol {
       }
     }
 
+    /// <summary>Field number for the "total_score" field.</summary>
+    public const int TotalScoreFieldNumber = 11;
+    private int totalScore_;
+    /// <summary>
+    /// ---- 第 22 轮：计分赛数据（全部服务端权威，客户端只展示） ----
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int TotalScore {
+      get { return totalScore_; }
+      set {
+        totalScore_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "coin_score" field.</summary>
+    public const int CoinScoreFieldNumber = 12;
+    private int coinScore_;
+    /// <summary>
+    /// 金币分（捡金币 + 抢别人金币得来，可被抢走）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CoinScore {
+      get { return coinScore_; }
+      set {
+        coinScore_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "kill_score" field.</summary>
+    public const int KillScoreFieldNumber = 13;
+    private int killScore_;
+    /// <summary>
+    /// 击杀分（含连杀倍数加成，结算后不可被抢）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int KillScore {
+      get { return killScore_; }
+      set {
+        killScore_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "kills" field.</summary>
+    public const int KillsFieldNumber = 14;
+    private int kills_;
+    /// <summary>
+    /// 本局击杀数
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Kills {
+      get { return kills_; }
+      set {
+        kills_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "deaths" field.</summary>
+    public const int DeathsFieldNumber = 15;
+    private int deaths_;
+    /// <summary>
+    /// 本局死亡数
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Deaths {
+      get { return deaths_; }
+      set {
+        deaths_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "streak" field.</summary>
+    public const int StreakFieldNumber = 16;
+    private int streak_;
+    /// <summary>
+    /// 当前连杀数（2 秒内连续击杀累加，超时清零）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Streak {
+      get { return streak_; }
+      set {
+        streak_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -4206,6 +4613,12 @@ namespace Game.Protocol {
       if (Score != other.Score) return false;
       if (BuffFlags != other.BuffFlags) return false;
       if (ClassId != other.ClassId) return false;
+      if (TotalScore != other.TotalScore) return false;
+      if (CoinScore != other.CoinScore) return false;
+      if (KillScore != other.KillScore) return false;
+      if (Kills != other.Kills) return false;
+      if (Deaths != other.Deaths) return false;
+      if (Streak != other.Streak) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -4223,6 +4636,12 @@ namespace Game.Protocol {
       if (Score != 0) hash ^= Score.GetHashCode();
       if (BuffFlags != 0) hash ^= BuffFlags.GetHashCode();
       if (ClassId != 0) hash ^= ClassId.GetHashCode();
+      if (TotalScore != 0) hash ^= TotalScore.GetHashCode();
+      if (CoinScore != 0) hash ^= CoinScore.GetHashCode();
+      if (KillScore != 0) hash ^= KillScore.GetHashCode();
+      if (Kills != 0) hash ^= Kills.GetHashCode();
+      if (Deaths != 0) hash ^= Deaths.GetHashCode();
+      if (Streak != 0) hash ^= Streak.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -4281,6 +4700,30 @@ namespace Game.Protocol {
         output.WriteRawTag(80);
         output.WriteInt32(ClassId);
       }
+      if (TotalScore != 0) {
+        output.WriteRawTag(88);
+        output.WriteInt32(TotalScore);
+      }
+      if (CoinScore != 0) {
+        output.WriteRawTag(96);
+        output.WriteInt32(CoinScore);
+      }
+      if (KillScore != 0) {
+        output.WriteRawTag(104);
+        output.WriteInt32(KillScore);
+      }
+      if (Kills != 0) {
+        output.WriteRawTag(112);
+        output.WriteInt32(Kills);
+      }
+      if (Deaths != 0) {
+        output.WriteRawTag(120);
+        output.WriteInt32(Deaths);
+      }
+      if (Streak != 0) {
+        output.WriteRawTag(128, 1);
+        output.WriteInt32(Streak);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -4331,6 +4774,30 @@ namespace Game.Protocol {
         output.WriteRawTag(80);
         output.WriteInt32(ClassId);
       }
+      if (TotalScore != 0) {
+        output.WriteRawTag(88);
+        output.WriteInt32(TotalScore);
+      }
+      if (CoinScore != 0) {
+        output.WriteRawTag(96);
+        output.WriteInt32(CoinScore);
+      }
+      if (KillScore != 0) {
+        output.WriteRawTag(104);
+        output.WriteInt32(KillScore);
+      }
+      if (Kills != 0) {
+        output.WriteRawTag(112);
+        output.WriteInt32(Kills);
+      }
+      if (Deaths != 0) {
+        output.WriteRawTag(120);
+        output.WriteInt32(Deaths);
+      }
+      if (Streak != 0) {
+        output.WriteRawTag(128, 1);
+        output.WriteInt32(Streak);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -4370,6 +4837,24 @@ namespace Game.Protocol {
       }
       if (ClassId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(ClassId);
+      }
+      if (TotalScore != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(TotalScore);
+      }
+      if (CoinScore != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(CoinScore);
+      }
+      if (KillScore != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(KillScore);
+      }
+      if (Kills != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Kills);
+      }
+      if (Deaths != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Deaths);
+      }
+      if (Streak != 0) {
+        size += 2 + pb::CodedOutputStream.ComputeInt32Size(Streak);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4412,6 +4897,24 @@ namespace Game.Protocol {
       }
       if (other.ClassId != 0) {
         ClassId = other.ClassId;
+      }
+      if (other.TotalScore != 0) {
+        TotalScore = other.TotalScore;
+      }
+      if (other.CoinScore != 0) {
+        CoinScore = other.CoinScore;
+      }
+      if (other.KillScore != 0) {
+        KillScore = other.KillScore;
+      }
+      if (other.Kills != 0) {
+        Kills = other.Kills;
+      }
+      if (other.Deaths != 0) {
+        Deaths = other.Deaths;
+      }
+      if (other.Streak != 0) {
+        Streak = other.Streak;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -4468,6 +4971,30 @@ namespace Game.Protocol {
             ClassId = input.ReadInt32();
             break;
           }
+          case 88: {
+            TotalScore = input.ReadInt32();
+            break;
+          }
+          case 96: {
+            CoinScore = input.ReadInt32();
+            break;
+          }
+          case 104: {
+            KillScore = input.ReadInt32();
+            break;
+          }
+          case 112: {
+            Kills = input.ReadInt32();
+            break;
+          }
+          case 120: {
+            Deaths = input.ReadInt32();
+            break;
+          }
+          case 128: {
+            Streak = input.ReadInt32();
+            break;
+          }
         }
       }
     #endif
@@ -4521,6 +5048,30 @@ namespace Game.Protocol {
           }
           case 80: {
             ClassId = input.ReadInt32();
+            break;
+          }
+          case 88: {
+            TotalScore = input.ReadInt32();
+            break;
+          }
+          case 96: {
+            CoinScore = input.ReadInt32();
+            break;
+          }
+          case 104: {
+            KillScore = input.ReadInt32();
+            break;
+          }
+          case 112: {
+            Kills = input.ReadInt32();
+            break;
+          }
+          case 120: {
+            Deaths = input.ReadInt32();
+            break;
+          }
+          case 128: {
+            Streak = input.ReadInt32();
             break;
           }
         }
@@ -7855,6 +8406,2396 @@ namespace Game.Protocol {
           }
           case 24: {
             MaxHp = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// 单个金币实体：位置固定（服务端定义的刷新区），只有存在与冷却两种状态
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class Coin : pb::IMessage<Coin>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<Coin> _parser = new pb::MessageParser<Coin>(() => new Coin());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<Coin> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Game.Protocol.GameReflection.Descriptor.MessageTypes[24]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public Coin() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public Coin(Coin other) : this() {
+      coinId_ = other.coinId_;
+      posX_ = other.posX_;
+      posY_ = other.posY_;
+      active_ = other.active_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public Coin Clone() {
+      return new Coin(this);
+    }
+
+    /// <summary>Field number for the "coin_id" field.</summary>
+    public const int CoinIdFieldNumber = 1;
+    private int coinId_;
+    /// <summary>
+    /// 金币编号（0~5，对应固定刷新点）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CoinId {
+      get { return coinId_; }
+      set {
+        coinId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "pos_x" field.</summary>
+    public const int PosXFieldNumber = 2;
+    private float posX_;
+    /// <summary>
+    /// 刷新点 X（服务端权威）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public float PosX {
+      get { return posX_; }
+      set {
+        posX_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "pos_y" field.</summary>
+    public const int PosYFieldNumber = 3;
+    private float posY_;
+    /// <summary>
+    /// 刷新点 Y
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public float PosY {
+      get { return posY_; }
+      set {
+        posY_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "active" field.</summary>
+    public const int ActiveFieldNumber = 4;
+    private bool active_;
+    /// <summary>
+    /// true=在场可拾取；false=已被捡走、正在冷却
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Active {
+      get { return active_; }
+      set {
+        active_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as Coin);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(Coin other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (CoinId != other.CoinId) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(PosX, other.PosX)) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(PosY, other.PosY)) return false;
+      if (Active != other.Active) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (CoinId != 0) hash ^= CoinId.GetHashCode();
+      if (PosX != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(PosX);
+      if (PosY != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(PosY);
+      if (Active != false) hash ^= Active.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (CoinId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(CoinId);
+      }
+      if (PosX != 0F) {
+        output.WriteRawTag(21);
+        output.WriteFloat(PosX);
+      }
+      if (PosY != 0F) {
+        output.WriteRawTag(29);
+        output.WriteFloat(PosY);
+      }
+      if (Active != false) {
+        output.WriteRawTag(32);
+        output.WriteBool(Active);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (CoinId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(CoinId);
+      }
+      if (PosX != 0F) {
+        output.WriteRawTag(21);
+        output.WriteFloat(PosX);
+      }
+      if (PosY != 0F) {
+        output.WriteRawTag(29);
+        output.WriteFloat(PosY);
+      }
+      if (Active != false) {
+        output.WriteRawTag(32);
+        output.WriteBool(Active);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (CoinId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(CoinId);
+      }
+      if (PosX != 0F) {
+        size += 1 + 4;
+      }
+      if (PosY != 0F) {
+        size += 1 + 4;
+      }
+      if (Active != false) {
+        size += 1 + 1;
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(Coin other) {
+      if (other == null) {
+        return;
+      }
+      if (other.CoinId != 0) {
+        CoinId = other.CoinId;
+      }
+      if (other.PosX != 0F) {
+        PosX = other.PosX;
+      }
+      if (other.PosY != 0F) {
+        PosY = other.PosY;
+      }
+      if (other.Active != false) {
+        Active = other.Active;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            CoinId = input.ReadInt32();
+            break;
+          }
+          case 21: {
+            PosX = input.ReadFloat();
+            break;
+          }
+          case 29: {
+            PosY = input.ReadFloat();
+            break;
+          }
+          case 32: {
+            Active = input.ReadBool();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            CoinId = input.ReadInt32();
+            break;
+          }
+          case 21: {
+            PosX = input.ReadFloat();
+            break;
+          }
+          case 29: {
+            PosY = input.ReadFloat();
+            break;
+          }
+          case 32: {
+            Active = input.ReadBool();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// 金币全量同步：进房、开新局、或客户端重连时下发，保证客户端与服务端完全一致
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class CoinSync : pb::IMessage<CoinSync>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<CoinSync> _parser = new pb::MessageParser<CoinSync>(() => new CoinSync());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<CoinSync> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Game.Protocol.GameReflection.Descriptor.MessageTypes[25]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoinSync() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoinSync(CoinSync other) : this() {
+      coins_ = other.coins_.Clone();
+      respawnMs_ = other.respawnMs_;
+      pickScore_ = other.pickScore_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoinSync Clone() {
+      return new CoinSync(this);
+    }
+
+    /// <summary>Field number for the "coins" field.</summary>
+    public const int CoinsFieldNumber = 1;
+    private static readonly pb::FieldCodec<global::Game.Protocol.Coin> _repeated_coins_codec
+        = pb::FieldCodec.ForMessage(10, global::Game.Protocol.Coin.Parser);
+    private readonly pbc::RepeatedField<global::Game.Protocol.Coin> coins_ = new pbc::RepeatedField<global::Game.Protocol.Coin>();
+    /// <summary>
+    /// 全部金币点的当前状态
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::Game.Protocol.Coin> Coins {
+      get { return coins_; }
+    }
+
+    /// <summary>Field number for the "respawn_ms" field.</summary>
+    public const int RespawnMsFieldNumber = 2;
+    private int respawnMs_;
+    /// <summary>
+    /// 拾取后重生冷却（毫秒，固定 10000）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int RespawnMs {
+      get { return respawnMs_; }
+      set {
+        respawnMs_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "pick_score" field.</summary>
+    public const int PickScoreFieldNumber = 3;
+    private int pickScore_;
+    /// <summary>
+    /// 单枚金币分值（固定 10）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int PickScore {
+      get { return pickScore_; }
+      set {
+        pickScore_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as CoinSync);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(CoinSync other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if(!coins_.Equals(other.coins_)) return false;
+      if (RespawnMs != other.RespawnMs) return false;
+      if (PickScore != other.PickScore) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      hash ^= coins_.GetHashCode();
+      if (RespawnMs != 0) hash ^= RespawnMs.GetHashCode();
+      if (PickScore != 0) hash ^= PickScore.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      coins_.WriteTo(output, _repeated_coins_codec);
+      if (RespawnMs != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(RespawnMs);
+      }
+      if (PickScore != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(PickScore);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      coins_.WriteTo(ref output, _repeated_coins_codec);
+      if (RespawnMs != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(RespawnMs);
+      }
+      if (PickScore != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(PickScore);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      size += coins_.CalculateSize(_repeated_coins_codec);
+      if (RespawnMs != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(RespawnMs);
+      }
+      if (PickScore != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(PickScore);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(CoinSync other) {
+      if (other == null) {
+        return;
+      }
+      coins_.Add(other.coins_);
+      if (other.RespawnMs != 0) {
+        RespawnMs = other.RespawnMs;
+      }
+      if (other.PickScore != 0) {
+        PickScore = other.PickScore;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            coins_.AddEntriesFrom(input, _repeated_coins_codec);
+            break;
+          }
+          case 16: {
+            RespawnMs = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            PickScore = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            coins_.AddEntriesFrom(ref input, _repeated_coins_codec);
+            break;
+          }
+          case 16: {
+            RespawnMs = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            PickScore = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// 金币被拾取：服务端广播给房间内所有人，供客户端播金币飞起、加分飘字与冷却表现
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class CoinPickEvent : pb::IMessage<CoinPickEvent>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<CoinPickEvent> _parser = new pb::MessageParser<CoinPickEvent>(() => new CoinPickEvent());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<CoinPickEvent> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Game.Protocol.GameReflection.Descriptor.MessageTypes[26]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoinPickEvent() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoinPickEvent(CoinPickEvent other) : this() {
+      coinId_ = other.coinId_;
+      playerId_ = other.playerId_;
+      gainScore_ = other.gainScore_;
+      posX_ = other.posX_;
+      posY_ = other.posY_;
+      totalScore_ = other.totalScore_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public CoinPickEvent Clone() {
+      return new CoinPickEvent(this);
+    }
+
+    /// <summary>Field number for the "coin_id" field.</summary>
+    public const int CoinIdFieldNumber = 1;
+    private int coinId_;
+    /// <summary>
+    /// 被拾取的金币编号
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CoinId {
+      get { return coinId_; }
+      set {
+        coinId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "player_id" field.</summary>
+    public const int PlayerIdFieldNumber = 2;
+    private long playerId_;
+    /// <summary>
+    /// 拾取者 playerId
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long PlayerId {
+      get { return playerId_; }
+      set {
+        playerId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "gain_score" field.</summary>
+    public const int GainScoreFieldNumber = 3;
+    private int gainScore_;
+    /// <summary>
+    /// 本次获得的积分
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int GainScore {
+      get { return gainScore_; }
+      set {
+        gainScore_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "pos_x" field.</summary>
+    public const int PosXFieldNumber = 4;
+    private float posX_;
+    /// <summary>
+    /// 金币位置 X（飘字起点）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public float PosX {
+      get { return posX_; }
+      set {
+        posX_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "pos_y" field.</summary>
+    public const int PosYFieldNumber = 5;
+    private float posY_;
+    /// <summary>
+    /// 金币位置 Y
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public float PosY {
+      get { return posY_; }
+      set {
+        posY_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "total_score" field.</summary>
+    public const int TotalScoreFieldNumber = 6;
+    private int totalScore_;
+    /// <summary>
+    /// 拾取者拾取后的总积分
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int TotalScore {
+      get { return totalScore_; }
+      set {
+        totalScore_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as CoinPickEvent);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(CoinPickEvent other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (CoinId != other.CoinId) return false;
+      if (PlayerId != other.PlayerId) return false;
+      if (GainScore != other.GainScore) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(PosX, other.PosX)) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(PosY, other.PosY)) return false;
+      if (TotalScore != other.TotalScore) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (CoinId != 0) hash ^= CoinId.GetHashCode();
+      if (PlayerId != 0L) hash ^= PlayerId.GetHashCode();
+      if (GainScore != 0) hash ^= GainScore.GetHashCode();
+      if (PosX != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(PosX);
+      if (PosY != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(PosY);
+      if (TotalScore != 0) hash ^= TotalScore.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (CoinId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(CoinId);
+      }
+      if (PlayerId != 0L) {
+        output.WriteRawTag(16);
+        output.WriteInt64(PlayerId);
+      }
+      if (GainScore != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(GainScore);
+      }
+      if (PosX != 0F) {
+        output.WriteRawTag(37);
+        output.WriteFloat(PosX);
+      }
+      if (PosY != 0F) {
+        output.WriteRawTag(45);
+        output.WriteFloat(PosY);
+      }
+      if (TotalScore != 0) {
+        output.WriteRawTag(48);
+        output.WriteInt32(TotalScore);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (CoinId != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(CoinId);
+      }
+      if (PlayerId != 0L) {
+        output.WriteRawTag(16);
+        output.WriteInt64(PlayerId);
+      }
+      if (GainScore != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(GainScore);
+      }
+      if (PosX != 0F) {
+        output.WriteRawTag(37);
+        output.WriteFloat(PosX);
+      }
+      if (PosY != 0F) {
+        output.WriteRawTag(45);
+        output.WriteFloat(PosY);
+      }
+      if (TotalScore != 0) {
+        output.WriteRawTag(48);
+        output.WriteInt32(TotalScore);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (CoinId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(CoinId);
+      }
+      if (PlayerId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(PlayerId);
+      }
+      if (GainScore != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(GainScore);
+      }
+      if (PosX != 0F) {
+        size += 1 + 4;
+      }
+      if (PosY != 0F) {
+        size += 1 + 4;
+      }
+      if (TotalScore != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(TotalScore);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(CoinPickEvent other) {
+      if (other == null) {
+        return;
+      }
+      if (other.CoinId != 0) {
+        CoinId = other.CoinId;
+      }
+      if (other.PlayerId != 0L) {
+        PlayerId = other.PlayerId;
+      }
+      if (other.GainScore != 0) {
+        GainScore = other.GainScore;
+      }
+      if (other.PosX != 0F) {
+        PosX = other.PosX;
+      }
+      if (other.PosY != 0F) {
+        PosY = other.PosY;
+      }
+      if (other.TotalScore != 0) {
+        TotalScore = other.TotalScore;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            CoinId = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            PlayerId = input.ReadInt64();
+            break;
+          }
+          case 24: {
+            GainScore = input.ReadInt32();
+            break;
+          }
+          case 37: {
+            PosX = input.ReadFloat();
+            break;
+          }
+          case 45: {
+            PosY = input.ReadFloat();
+            break;
+          }
+          case 48: {
+            TotalScore = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            CoinId = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            PlayerId = input.ReadInt64();
+            break;
+          }
+          case 24: {
+            GainScore = input.ReadInt32();
+            break;
+          }
+          case 37: {
+            PosX = input.ReadFloat();
+            break;
+          }
+          case 45: {
+            PosY = input.ReadFloat();
+            break;
+          }
+          case 48: {
+            TotalScore = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// 本局状态与倒计时：每秒推送一次，阶段切换时立即推送
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class MatchStateEvent : pb::IMessage<MatchStateEvent>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<MatchStateEvent> _parser = new pb::MessageParser<MatchStateEvent>(() => new MatchStateEvent());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<MatchStateEvent> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Game.Protocol.GameReflection.Descriptor.MessageTypes[27]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public MatchStateEvent() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public MatchStateEvent(MatchStateEvent other) : this() {
+      phase_ = other.phase_;
+      remainMs_ = other.remainMs_;
+      roundIndex_ = other.roundIndex_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public MatchStateEvent Clone() {
+      return new MatchStateEvent(this);
+    }
+
+    /// <summary>Field number for the "phase" field.</summary>
+    public const int PhaseFieldNumber = 1;
+    private int phase_;
+    /// <summary>
+    /// 0=等待玩家 1=进行中 2=已结束（排行榜展示中）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Phase {
+      get { return phase_; }
+      set {
+        phase_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "remain_ms" field.</summary>
+    public const int RemainMsFieldNumber = 2;
+    private int remainMs_;
+    /// <summary>
+    /// 本局剩余毫秒（phase=1 时有效）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int RemainMs {
+      get { return remainMs_; }
+      set {
+        remainMs_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "round_index" field.</summary>
+    public const int RoundIndexFieldNumber = 3;
+    private int roundIndex_;
+    /// <summary>
+    /// 第几局（从 1 开始，结束后自动开下一局）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int RoundIndex {
+      get { return roundIndex_; }
+      set {
+        roundIndex_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as MatchStateEvent);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(MatchStateEvent other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Phase != other.Phase) return false;
+      if (RemainMs != other.RemainMs) return false;
+      if (RoundIndex != other.RoundIndex) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Phase != 0) hash ^= Phase.GetHashCode();
+      if (RemainMs != 0) hash ^= RemainMs.GetHashCode();
+      if (RoundIndex != 0) hash ^= RoundIndex.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Phase != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(Phase);
+      }
+      if (RemainMs != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(RemainMs);
+      }
+      if (RoundIndex != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(RoundIndex);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Phase != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(Phase);
+      }
+      if (RemainMs != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(RemainMs);
+      }
+      if (RoundIndex != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(RoundIndex);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Phase != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Phase);
+      }
+      if (RemainMs != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(RemainMs);
+      }
+      if (RoundIndex != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(RoundIndex);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(MatchStateEvent other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Phase != 0) {
+        Phase = other.Phase;
+      }
+      if (other.RemainMs != 0) {
+        RemainMs = other.RemainMs;
+      }
+      if (other.RoundIndex != 0) {
+        RoundIndex = other.RoundIndex;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            Phase = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            RemainMs = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            RoundIndex = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            Phase = input.ReadInt32();
+            break;
+          }
+          case 16: {
+            RemainMs = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            RoundIndex = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// 排行榜单条：结算面板与实时榜共用
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class ScoreEntry : pb::IMessage<ScoreEntry>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<ScoreEntry> _parser = new pb::MessageParser<ScoreEntry>(() => new ScoreEntry());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<ScoreEntry> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Game.Protocol.GameReflection.Descriptor.MessageTypes[28]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ScoreEntry() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ScoreEntry(ScoreEntry other) : this() {
+      playerId_ = other.playerId_;
+      playerName_ = other.playerName_;
+      totalScore_ = other.totalScore_;
+      coinScore_ = other.coinScore_;
+      killScore_ = other.killScore_;
+      kills_ = other.kills_;
+      deaths_ = other.deaths_;
+      classId_ = other.classId_;
+      isChampion_ = other.isChampion_;
+      isBot_ = other.isBot_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ScoreEntry Clone() {
+      return new ScoreEntry(this);
+    }
+
+    /// <summary>Field number for the "player_id" field.</summary>
+    public const int PlayerIdFieldNumber = 1;
+    private long playerId_;
+    /// <summary>
+    /// 玩家 ID
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long PlayerId {
+      get { return playerId_; }
+      set {
+        playerId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "player_name" field.</summary>
+    public const int PlayerNameFieldNumber = 2;
+    private string playerName_ = "";
+    /// <summary>
+    /// 昵称（AI 训练机显示「AI 训练机」）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string PlayerName {
+      get { return playerName_; }
+      set {
+        playerName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "total_score" field.</summary>
+    public const int TotalScoreFieldNumber = 3;
+    private int totalScore_;
+    /// <summary>
+    /// 总积分（排序依据）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int TotalScore {
+      get { return totalScore_; }
+      set {
+        totalScore_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "coin_score" field.</summary>
+    public const int CoinScoreFieldNumber = 4;
+    private int coinScore_;
+    /// <summary>
+    /// 金币分
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CoinScore {
+      get { return coinScore_; }
+      set {
+        coinScore_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "kill_score" field.</summary>
+    public const int KillScoreFieldNumber = 5;
+    private int killScore_;
+    /// <summary>
+    /// 击杀分
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int KillScore {
+      get { return killScore_; }
+      set {
+        killScore_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "kills" field.</summary>
+    public const int KillsFieldNumber = 6;
+    private int kills_;
+    /// <summary>
+    /// 击杀数
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Kills {
+      get { return kills_; }
+      set {
+        kills_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "deaths" field.</summary>
+    public const int DeathsFieldNumber = 7;
+    private int deaths_;
+    /// <summary>
+    /// 死亡数
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Deaths {
+      get { return deaths_; }
+      set {
+        deaths_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "class_id" field.</summary>
+    public const int ClassIdFieldNumber = 8;
+    private int classId_;
+    /// <summary>
+    /// 职业 ID
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int ClassId {
+      get { return classId_; }
+      set {
+        classId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "is_champion" field.</summary>
+    public const int IsChampionFieldNumber = 9;
+    private bool isChampion_;
+    /// <summary>
+    /// 是否本局冠军
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool IsChampion {
+      get { return isChampion_; }
+      set {
+        isChampion_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "is_bot" field.</summary>
+    public const int IsBotFieldNumber = 10;
+    private bool isBot_;
+    /// <summary>
+    /// 是否 AI 训练机
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool IsBot {
+      get { return isBot_; }
+      set {
+        isBot_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as ScoreEntry);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(ScoreEntry other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (PlayerId != other.PlayerId) return false;
+      if (PlayerName != other.PlayerName) return false;
+      if (TotalScore != other.TotalScore) return false;
+      if (CoinScore != other.CoinScore) return false;
+      if (KillScore != other.KillScore) return false;
+      if (Kills != other.Kills) return false;
+      if (Deaths != other.Deaths) return false;
+      if (ClassId != other.ClassId) return false;
+      if (IsChampion != other.IsChampion) return false;
+      if (IsBot != other.IsBot) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (PlayerId != 0L) hash ^= PlayerId.GetHashCode();
+      if (PlayerName.Length != 0) hash ^= PlayerName.GetHashCode();
+      if (TotalScore != 0) hash ^= TotalScore.GetHashCode();
+      if (CoinScore != 0) hash ^= CoinScore.GetHashCode();
+      if (KillScore != 0) hash ^= KillScore.GetHashCode();
+      if (Kills != 0) hash ^= Kills.GetHashCode();
+      if (Deaths != 0) hash ^= Deaths.GetHashCode();
+      if (ClassId != 0) hash ^= ClassId.GetHashCode();
+      if (IsChampion != false) hash ^= IsChampion.GetHashCode();
+      if (IsBot != false) hash ^= IsBot.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (PlayerId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(PlayerId);
+      }
+      if (PlayerName.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(PlayerName);
+      }
+      if (TotalScore != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(TotalScore);
+      }
+      if (CoinScore != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(CoinScore);
+      }
+      if (KillScore != 0) {
+        output.WriteRawTag(40);
+        output.WriteInt32(KillScore);
+      }
+      if (Kills != 0) {
+        output.WriteRawTag(48);
+        output.WriteInt32(Kills);
+      }
+      if (Deaths != 0) {
+        output.WriteRawTag(56);
+        output.WriteInt32(Deaths);
+      }
+      if (ClassId != 0) {
+        output.WriteRawTag(64);
+        output.WriteInt32(ClassId);
+      }
+      if (IsChampion != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(IsChampion);
+      }
+      if (IsBot != false) {
+        output.WriteRawTag(80);
+        output.WriteBool(IsBot);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (PlayerId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(PlayerId);
+      }
+      if (PlayerName.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(PlayerName);
+      }
+      if (TotalScore != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(TotalScore);
+      }
+      if (CoinScore != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(CoinScore);
+      }
+      if (KillScore != 0) {
+        output.WriteRawTag(40);
+        output.WriteInt32(KillScore);
+      }
+      if (Kills != 0) {
+        output.WriteRawTag(48);
+        output.WriteInt32(Kills);
+      }
+      if (Deaths != 0) {
+        output.WriteRawTag(56);
+        output.WriteInt32(Deaths);
+      }
+      if (ClassId != 0) {
+        output.WriteRawTag(64);
+        output.WriteInt32(ClassId);
+      }
+      if (IsChampion != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(IsChampion);
+      }
+      if (IsBot != false) {
+        output.WriteRawTag(80);
+        output.WriteBool(IsBot);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (PlayerId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(PlayerId);
+      }
+      if (PlayerName.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(PlayerName);
+      }
+      if (TotalScore != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(TotalScore);
+      }
+      if (CoinScore != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(CoinScore);
+      }
+      if (KillScore != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(KillScore);
+      }
+      if (Kills != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Kills);
+      }
+      if (Deaths != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Deaths);
+      }
+      if (ClassId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(ClassId);
+      }
+      if (IsChampion != false) {
+        size += 1 + 1;
+      }
+      if (IsBot != false) {
+        size += 1 + 1;
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(ScoreEntry other) {
+      if (other == null) {
+        return;
+      }
+      if (other.PlayerId != 0L) {
+        PlayerId = other.PlayerId;
+      }
+      if (other.PlayerName.Length != 0) {
+        PlayerName = other.PlayerName;
+      }
+      if (other.TotalScore != 0) {
+        TotalScore = other.TotalScore;
+      }
+      if (other.CoinScore != 0) {
+        CoinScore = other.CoinScore;
+      }
+      if (other.KillScore != 0) {
+        KillScore = other.KillScore;
+      }
+      if (other.Kills != 0) {
+        Kills = other.Kills;
+      }
+      if (other.Deaths != 0) {
+        Deaths = other.Deaths;
+      }
+      if (other.ClassId != 0) {
+        ClassId = other.ClassId;
+      }
+      if (other.IsChampion != false) {
+        IsChampion = other.IsChampion;
+      }
+      if (other.IsBot != false) {
+        IsBot = other.IsBot;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            PlayerId = input.ReadInt64();
+            break;
+          }
+          case 18: {
+            PlayerName = input.ReadString();
+            break;
+          }
+          case 24: {
+            TotalScore = input.ReadInt32();
+            break;
+          }
+          case 32: {
+            CoinScore = input.ReadInt32();
+            break;
+          }
+          case 40: {
+            KillScore = input.ReadInt32();
+            break;
+          }
+          case 48: {
+            Kills = input.ReadInt32();
+            break;
+          }
+          case 56: {
+            Deaths = input.ReadInt32();
+            break;
+          }
+          case 64: {
+            ClassId = input.ReadInt32();
+            break;
+          }
+          case 72: {
+            IsChampion = input.ReadBool();
+            break;
+          }
+          case 80: {
+            IsBot = input.ReadBool();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            PlayerId = input.ReadInt64();
+            break;
+          }
+          case 18: {
+            PlayerName = input.ReadString();
+            break;
+          }
+          case 24: {
+            TotalScore = input.ReadInt32();
+            break;
+          }
+          case 32: {
+            CoinScore = input.ReadInt32();
+            break;
+          }
+          case 40: {
+            KillScore = input.ReadInt32();
+            break;
+          }
+          case 48: {
+            Kills = input.ReadInt32();
+            break;
+          }
+          case 56: {
+            Deaths = input.ReadInt32();
+            break;
+          }
+          case 64: {
+            ClassId = input.ReadInt32();
+            break;
+          }
+          case 72: {
+            IsChampion = input.ReadBool();
+            break;
+          }
+          case 80: {
+            IsBot = input.ReadBool();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// 本局结算：时间到后广播全量排行榜，客户端据此弹出结算面板并冻结画面
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class MatchResultEvent : pb::IMessage<MatchResultEvent>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<MatchResultEvent> _parser = new pb::MessageParser<MatchResultEvent>(() => new MatchResultEvent());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<MatchResultEvent> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Game.Protocol.GameReflection.Descriptor.MessageTypes[29]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public MatchResultEvent() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public MatchResultEvent(MatchResultEvent other) : this() {
+      entries_ = other.entries_.Clone();
+      championId_ = other.championId_;
+      roundIndex_ = other.roundIndex_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public MatchResultEvent Clone() {
+      return new MatchResultEvent(this);
+    }
+
+    /// <summary>Field number for the "entries" field.</summary>
+    public const int EntriesFieldNumber = 1;
+    private static readonly pb::FieldCodec<global::Game.Protocol.ScoreEntry> _repeated_entries_codec
+        = pb::FieldCodec.ForMessage(10, global::Game.Protocol.ScoreEntry.Parser);
+    private readonly pbc::RepeatedField<global::Game.Protocol.ScoreEntry> entries_ = new pbc::RepeatedField<global::Game.Protocol.ScoreEntry>();
+    /// <summary>
+    /// 已按总积分降序排好，直接按顺序展示即可
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::Game.Protocol.ScoreEntry> Entries {
+      get { return entries_; }
+    }
+
+    /// <summary>Field number for the "champion_id" field.</summary>
+    public const int ChampionIdFieldNumber = 2;
+    private long championId_;
+    /// <summary>
+    /// 冠军 playerId（无人得分时为 0）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long ChampionId {
+      get { return championId_; }
+      set {
+        championId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "round_index" field.</summary>
+    public const int RoundIndexFieldNumber = 3;
+    private int roundIndex_;
+    /// <summary>
+    /// 本局序号
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int RoundIndex {
+      get { return roundIndex_; }
+      set {
+        roundIndex_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as MatchResultEvent);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(MatchResultEvent other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if(!entries_.Equals(other.entries_)) return false;
+      if (ChampionId != other.ChampionId) return false;
+      if (RoundIndex != other.RoundIndex) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      hash ^= entries_.GetHashCode();
+      if (ChampionId != 0L) hash ^= ChampionId.GetHashCode();
+      if (RoundIndex != 0) hash ^= RoundIndex.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      entries_.WriteTo(output, _repeated_entries_codec);
+      if (ChampionId != 0L) {
+        output.WriteRawTag(16);
+        output.WriteInt64(ChampionId);
+      }
+      if (RoundIndex != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(RoundIndex);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      entries_.WriteTo(ref output, _repeated_entries_codec);
+      if (ChampionId != 0L) {
+        output.WriteRawTag(16);
+        output.WriteInt64(ChampionId);
+      }
+      if (RoundIndex != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(RoundIndex);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      size += entries_.CalculateSize(_repeated_entries_codec);
+      if (ChampionId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(ChampionId);
+      }
+      if (RoundIndex != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(RoundIndex);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(MatchResultEvent other) {
+      if (other == null) {
+        return;
+      }
+      entries_.Add(other.entries_);
+      if (other.ChampionId != 0L) {
+        ChampionId = other.ChampionId;
+      }
+      if (other.RoundIndex != 0) {
+        RoundIndex = other.RoundIndex;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            entries_.AddEntriesFrom(input, _repeated_entries_codec);
+            break;
+          }
+          case 16: {
+            ChampionId = input.ReadInt64();
+            break;
+          }
+          case 24: {
+            RoundIndex = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            entries_.AddEntriesFrom(ref input, _repeated_entries_codec);
+            break;
+          }
+          case 16: {
+            ChampionId = input.ReadInt64();
+            break;
+          }
+          case 24: {
+            RoundIndex = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// 连杀播报：连杀达成时广播，客户端播「双杀 / 三杀 / 四杀」提示
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class StreakEvent : pb::IMessage<StreakEvent>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<StreakEvent> _parser = new pb::MessageParser<StreakEvent>(() => new StreakEvent());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<StreakEvent> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Game.Protocol.GameReflection.Descriptor.MessageTypes[30]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StreakEvent() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StreakEvent(StreakEvent other) : this() {
+      playerId_ = other.playerId_;
+      streak_ = other.streak_;
+      multiplier_ = other.multiplier_;
+      bonusScore_ = other.bonusScore_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StreakEvent Clone() {
+      return new StreakEvent(this);
+    }
+
+    /// <summary>Field number for the "player_id" field.</summary>
+    public const int PlayerIdFieldNumber = 1;
+    private long playerId_;
+    /// <summary>
+    /// 连杀者 playerId
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long PlayerId {
+      get { return playerId_; }
+      set {
+        playerId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "streak" field.</summary>
+    public const int StreakFieldNumber = 2;
+    private int streak_;
+    /// <summary>
+    /// 当前连杀数（2 起才广播）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Streak {
+      get { return streak_; }
+      set {
+        streak_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "multiplier" field.</summary>
+    public const int MultiplierFieldNumber = 3;
+    private int multiplier_;
+    /// <summary>
+    /// 本次击杀分倍数（2/4/8）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Multiplier {
+      get { return multiplier_; }
+      set {
+        multiplier_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "bonus_score" field.</summary>
+    public const int BonusScoreFieldNumber = 4;
+    private int bonusScore_;
+    /// <summary>
+    /// 本次实际获得的击杀分（含倍数）
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int BonusScore {
+      get { return bonusScore_; }
+      set {
+        bonusScore_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as StreakEvent);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(StreakEvent other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (PlayerId != other.PlayerId) return false;
+      if (Streak != other.Streak) return false;
+      if (Multiplier != other.Multiplier) return false;
+      if (BonusScore != other.BonusScore) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (PlayerId != 0L) hash ^= PlayerId.GetHashCode();
+      if (Streak != 0) hash ^= Streak.GetHashCode();
+      if (Multiplier != 0) hash ^= Multiplier.GetHashCode();
+      if (BonusScore != 0) hash ^= BonusScore.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (PlayerId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(PlayerId);
+      }
+      if (Streak != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(Streak);
+      }
+      if (Multiplier != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(Multiplier);
+      }
+      if (BonusScore != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(BonusScore);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (PlayerId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(PlayerId);
+      }
+      if (Streak != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(Streak);
+      }
+      if (Multiplier != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(Multiplier);
+      }
+      if (BonusScore != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(BonusScore);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (PlayerId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(PlayerId);
+      }
+      if (Streak != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Streak);
+      }
+      if (Multiplier != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Multiplier);
+      }
+      if (BonusScore != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(BonusScore);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(StreakEvent other) {
+      if (other == null) {
+        return;
+      }
+      if (other.PlayerId != 0L) {
+        PlayerId = other.PlayerId;
+      }
+      if (other.Streak != 0) {
+        Streak = other.Streak;
+      }
+      if (other.Multiplier != 0) {
+        Multiplier = other.Multiplier;
+      }
+      if (other.BonusScore != 0) {
+        BonusScore = other.BonusScore;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            PlayerId = input.ReadInt64();
+            break;
+          }
+          case 16: {
+            Streak = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            Multiplier = input.ReadInt32();
+            break;
+          }
+          case 32: {
+            BonusScore = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            PlayerId = input.ReadInt64();
+            break;
+          }
+          case 16: {
+            Streak = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            Multiplier = input.ReadInt32();
+            break;
+          }
+          case 32: {
+            BonusScore = input.ReadInt32();
             break;
           }
         }

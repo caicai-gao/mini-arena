@@ -62,6 +62,13 @@ message Packet {
     // ---- 职业选择（第 12 轮四职业差异化） ----
     ClassSelectReq  class_select_req  = 20; // 职业选择请求：客户端 -> 服务端
     ClassSelectEvent class_select_event = 21; // 职业选择确认：服务端 -> 房间内所有客户端
+
+    // ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+    CoinSync         coin_sync          = 22; // 金币全量同步：服务端 -> 房间内所有客户端
+    CoinPickEvent    coin_pick_event    = 23; // 金币被拾取：服务端 -> 房间内所有客户端
+    MatchStateEvent  match_state_event  = 24; // 本局状态与倒计时：服务端 -> 房间内所有客户端
+    MatchResultEvent match_result_event = 25; // 本局结算排行榜：服务端 -> 房间内所有客户端
+    StreakEvent      streak_event       = 26; // 连杀播报：服务端 -> 房间内所有客户端
   }
 }
 
@@ -166,6 +173,14 @@ message PlayerState {
   // buff 位掩码（不是列表）：bit0=移速+40%，bit1=攻速+30%，bit2=每秒回血5，bit3=减速
   int32 buff_flags = 9;
   int32 class_id   = 10; // 职业 ID：1=战士 2=刺客 3=法师 4=坦克
+
+  // ---- 第 22 轮：计分赛数据（全部服务端权威，客户端只展示） ----
+  int32 total_score = 11; // 总积分 = 金币分 + 击杀分，排行榜排序依据
+  int32 coin_score  = 12; // 金币分（捡金币 + 抢别人金币得来，可被抢走）
+  int32 kill_score  = 13; // 击杀分（含连杀倍数加成，结算后不可被抢）
+  int32 kills       = 14; // 本局击杀数
+  int32 deaths      = 15; // 本局死亡数
+  int32 streak      = 16; // 当前连杀数（2 秒内连续击杀累加，超时清零）
 }
 
 // ----------------------------------------------------------------------------
@@ -252,4 +267,78 @@ message ClassSelectEvent {
   int32 player_id = 1; // 玩家 ID
   int32 class_id  = 2; // 最终职业
   int32 max_hp    = 3; // 该职业最大生命（随职业变化）
+}
+
+// ============================================================================
+// 第 22 轮：抢金币玩法 + 3 分钟计分赛
+//
+// 规则（服务端权威，客户端只做表现）：
+//   - 一局 180 秒，从房间第一个玩家进入开始计时；时间到进入结算，冻结一切战斗逻辑。
+//   - 场上 6 个固定金币点，初始全部刷出；被拾取后该点进入 10 秒冷却，冷却结束原地重生。
+//   - 玩家走到金币 0.9 米内自动拾取，每个金币 +10 金币分（无需按键，降低操作成本）。
+//   - 击杀 +20 基础击杀分；把被击杀者当前金币分的 50% 抢过来（向下取整），被抢方同步扣除。
+//   - 2 秒内连续击杀形成连杀：第 1 杀 ×1，2 连杀 ×2，3 连杀 ×4，4 连杀及以上封顶 ×8。
+//     倍数只放大「击杀基础分」，不放大抢来的金币分，避免一次连杀直接打崩经济。
+//   - 总积分 = 金币分 + 击杀分；时间到按总积分降序排名，第一名为冠军。
+// ============================================================================
+
+// 单个金币实体：位置固定（服务端定义的刷新区），只有存在与冷却两种状态
+message Coin {
+  int32 coin_id = 1; // 金币编号（0~5，对应固定刷新点）
+  float pos_x   = 2; // 刷新点 X（服务端权威）
+  float pos_y   = 3; // 刷新点 Y
+  bool  active  = 4; // true=在场可拾取；false=已被捡走、正在冷却
+}
+
+// 金币全量同步：进房、开新局、或客户端重连时下发，保证客户端与服务端完全一致
+message CoinSync {
+  repeated Coin coins  = 1; // 全部金币点的当前状态
+  int32 respawn_ms      = 2; // 拾取后重生冷却（毫秒，固定 10000）
+  int32 pick_score      = 3; // 单枚金币分值（固定 10）
+}
+
+// 金币被拾取：服务端广播给房间内所有人，供客户端播金币飞起、加分飘字与冷却表现
+message CoinPickEvent {
+  int32 coin_id   = 1; // 被拾取的金币编号
+  int64 player_id = 2; // 拾取者 playerId
+  int32 gain_score = 3; // 本次获得的积分
+  float pos_x     = 4; // 金币位置 X（飘字起点）
+  float pos_y     = 5; // 金币位置 Y
+  int32 total_score = 6; // 拾取者拾取后的总积分
+}
+
+// 本局状态与倒计时：每秒推送一次，阶段切换时立即推送
+message MatchStateEvent {
+  int32 phase       = 1; // 0=等待玩家 1=进行中 2=已结束（排行榜展示中）
+  int32 remain_ms   = 2; // 本局剩余毫秒（phase=1 时有效）
+  int32 round_index = 3; // 第几局（从 1 开始，结束后自动开下一局）
+}
+
+// 排行榜单条：结算面板与实时榜共用
+message ScoreEntry {
+  int64  player_id   = 1; // 玩家 ID
+  string player_name = 2; // 昵称（AI 训练机显示「AI 训练机」）
+  int32  total_score = 3; // 总积分（排序依据）
+  int32  coin_score  = 4; // 金币分
+  int32  kill_score  = 5; // 击杀分
+  int32  kills       = 6; // 击杀数
+  int32  deaths      = 7; // 死亡数
+  int32  class_id    = 8; // 职业 ID
+  bool   is_champion = 9; // 是否本局冠军
+  bool   is_bot      = 10; // 是否 AI 训练机
+}
+
+// 本局结算：时间到后广播全量排行榜，客户端据此弹出结算面板并冻结画面
+message MatchResultEvent {
+  repeated ScoreEntry entries = 1; // 已按总积分降序排好，直接按顺序展示即可
+  int64  champion_id          = 2; // 冠军 playerId（无人得分时为 0）
+  int32  round_index          = 3; // 本局序号
+}
+
+// 连杀播报：连杀达成时广播，客户端播「双杀 / 三杀 / 四杀」提示
+message StreakEvent {
+  int64 player_id  = 1; // 连杀者 playerId
+  int32 streak     = 2; // 当前连杀数（2 起才广播）
+  int32 multiplier = 3; // 本次击杀分倍数（2/4/8）
+  int32 bonus_score = 4; // 本次实际获得的击杀分（含倍数）
 }

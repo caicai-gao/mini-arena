@@ -2,6 +2,8 @@ package com.game.server;
 
 import com.game.protocol.GameProto;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -66,6 +68,16 @@ public final class ArenaWorld {
     public static final float SPEED_BUFF_MULT = 1.4f;                   // bit0 移速 +40%
     public static final float HASTE_COOLDOWN_MULT = 0.75f;              // bit1 攻速 +30%（400ms -> 300ms）
     public static final int REGEN_PER_SECOND = 5;                       // bit2 每秒回血 5
+
+    // ---- 第 22 轮：抢金币 + 3 分钟计分赛参数（服务端权威） ----
+    public static final long COIN_RESPAWN_MS = 10000L;                  // 金币拾取后 10 秒重生
+    public static final int COIN_PICK_SCORE = 10;                       // 单枚金币分值
+    public static final float COIN_PICK_RADIUS = 0.9f;                  // 拾取半径（米）
+    public static final long RESULT_FREEZE_MS = 15000L;                 // 结算后定格 15 秒再开下一局
+    public static final long MATCH_STATE_PUSH_INTERVAL_MS = 1000L;      // 倒计时推送间隔
+    public static final long STREAK_WINDOW_MS = 2000L;                  // 连杀窗口 2 秒
+    public static final int KILL_BASE_SCORE = 20;                       // 击杀基础分
+    public static final String BOT_DISPLAY_NAME = "AI 训练机";          // 排行榜中 bot 的昵称
 
     /**
      * 3 个占点能量柱（与客户端 Assets/Scripts/Battle/ArenaCaptureZones.cs 位置一致）：
@@ -158,6 +170,8 @@ public final class ArenaWorld {
     private final Queue<SkillInput> pendingSkills = new ConcurrentLinkedQueue<>();
     private final Queue<long[]> pendingClassSelects = new ConcurrentLinkedQueue<>(); // [playerId, classId]
     private final List<PendingHeavy> pendingHeavies = new ArrayList<>();
+    // 第 22 轮：已单独发过 CoinSync 的玩家 -> 所在房间号，用于进房时补发一次金币全量
+    private final Map<Long, String> coinSyncSentRoom = new ConcurrentHashMap<>();
 
     private ArenaWorld() { }
 
@@ -212,6 +226,7 @@ public final class ArenaWorld {
         pendingSkills.removeIf(s -> s.casterId == playerId);
         pendingClassSelects.removeIf(c -> c[0] == playerId);
         pendingHeavies.removeIf(h -> h.attackerId == playerId);
+        coinSyncSentRoom.remove(playerId); // 第 22 轮：下次进房时重新发一次 CoinSync
     }
 
     /** 取（必要时创建）玩家战斗状态；仅 tick 线程调用 */
@@ -254,80 +269,97 @@ public final class ArenaWorld {
             for (Session session : members) participantIds.add(session.getPlayerId());
             if (bot != null) participantIds.add(bot.playerId);
 
-            // 2. 处理自动复活（真人 2.5s 回出生点，bot 3s 随机位置）
-            processRespawns(nowMs, room, participantIds);
+            // ---- 第 22 轮：比赛生命周期（房间有真人且 phase!=1 时开新局；无真人 phase 归 0） ----
+            if (members.isEmpty()) {
+                room.phase = 0;
+            } else if (room.phase != 1) {
+                // 结算冻结 15 秒后才自动开下一局；首次开赛（phase=0）立即开
+                if (room.phase == 0 || (room.phase == 2 && nowMs - room.lastResultMs >= RESULT_FREEZE_MS)) {
+                    startRound(room, nowMs, participantIds);
+                    pushMatchState(room, nowMs, true); // 阶段切换立刻补发
+                }
+            }
+            // 时间到：结束本局、立即广播结算排行榜
+            if (room.phase == 1 && nowMs >= room.matchEndMs) {
+                endRound(room, nowMs, members, bot);
+                pushMatchState(room, nowMs, true); // 阶段切换立刻补发
+            }
 
-            // 2.5 统一递减 buff、按回血 buff 每秒 +5 HP（20Hz tick，dt=50ms）
-            long dtMs = (long) (FIXED_DT * 1000L);
-            for (long pid : participantIds) {
-                CombatState cs = combatState(pid);
-                cs.tickBuffs(dtMs);
-                if (cs.alive && cs.hasBuff(BuffState.BUFF_REGEN)) {
-                    // 用浮点余量累加：5/s * 0.05s = 0.25/tick，攒满 1 点才加血，杜绝四舍五入归零
-                    cs.regenRemainder += REGEN_PER_SECOND * FIXED_DT;
-                    int heal = (int) cs.regenRemainder;
-                    if (heal > 0) {
-                        cs.regenRemainder -= heal;
-                        cs.hp = Math.min(cs.maxHp, cs.hp + heal);
+            // 第 22 轮：结算后 15 秒冻结展示期——跳过移动/攻击/技能/占点/buff/bot AI/金币刷新，
+            // 只广播冻结的 PlayerPositionBroadcast（保证画面定格、人机不再攻击）
+            boolean frozen = room.phase == 2 && (nowMs - room.lastResultMs) < RESULT_FREEZE_MS;
+            if (!frozen) {
+                // 2. 处理自动复活（真人 2.5s 回出生点，bot 3s 随机位置）
+                processRespawns(nowMs, room, participantIds);
+
+                // 2.5 统一递减 buff、按回血 buff 每秒 +5 HP（20Hz tick，dt=50ms）
+                long dtMs = (long) (FIXED_DT * 1000L);
+                for (long pid : participantIds) {
+                    CombatState cs = combatState(pid);
+                    cs.tickBuffs(dtMs);
+                    if (cs.alive && cs.hasBuff(BuffState.BUFF_REGEN)) {
+                        // 用浮点余量累加：5/s * 0.05s = 0.25/tick，攒满 1 点才加血，杜绝四舍五入归零
+                        cs.regenRemainder += REGEN_PER_SECOND * FIXED_DT;
+                        int heal = (int) cs.regenRemainder;
+                        if (heal > 0) {
+                            cs.regenRemainder -= heal;
+                            cs.hp = Math.min(cs.maxHp, cs.hp + heal);
+                        }
+                    } else {
+                        cs.regenRemainder = 0f;
                     }
-                } else {
-                    cs.regenRemainder = 0f;
                 }
-            }
 
-            // 2.6 占点能量柱：累计站圈秒数，满 2 秒广播 ZoneClaimEvent 并授予 buff 15 秒
-            processCaptureZones(room, participantIds);
+                // 2.6 占点能量柱：累计站圈秒数，满 2 秒广播 ZoneClaimEvent 并授予 buff 15 秒
+                processCaptureZones(room, participantIds);
 
-            // 3. 处理本房间成员（真人）的攻击请求
-            for (AttackInput attack : attacks) {
-                if (room.contains(attack.attackerId)) {
-                    processAttack(nowMs, attack, room, participantIds);
+                // 3. 处理本房间成员（真人）的攻击请求
+                for (AttackInput attack : attacks) {
+                    if (room.contains(attack.attackerId)) {
+                        processAttack(nowMs, attack, room, participantIds);
+                    }
                 }
-            }
 
-            // 3.5 处理到期的重击前摇（判定朝向取发起时刻）
-            resolvePendingHeavies(nowMs, room, participantIds);
+                // 3.5 处理到期的重击前摇（判定朝向取发起时刻）
+                resolvePendingHeavies(nowMs, room, participantIds);
 
-            // 3.6 处理本房间成员的技能请求
-            for (SkillInput skill : skills) {
-                if (room.contains(skill.casterId)) {
-                    processSkill(nowMs, skill, room, participantIds);
+                // 3.6 处理本房间成员的技能请求
+                for (SkillInput skill : skills) {
+                    if (room.contains(skill.casterId)) {
+                        processSkill(nowMs, skill, room, participantIds);
+                    }
                 }
-            }
 
-            // 3.7 处理职业选择：切换职业、同步 maxHp、广播 ClassSelectEvent
-            for (long[] sel : classSelects) {
-                if (room.contains(sel[0])) {
-                    applyClassSelect(room, sel[0], (int) sel[1]);
+                // 3.7 处理职业选择：切换职业、同步 maxHp、广播 ClassSelectEvent
+                for (long[] sel : classSelects) {
+                    if (room.contains(sel[0])) {
+                        applyClassSelect(room, sel[0], (int) sel[1]);
+                    }
                 }
+
+                // 4. AI 训练机行为：朝最近存活真人移动 + 近身攻击
+                if (bot != null) {
+                    stepBot(nowMs, room, bot, participantIds);
+                }
+
+                // 4.5 第 22 轮：金币拾取与冷却重生
+                processCoins(nowMs, room, participantIds);
+
+                // 4.6 第 22 轮：每 1000ms 推送一次本局倒计时
+                pushMatchState(room, nowMs, false);
             }
 
-            // 4. AI 训练机行为：朝最近存活真人移动 + 近身攻击
-            if (bot != null) {
-                stepBot(nowMs, room, bot, participantIds);
-            }
-
-            // 5. 结算位置并组装带战斗状态的全量快照
+            // 5. 结算位置并组装带战斗状态的全量快照（冻结期直接用当前位置，不推进一步）
             GameProto.PlayerPositionBroadcast.Builder broadcast =
                     GameProto.PlayerPositionBroadcast.newBuilder()
                             .setServerTime(nowMs);
 
             for (long playerId : participantIds) {
                 alivePlayerIds.add(playerId);
-                float[] state = stepPlayer(playerId, isBot(room, playerId));
+                float[] state = frozen ? positions.get(playerId) : null;
+                if (state == null) state = stepPlayer(playerId, isBot(room, playerId));
                 CombatState cs = combatState(playerId);
-                broadcast.addStates(GameProto.PlayerState.newBuilder()
-                        .setPlayerId(playerId)
-                        .setPosX(state[0])
-                        .setPosY(state[1])
-                        .setFacing(state[2])
-                        .setHp(cs.hp)
-                        .setMaxHp(cs.maxHp)
-                        .setAlive(cs.alive)
-                        .setScore(cs.score)
-                        .setBuffFlags(cs.buffFlags(nowMs))
-                        .setClassId(cs.classId)
-                        .build());
+                broadcast.addStates(buildPlayerState(playerId, state, cs, nowMs));
             }
 
             // 6. 只把本房间快照发给本房间真人客户端（bot 无连接）
@@ -337,12 +369,187 @@ public final class ArenaWorld {
             for (Session session : members) {
                 SessionManager.getInstance().send(session.getChannel(), packet);
             }
+
+            // 6.5 第 22 轮：进房时给新玩家单独补发一次 CoinSync 全量
+            for (Session session : members) {
+                long pid = session.getPlayerId();
+                if (!room.getRoomId().equals(coinSyncSentRoom.get(pid))) {
+                    SessionManager.getInstance().send(session.getChannel(),
+                            GameProto.Packet.newBuilder().setCoinSync(buildCoinSync(room)).build());
+                    coinSyncSentRoom.put(pid, room.getRoomId());
+                }
+            }
         }
 
         // 7. 兜底清理：不在任何房间里的残留状态直接丢弃
         positions.keySet().retainAll(alivePlayerIds);
         inputs.keySet().retainAll(alivePlayerIds);
         combatStates.keySet().retainAll(alivePlayerIds);
+    }
+
+    // ---- 第 22 轮：比赛生命周期、金币、排行榜与 PlayerState 组装 ----
+
+    /** 开新一局：局号+1、3 分钟倒计时、所有参战者重置计分与状态、6 个金币全刷出 */
+    private void startRound(Room room, long nowMs, List<Long> participantIds) {
+        room.startRound(nowMs);
+        for (long pid : participantIds) {
+            combatState(pid).resetForNewRound();
+            inputs.put(pid, new int[] { 0, 0 });
+        }
+        if (room.getBot() != null) room.getBot().windupStartMs = -1L;
+        pendingHeavies.removeIf(h -> participantIds.contains(h.attackerId));
+        broadcastToRoom(room, GameProto.Packet.newBuilder().setCoinSync(buildCoinSync(room)).build());
+        System.out.println("[比赛] 房间 " + room.getRoomId() + " 第 " + room.roundIndex
+                + " 局开始，180 秒，6 金币刷新");
+    }
+
+    /** 结束本局：phase=2、记录结算时刻、立即广播按总积分排序的 MatchResultEvent */
+    private void endRound(Room room, long nowMs, List<Session> members, Bot bot) {
+        room.endRound(nowMs);
+        List<GameProto.ScoreEntry> entries = new ArrayList<>();
+        for (Session s : members) {
+            long pid = s.getPlayerId();
+            CombatState cs = combatState(pid);
+            String name = (s.getAccount() == null || s.getAccount().trim().isEmpty())
+                    ? ("玩家" + pid) : s.getAccount();
+            entries.add(buildScoreEntry(pid, name, cs, false));
+        }
+        if (bot != null) {
+            entries.add(buildScoreEntry(bot.playerId, BOT_DISPLAY_NAME,
+                    combatState(bot.playerId), true));
+        }
+        // 排序：total_score 降序，同分 kills 降序，再 deaths 升序
+        Collections.sort(entries, new Comparator<GameProto.ScoreEntry>() {
+            @Override
+            public int compare(GameProto.ScoreEntry a, GameProto.ScoreEntry b) {
+                if (a.getTotalScore() != b.getTotalScore()) return Integer.compare(b.getTotalScore(), a.getTotalScore());
+                if (a.getKills() != b.getKills()) return Integer.compare(b.getKills(), a.getKills());
+                return Integer.compare(a.getDeaths(), b.getDeaths());
+            }
+        });
+        // 全 0 分时 champion_id=0 且无人标记冠军；否则第一名 is_champion=true
+        long championId = 0L;
+        if (!entries.isEmpty() && entries.get(0).getTotalScore() > 0) {
+            championId = entries.get(0).getPlayerId();
+            GameProto.ScoreEntry first = entries.get(0);
+            entries.set(0, first.toBuilder().setIsChampion(true).build());
+        }
+        broadcastToRoom(room, GameProto.Packet.newBuilder()
+                .setMatchResultEvent(GameProto.MatchResultEvent.newBuilder()
+                        .addAllEntries(entries)
+                        .setChampionId(championId)
+                        .setRoundIndex(room.roundIndex))
+                .build());
+        System.out.println("[比赛] 房间 " + room.getRoomId() + " 第 " + room.roundIndex
+                + " 局结束，champion=" + championId + " 定格 15 秒");
+    }
+
+    private static GameProto.ScoreEntry buildScoreEntry(long pid, String name, CombatState cs, boolean isBot) {
+        return GameProto.ScoreEntry.newBuilder()
+                .setPlayerId(pid)
+                .setPlayerName(name)
+                .setTotalScore(cs.totalScore())
+                .setCoinScore(cs.coinScore)
+                .setKillScore(cs.killScore)
+                .setKills(cs.kills)
+                .setDeaths(cs.deaths)
+                .setClassId(cs.classId)
+                .setIsBot(isBot)
+                .build();
+    }
+
+    /** 每 1000ms 广播一次 MatchStateEvent，force=true 时阶段切换立刻补发 */
+    private void pushMatchState(Room room, long nowMs, boolean force) {
+        if (!force && (nowMs - room.lastStatePushMs) < MATCH_STATE_PUSH_INTERVAL_MS) return;
+        room.lastStatePushMs = nowMs;
+        int remainMs = (int) Math.max(0L, room.matchEndMs - nowMs);
+        broadcastToRoom(room, GameProto.Packet.newBuilder()
+                .setMatchStateEvent(GameProto.MatchStateEvent.newBuilder()
+                        .setPhase(room.phase)
+                        .setRemainMs(remainMs)
+                        .setRoundIndex(room.roundIndex))
+                .build());
+    }
+
+    /** 构建金币全量同步（respawn_ms=10000、pick_score=10） */
+    private static GameProto.CoinSync buildCoinSync(Room room) {
+        GameProto.CoinSync.Builder b = GameProto.CoinSync.newBuilder()
+                .setRespawnMs((int) COIN_RESPAWN_MS)
+                .setPickScore(COIN_PICK_SCORE);
+        for (Room.CoinSpot c : room.coins()) {
+            b.addCoins(GameProto.Coin.newBuilder()
+                    .setCoinId(c.coinId)
+                    .setPosX(c.x)
+                    .setPosY(c.y)
+                    .setActive(c.active));
+        }
+        return b.build();
+    }
+
+    /** 金币拾取（<=0.9 米自动拾取 +10 金币分）与冷却到期重生（广播 CoinSync 全量） */
+    private void processCoins(long nowMs, Room room, List<Long> participantIds) {
+        List<Room.CoinSpot> coins = room.coins();
+        boolean respawned = false;
+        for (Room.CoinSpot c : coins) {
+            if (!c.active && nowMs >= c.respawnAtMs) {
+                c.active = true;
+                respawned = true;
+            }
+        }
+        boolean picked = false;
+        for (long pid : participantIds) {
+            CombatState cs = combatState(pid);
+            if (!cs.alive) continue;
+            float[] p = positions.get(pid);
+            if (p == null) continue;
+            for (Room.CoinSpot c : coins) {
+                if (!c.active) continue;
+                float dx = p[0] - c.x, dy = p[1] - c.y;
+                if (dx * dx + dy * dy <= COIN_PICK_RADIUS * COIN_PICK_RADIUS) {
+                    c.active = false;
+                    c.respawnAtMs = nowMs + COIN_RESPAWN_MS;
+                    cs.addCoinScore(COIN_PICK_SCORE);
+                    broadcastToRoom(room, GameProto.Packet.newBuilder()
+                            .setCoinPickEvent(GameProto.CoinPickEvent.newBuilder()
+                                    .setCoinId(c.coinId)
+                                    .setPlayerId(pid)
+                                    .setGainScore(COIN_PICK_SCORE)
+                                    .setPosX(c.x)
+                                    .setPosY(c.y)
+                                    .setTotalScore(cs.totalScore()))
+                            .build());
+                    picked = true;
+                    System.out.println("[金币] pid=" + pid + " 拾取 coin=" + c.coinId
+                            + " +" + COIN_PICK_SCORE + " 总分=" + cs.totalScore());
+                }
+            }
+        }
+        // 冷却到期 active=true 后（或拾取后）广播一次 CoinSync 全量
+        if (respawned || picked) {
+            broadcastToRoom(room, GameProto.Packet.newBuilder().setCoinSync(buildCoinSync(room)).build());
+        }
+    }
+
+    /** 组装 PlayerState：补 total_score/coin_score/kill_score/kills/deaths/streak，score 继续填 kills */
+    private static GameProto.PlayerState buildPlayerState(long playerId, float[] state, CombatState cs, long nowMs) {
+        return GameProto.PlayerState.newBuilder()
+                .setPlayerId(playerId)
+                .setPosX(state[0])
+                .setPosY(state[1])
+                .setFacing(state[2])
+                .setHp(cs.hp)
+                .setMaxHp(cs.maxHp)
+                .setAlive(cs.alive)
+                .setScore(cs.kills)
+                .setBuffFlags(cs.buffFlags(nowMs))
+                .setClassId(cs.classId)
+                .setTotalScore(cs.totalScore())
+                .setCoinScore(cs.coinScore)
+                .setKillScore(cs.killScore)
+                .setKills(cs.kills)
+                .setDeaths(cs.deaths)
+                .setStreak(cs.streak)
+                .build();
     }
 
     /** 判断某 playerId 是否是房间里的 bot */
@@ -786,16 +993,43 @@ public final class ArenaWorld {
             target.pendingRespawn = true;
             // bot 死后 3 秒随机重生，真人 2.5 秒回出生点
             target.respawnAtMs = nowMs + (targetIsBot ? Bot.RESPAWN_DELAY_MS : CombatState.RESPAWN_DELAY_MS);
-            if (attackerId < Bot.BOT_ID_START) {
-                atk.score += 1; // 仅真人计分，bot score 恒 0
-            }
+
+            // ---- 第 22 轮：击杀积分 + 连杀倍数 + 抢金币分（真人与 bot 同样适用） ----
+            // 2 秒内连续击杀累加连杀数，超时重置为 1
+            if (nowMs - atk.lastKillMs <= STREAK_WINDOW_MS) atk.streak++;
+            else atk.streak = 1;
+            atk.lastKillMs = nowMs;
+            int mult = atk.streak <= 1 ? 1 : (atk.streak == 2 ? 2 : (atk.streak == 3 ? 4 : 8));
+            int killBonus = KILL_BASE_SCORE * mult;
+            atk.addKillScore(killBonus);
+            // 抢走被击杀者当前金币分的 50%（整数除法），被抢方同步扣除
+            int steal = target.coinScore / 2;
+            atk.coinScore += steal;
+            target.coinScore -= steal;
+            // 击杀/死亡计数与连杀清零
+            atk.kills++;
+            atk.score += 1; // 兼容旧 score 字段（PlayerState.score 现填 kills）
+            target.onDeath();
+            target.streak = 0;
+
             broadcastToRoom(room, GameProto.Packet.newBuilder()
                     .setKillEvent(GameProto.KillEvent.newBuilder()
                             .setKillerId((int) attackerId)
                             .setVictimId((int) targetId))
                     .build());
+            // 连杀 >=2 额外广播 StreakEvent
+            if (atk.streak >= 2) {
+                broadcastToRoom(room, GameProto.Packet.newBuilder()
+                        .setStreakEvent(GameProto.StreakEvent.newBuilder()
+                                .setPlayerId(attackerId)
+                                .setStreak(atk.streak)
+                                .setMultiplier(mult)
+                                .setBonusScore(killBonus))
+                        .build());
+            }
             System.out.println("[战斗] 击杀 killer=" + attackerId + " victim=" + targetId
-                    + " killerScore=" + atk.score
+                    + " kills=" + atk.kills + " 连杀=" + atk.streak + "x" + mult
+                    + " 击杀分+" + killBonus + " 抢金币+" + steal
                     + " " + (targetIsBot ? "3秒后重生" : "2.5秒后复活"));
         }
     }

@@ -45,6 +45,9 @@ namespace Game.UIMgr
         private RectTransform topLeftPanel, topRightPanel;
         private RectTransform hpFill;
         private Text hpText, classKillsText, buffText;
+        // 第 22 轮：左上倒计时与积分行
+        private Text matchStateText, matchScoreText;
+        private int matchPhase, matchRemainMs, matchRoundIndex;
         private readonly Text[] rightLines = new Text[4];
         private readonly RectTransform[] slotBg = new RectTransform[4];
         private readonly RectTransform[] slotFill = new RectTransform[4];
@@ -67,6 +70,9 @@ namespace Game.UIMgr
         private Text volumeBtnText;
         private const string VolumeMuteKey = "MiniArena_SoundMuted";
         private bool soundMuted;
+
+        // 第 22 轮：动态挂载的金币表现组件
+        private CoinField coinField;
 
         // 缓存上次的文本，仅在内容变化时重算面板宽度，避免每帧 ForceUpdateCanvases
         private string lastLeft2, lastLeft3;
@@ -101,6 +107,12 @@ namespace Game.UIMgr
                 combat.OnBattleResult += HandleBattleResult;
                 combat.OnRoundReset += HandleRoundReset;
             }
+
+            // 第 22 轮：动态挂载金币表现组件（不改场景 .unity），并订阅计分赛网络消息
+            coinField = GetComponent<CoinField>();
+            if (coinField == null) coinField = gameObject.AddComponent<CoinField>();
+            coinField.Init(netClient);
+            if (netClient != null) netClient.OnPacket += HandleMatchPacket;
         }
 
         private void OnDestroy()
@@ -111,6 +123,103 @@ namespace Game.UIMgr
                 combat.OnBattleResult -= HandleBattleResult;
                 combat.OnRoundReset -= HandleRoundReset;
             }
+            if (netClient != null) netClient.OnPacket -= HandleMatchPacket;
+        }
+
+        /// <summary>第 22 轮：处理倒计时、连杀与结算排行榜消息</summary>
+        private void HandleMatchPacket(Game.Protocol.Packet packet)
+        {
+            if (packet == null) return;
+            switch (packet.BodyCase)
+            {
+                case Game.Protocol.Packet.BodyOneofCase.MatchStateEvent:
+                    HandleMatchState(packet.MatchStateEvent);
+                    break;
+                case Game.Protocol.Packet.BodyOneofCase.StreakEvent:
+                    HandleStreakEvent(packet.StreakEvent);
+                    break;
+                case Game.Protocol.Packet.BodyOneofCase.MatchResultEvent:
+                    HandleMatchResult(packet.MatchResultEvent);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        private void HandleMatchState(Game.Protocol.MatchStateEvent ev)
+        {
+            if (ev == null) return;
+            matchPhase = ev.Phase;
+            matchRemainMs = ev.RemainMs;
+            matchRoundIndex = ev.RoundIndex;
+            // 收到 phase=1 的新一局：自动隐藏上一局排行榜面板
+            if (ev.Phase == 1 && resultRoot != null) resultRoot.SetActive(false);
+        }
+
+        private void HandleStreakEvent(Game.Protocol.StreakEvent ev)
+        {
+            if (ev == null || combat == null || ev.PlayerId != combat.LocalPlayerId) return;
+            if (killAnnounceText == null || multiKillText == null) return;
+            killAnnounceText.text = "连杀 ×" + ev.Multiplier;
+            multiKillText.text = ev.Streak == 2 ? "双杀 ×2"
+                : ev.Streak == 3 ? "三杀 ×4"
+                : ev.Streak >= 4 ? "四杀 ×8" : string.Empty;
+            multiKillText.fontSize = 44;
+            killAnnounceTimer = KillAnnounceDuration;
+            Debug.Log($"[连杀] streak={ev.Streak} mult={ev.Multiplier} bonus={ev.BonusScore}");
+        }
+
+        /// <summary>第 22 轮：显示 3 分钟计分赛排行榜（复用 resultRoot/resultTitle/resultBody）</summary>
+        private void HandleMatchResult(Game.Protocol.MatchResultEvent ev)
+        {
+            if (ev == null || resultRoot == null) return;
+            int count = ev.Entries.Count;
+            Game.Protocol.ScoreEntry champion = null;
+            for (int i = 0; i < count; i++)
+            {
+                if (ev.Entries[i].IsChampion || ev.Entries[i].PlayerId == ev.ChampionId)
+                {
+                    champion = ev.Entries[i];
+                    break;
+                }
+            }
+            string title = champion != null
+                ? $"第 {ev.RoundIndex} 局结束 · 冠军：{champion.PlayerName}（{champion.TotalScore}）"
+                : $"第 {ev.RoundIndex} 局结束";
+            resultTitle.text = title;
+            resultTitle.color = new Color(0.55f, 0.98f, 1f, 1f);
+            resultTitle.fontSize = 24;
+
+            var sb = new System.Text.StringBuilder();
+            int rows = Mathf.Min(count, 8);
+            for (int i = 0; i < rows; i++)
+            {
+                Game.Protocol.ScoreEntry e = ev.Entries[i];
+                string name = e.IsBot ? e.PlayerName + "(AI)" : e.PlayerName;
+                // 列宽对齐：昵称 12 字符宽、总分 4 位
+                string line = $"{i + 1}. {PadDisplay(name, 12)} 总分 {e.TotalScore,4}  " +
+                              $"金币 {e.CoinScore,3} / 击杀 {e.KillScore,3}  " +
+                              $"{e.Kills}杀 {e.Deaths}死" +
+                              (e.IsChampion ? "  冠军" : string.Empty);
+                if (e.IsChampion) sb.AppendLine($"<color=#FFD24D>{line}</color>");
+                else sb.AppendLine(line);
+            }
+            resultBody.text = sb.ToString();
+            resultBody.fontSize = 16;
+            resultBody.alignment = TextAnchor.UpperLeft;
+            resultBody.rectTransform.sizeDelta = new Vector2(620f, 180f);
+            resultBody.rectTransform.anchoredPosition = new Vector2(0f, -10f);
+            resultRoot.SetActive(true);
+            Debug.Log($"[排行榜] 第 {ev.RoundIndex} 局 champion={ev.ChampionId} rows={rows}");
+        }
+
+        /// <summary>按显示宽度补齐（中文按 2 列、ASCII 按 1 列），让排行榜昵称列对齐</summary>
+        private static string PadDisplay(string s, int width)
+        {
+            if (s == null) s = string.Empty;
+            int cols = 0;
+            foreach (char c in s) cols += c > 127 ? 2 : 1;
+            return cols >= width ? s : s + new string(' ', width - cols);
         }
 
         private void HandleRoundReset()
@@ -137,8 +246,13 @@ namespace Game.UIMgr
             if (resultRoot == null) return;
             // 第 19 轮：手动点「结算」显示「本局结束」不判胜负；判胜负触发的保留「胜利/失败」
             resultTitle.text = r.Manual ? "本局结束" : (r.Victory ? "胜利" : "失败");
+            resultTitle.fontSize = 34; // 第 22 轮：恢复手动结算标题字号（排行榜会改为 24）
             resultTitle.color = r.Manual ? new Color(0.55f, 0.98f, 1f, 1f)
                 : (r.Victory ? new Color(0.45f, 1f, 0.65f, 1f) : new Color(1f, 0.55f, 0.45f, 1f));
+            resultBody.fontSize = BodySize; // 第 22 轮：恢复手动结算正文样式
+            resultBody.alignment = TextAnchor.UpperCenter;
+            resultBody.rectTransform.sizeDelta = new Vector2(620f, 180f);
+            resultBody.rectTransform.anchoredPosition = new Vector2(0f, -34f);
             resultBody.text =
                 $"击杀数：{r.Kills}\n" +
                 $"死亡数：{r.Deaths}\n" +
@@ -207,9 +321,9 @@ namespace Game.UIMgr
             flashRight = UGuiFactory.CreateImage(root, "FlashRight", flash,
                 new Vector2(1, 0), new Vector2(1, 1), new Vector2(40f, 0), new Vector2(-20f, 0)).rectTransform;
 
-            // ---- 左上：血条 + 三行独立 Text ----
+            // ---- 左上：血条 + 三行战斗 Text + 第 22 轮两行（倒计时 / 积分） ----
             topLeftPanel = UGuiFactory.CreateImage(root, "TopLeftPanel", new Color(0f, 0f, 0f, 0.72f),
-                new Vector2(0, 1), new Vector2(0, 1), new Vector2(284f, 140f), new Vector2(12f, -12f)).rectTransform;
+                new Vector2(0, 1), new Vector2(0, 1), new Vector2(320f, 196f), new Vector2(12f, -12f)).rectTransform;
 
             UGuiFactory.CreateImage(topLeftPanel, "HpBorder", new Color(0.75f, 0.12f, 0.15f, 1f),
                 new Vector2(0, 1), new Vector2(0, 1), new Vector2(264f, 26f), new Vector2(Pad, -Pad));
@@ -228,6 +342,14 @@ namespace Game.UIMgr
             buffText = UGuiFactory.CreateText(topLeftPanel, "BuffText", "Buff: 无", BodySize, Mint,
                 TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(0, 1), new Vector2(300f, LineH),
                 new Vector2(Pad, top - 2f * (LineH + LineGap)));
+            // 第 22 轮：倒计时行与本局积分行
+            matchStateText = UGuiFactory.CreateText(topLeftPanel, "MatchStateText", "本局 03:00", BodySize, Cyan,
+                TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(0, 1), new Vector2(340f, LineH),
+                new Vector2(Pad, top - 3f * (LineH + LineGap)));
+            matchScoreText = UGuiFactory.CreateText(topLeftPanel, "MatchScoreText", "积分 0（金币 0 / 击杀 0）", BodySize,
+                new Color(1f, 0.85f, 0.35f, 1f), TextAnchor.UpperLeft,
+                new Vector2(0, 1), new Vector2(0, 1), new Vector2(340f, LineH),
+                new Vector2(Pad, top - 4f * (LineH + LineGap)));
 
             // ---- 右上：四条独立一行、右对齐 ----
             topRightPanel = UGuiFactory.CreateImage(root, "TopRightPanel", new Color(0f, 0f, 0f, 0.72f),
@@ -306,24 +428,26 @@ namespace Game.UIMgr
                 new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(1000f, 40f), new Vector2(0f, 120f));
             RectTransform card = UGuiFactory.CreateImage(rr, "ResultCardBorder", new Color(0.35f, 0.85f, 1f, 0.95f),
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(524f, 444f), Vector2.zero).rectTransform;
+                new Vector2(664f, 444f), Vector2.zero).rectTransform; // 第 22 轮：加宽以容纳排行榜列
             UGuiFactory.CreateImage(card, "ResultCardBg", new Color(0.02f, 0.04f, 0.07f, 0.95f),
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(520f, 440f), Vector2.zero);
+                new Vector2(660f, 440f), Vector2.zero);
             UGuiFactory.CreateText(card, "ResultHeader", "战斗结算", 28,
                 new Color(0.55f, 0.98f, 1f, 1f), TextAnchor.MiddleCenter,
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(480f, 48f), new Vector2(0f, 170f));
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(600f, 48f), new Vector2(0f, 170f));
             resultTitle = UGuiFactory.CreateText(card, "ResultWinLose", "", 34,
                 new Color(0.45f, 1f, 0.65f, 1f), TextAnchor.MiddleCenter,
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(480f, 56f), new Vector2(0f, 118f));
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(620f, 56f), new Vector2(0f, 118f));
             resultBody = UGuiFactory.CreateText(card, "ResultBody", "", BodySize,
                 Primary, TextAnchor.UpperCenter,
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(460f, 180f), new Vector2(0f, -34f));
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(620f, 180f), new Vector2(0f, -34f));
+            resultBody.supportRichText = true; // 第 22 轮：排行榜冠军行金色高亮需要富文本
             UGuiFactory.CreateButton(card, "BtnRematch", "再来一局", TitleSize,
                 new Vector2(200f, 50f), new Vector2(-112f, -160f), OnRematch);
             UGuiFactory.CreateButton(card, "BtnBackMenu", "返回主菜单", TitleSize,
                 new Vector2(200f, 50f), new Vector2(112f, -160f), OnBackToMenu);
             resultRoot.SetActive(false);
+            LayoutTopLeft(); // 第 22 轮：按包含倒计时/积分在内的五行实测左上初始尺寸
         }
 
         private void OnManualResult()
@@ -420,19 +544,37 @@ namespace Game.UIMgr
                 buffText.text = line3;
                 LayoutTopLeft();
             }
+            // 第 22 轮：倒计时行（剩余 <30 秒变红，phase=2 显示「本局结束」）
+            if (matchPhase == 2)
+            {
+                matchStateText.text = "本局结束";
+                matchStateText.color = new Color(1f, 0.8f, 0.35f, 1f);
+            }
+            else
+            {
+                int sec = Mathf.Max(0, matchRemainMs / 1000);
+                matchStateText.text = $"本局 {sec / 60:D2}:{sec % 60:D2}";
+                bool urgent = matchRemainMs > 0 && matchRemainMs < 30000;
+                matchStateText.color = urgent ? new Color(1f, 0.32f, 0.32f, 1f) : Cyan;
+            }
+            // 第 22 轮：本局积分行（取我方 PlayerState 的 total/coin/kill score）
+            matchScoreText.text = $"积分 {combat.LocalTotalScore}（金币 {combat.LocalCoinScore} / 击杀 {combat.LocalKillScore}）";
         }
 
-        /// <summary>用 preferredWidth/Height 实测左上三行所需面板尺寸，保证不裁切</summary>
+        /// <summary>用 preferredWidth/Height 实测左上五行所需面板尺寸，保证不裁切</summary>
         private void LayoutTopLeft()
         {
-            Vector2 need = UGuiFactory.MeasurePanel(BodySize, Pad, LineGap, hpText, classKillsText, buffText);
+            Vector2 need = UGuiFactory.MeasurePanel(BodySize, Pad, LineGap,
+                hpText, classKillsText, buffText, matchStateText, matchScoreText);
             float w = Mathf.Max(260f + Pad * 2f, need.x);
-            float h = Pad + 22f + 8f + (LineH * 3f + LineGap * 2f) + Pad;
+            float h = Pad + 22f + 8f + (LineH * 5f + LineGap * 4f) + Pad;
             topLeftPanel.sizeDelta = new Vector2(w, h);
-            // 三行文字宽度同步到面板可用宽度，长 Buff 行也不会被裁
+            // 各行文字宽度同步到面板可用宽度，长 Buff 行也不会被裁
             hpText.rectTransform.sizeDelta = new Vector2(w - Pad * 2f, LineH);
             classKillsText.rectTransform.sizeDelta = new Vector2(w - Pad * 2f, LineH);
             buffText.rectTransform.sizeDelta = new Vector2(w - Pad * 2f, LineH);
+            matchStateText.rectTransform.sizeDelta = new Vector2(w - Pad * 2f, LineH);
+            matchScoreText.rectTransform.sizeDelta = new Vector2(w - Pad * 2f, LineH);
         }
 
         private string BuildBuffLine()

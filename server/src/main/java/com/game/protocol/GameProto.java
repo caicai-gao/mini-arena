@@ -586,6 +586,141 @@ public final class GameProto {
      */
     com.game.protocol.GameProto.ClassSelectEventOrBuilder getClassSelectEventOrBuilder();
 
+    /**
+     * <pre>
+     * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+     * </pre>
+     *
+     * <code>.game.CoinSync coin_sync = 22;</code>
+     * @return Whether the coinSync field is set.
+     */
+    boolean hasCoinSync();
+    /**
+     * <pre>
+     * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+     * </pre>
+     *
+     * <code>.game.CoinSync coin_sync = 22;</code>
+     * @return The coinSync.
+     */
+    com.game.protocol.GameProto.CoinSync getCoinSync();
+    /**
+     * <pre>
+     * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+     * </pre>
+     *
+     * <code>.game.CoinSync coin_sync = 22;</code>
+     */
+    com.game.protocol.GameProto.CoinSyncOrBuilder getCoinSyncOrBuilder();
+
+    /**
+     * <pre>
+     * 金币被拾取：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+     * @return Whether the coinPickEvent field is set.
+     */
+    boolean hasCoinPickEvent();
+    /**
+     * <pre>
+     * 金币被拾取：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+     * @return The coinPickEvent.
+     */
+    com.game.protocol.GameProto.CoinPickEvent getCoinPickEvent();
+    /**
+     * <pre>
+     * 金币被拾取：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+     */
+    com.game.protocol.GameProto.CoinPickEventOrBuilder getCoinPickEventOrBuilder();
+
+    /**
+     * <pre>
+     * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchStateEvent match_state_event = 24;</code>
+     * @return Whether the matchStateEvent field is set.
+     */
+    boolean hasMatchStateEvent();
+    /**
+     * <pre>
+     * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchStateEvent match_state_event = 24;</code>
+     * @return The matchStateEvent.
+     */
+    com.game.protocol.GameProto.MatchStateEvent getMatchStateEvent();
+    /**
+     * <pre>
+     * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchStateEvent match_state_event = 24;</code>
+     */
+    com.game.protocol.GameProto.MatchStateEventOrBuilder getMatchStateEventOrBuilder();
+
+    /**
+     * <pre>
+     * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchResultEvent match_result_event = 25;</code>
+     * @return Whether the matchResultEvent field is set.
+     */
+    boolean hasMatchResultEvent();
+    /**
+     * <pre>
+     * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchResultEvent match_result_event = 25;</code>
+     * @return The matchResultEvent.
+     */
+    com.game.protocol.GameProto.MatchResultEvent getMatchResultEvent();
+    /**
+     * <pre>
+     * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchResultEvent match_result_event = 25;</code>
+     */
+    com.game.protocol.GameProto.MatchResultEventOrBuilder getMatchResultEventOrBuilder();
+
+    /**
+     * <pre>
+     * 连杀播报：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.StreakEvent streak_event = 26;</code>
+     * @return Whether the streakEvent field is set.
+     */
+    boolean hasStreakEvent();
+    /**
+     * <pre>
+     * 连杀播报：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.StreakEvent streak_event = 26;</code>
+     * @return The streakEvent.
+     */
+    com.game.protocol.GameProto.StreakEvent getStreakEvent();
+    /**
+     * <pre>
+     * 连杀播报：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.StreakEvent streak_event = 26;</code>
+     */
+    com.game.protocol.GameProto.StreakEventOrBuilder getStreakEventOrBuilder();
+
     com.game.protocol.GameProto.Packet.BodyCase getBodyCase();
   }
   /**
@@ -657,6 +792,11 @@ public final class GameProto {
       COOLDOWN_EVENT(19),
       CLASS_SELECT_REQ(20),
       CLASS_SELECT_EVENT(21),
+      COIN_SYNC(22),
+      COIN_PICK_EVENT(23),
+      MATCH_STATE_EVENT(24),
+      MATCH_RESULT_EVENT(25),
+      STREAK_EVENT(26),
       BODY_NOT_SET(0);
       private final int value;
       private BodyCase(int value) {
@@ -695,6 +835,11 @@ public final class GameProto {
           case 19: return COOLDOWN_EVENT;
           case 20: return CLASS_SELECT_REQ;
           case 21: return CLASS_SELECT_EVENT;
+          case 22: return COIN_SYNC;
+          case 23: return COIN_PICK_EVENT;
+          case 24: return MATCH_STATE_EVENT;
+          case 25: return MATCH_RESULT_EVENT;
+          case 26: return STREAK_EVENT;
           case 0: return BODY_NOT_SET;
           default: return null;
         }
@@ -1613,6 +1758,221 @@ public final class GameProto {
       return com.game.protocol.GameProto.ClassSelectEvent.getDefaultInstance();
     }
 
+    public static final int COIN_SYNC_FIELD_NUMBER = 22;
+    /**
+     * <pre>
+     * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+     * </pre>
+     *
+     * <code>.game.CoinSync coin_sync = 22;</code>
+     * @return Whether the coinSync field is set.
+     */
+    @java.lang.Override
+    public boolean hasCoinSync() {
+      return bodyCase_ == 22;
+    }
+    /**
+     * <pre>
+     * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+     * </pre>
+     *
+     * <code>.game.CoinSync coin_sync = 22;</code>
+     * @return The coinSync.
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.CoinSync getCoinSync() {
+      if (bodyCase_ == 22) {
+         return (com.game.protocol.GameProto.CoinSync) body_;
+      }
+      return com.game.protocol.GameProto.CoinSync.getDefaultInstance();
+    }
+    /**
+     * <pre>
+     * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+     * </pre>
+     *
+     * <code>.game.CoinSync coin_sync = 22;</code>
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.CoinSyncOrBuilder getCoinSyncOrBuilder() {
+      if (bodyCase_ == 22) {
+         return (com.game.protocol.GameProto.CoinSync) body_;
+      }
+      return com.game.protocol.GameProto.CoinSync.getDefaultInstance();
+    }
+
+    public static final int COIN_PICK_EVENT_FIELD_NUMBER = 23;
+    /**
+     * <pre>
+     * 金币被拾取：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+     * @return Whether the coinPickEvent field is set.
+     */
+    @java.lang.Override
+    public boolean hasCoinPickEvent() {
+      return bodyCase_ == 23;
+    }
+    /**
+     * <pre>
+     * 金币被拾取：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+     * @return The coinPickEvent.
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.CoinPickEvent getCoinPickEvent() {
+      if (bodyCase_ == 23) {
+         return (com.game.protocol.GameProto.CoinPickEvent) body_;
+      }
+      return com.game.protocol.GameProto.CoinPickEvent.getDefaultInstance();
+    }
+    /**
+     * <pre>
+     * 金币被拾取：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.CoinPickEventOrBuilder getCoinPickEventOrBuilder() {
+      if (bodyCase_ == 23) {
+         return (com.game.protocol.GameProto.CoinPickEvent) body_;
+      }
+      return com.game.protocol.GameProto.CoinPickEvent.getDefaultInstance();
+    }
+
+    public static final int MATCH_STATE_EVENT_FIELD_NUMBER = 24;
+    /**
+     * <pre>
+     * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchStateEvent match_state_event = 24;</code>
+     * @return Whether the matchStateEvent field is set.
+     */
+    @java.lang.Override
+    public boolean hasMatchStateEvent() {
+      return bodyCase_ == 24;
+    }
+    /**
+     * <pre>
+     * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchStateEvent match_state_event = 24;</code>
+     * @return The matchStateEvent.
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.MatchStateEvent getMatchStateEvent() {
+      if (bodyCase_ == 24) {
+         return (com.game.protocol.GameProto.MatchStateEvent) body_;
+      }
+      return com.game.protocol.GameProto.MatchStateEvent.getDefaultInstance();
+    }
+    /**
+     * <pre>
+     * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchStateEvent match_state_event = 24;</code>
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.MatchStateEventOrBuilder getMatchStateEventOrBuilder() {
+      if (bodyCase_ == 24) {
+         return (com.game.protocol.GameProto.MatchStateEvent) body_;
+      }
+      return com.game.protocol.GameProto.MatchStateEvent.getDefaultInstance();
+    }
+
+    public static final int MATCH_RESULT_EVENT_FIELD_NUMBER = 25;
+    /**
+     * <pre>
+     * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchResultEvent match_result_event = 25;</code>
+     * @return Whether the matchResultEvent field is set.
+     */
+    @java.lang.Override
+    public boolean hasMatchResultEvent() {
+      return bodyCase_ == 25;
+    }
+    /**
+     * <pre>
+     * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchResultEvent match_result_event = 25;</code>
+     * @return The matchResultEvent.
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.MatchResultEvent getMatchResultEvent() {
+      if (bodyCase_ == 25) {
+         return (com.game.protocol.GameProto.MatchResultEvent) body_;
+      }
+      return com.game.protocol.GameProto.MatchResultEvent.getDefaultInstance();
+    }
+    /**
+     * <pre>
+     * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.MatchResultEvent match_result_event = 25;</code>
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.MatchResultEventOrBuilder getMatchResultEventOrBuilder() {
+      if (bodyCase_ == 25) {
+         return (com.game.protocol.GameProto.MatchResultEvent) body_;
+      }
+      return com.game.protocol.GameProto.MatchResultEvent.getDefaultInstance();
+    }
+
+    public static final int STREAK_EVENT_FIELD_NUMBER = 26;
+    /**
+     * <pre>
+     * 连杀播报：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.StreakEvent streak_event = 26;</code>
+     * @return Whether the streakEvent field is set.
+     */
+    @java.lang.Override
+    public boolean hasStreakEvent() {
+      return bodyCase_ == 26;
+    }
+    /**
+     * <pre>
+     * 连杀播报：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.StreakEvent streak_event = 26;</code>
+     * @return The streakEvent.
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.StreakEvent getStreakEvent() {
+      if (bodyCase_ == 26) {
+         return (com.game.protocol.GameProto.StreakEvent) body_;
+      }
+      return com.game.protocol.GameProto.StreakEvent.getDefaultInstance();
+    }
+    /**
+     * <pre>
+     * 连杀播报：服务端 -&gt; 房间内所有客户端
+     * </pre>
+     *
+     * <code>.game.StreakEvent streak_event = 26;</code>
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.StreakEventOrBuilder getStreakEventOrBuilder() {
+      if (bodyCase_ == 26) {
+         return (com.game.protocol.GameProto.StreakEvent) body_;
+      }
+      return com.game.protocol.GameProto.StreakEvent.getDefaultInstance();
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -1689,6 +2049,21 @@ public final class GameProto {
       }
       if (bodyCase_ == 21) {
         output.writeMessage(21, (com.game.protocol.GameProto.ClassSelectEvent) body_);
+      }
+      if (bodyCase_ == 22) {
+        output.writeMessage(22, (com.game.protocol.GameProto.CoinSync) body_);
+      }
+      if (bodyCase_ == 23) {
+        output.writeMessage(23, (com.game.protocol.GameProto.CoinPickEvent) body_);
+      }
+      if (bodyCase_ == 24) {
+        output.writeMessage(24, (com.game.protocol.GameProto.MatchStateEvent) body_);
+      }
+      if (bodyCase_ == 25) {
+        output.writeMessage(25, (com.game.protocol.GameProto.MatchResultEvent) body_);
+      }
+      if (bodyCase_ == 26) {
+        output.writeMessage(26, (com.game.protocol.GameProto.StreakEvent) body_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -1782,6 +2157,26 @@ public final class GameProto {
       if (bodyCase_ == 21) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(21, (com.game.protocol.GameProto.ClassSelectEvent) body_);
+      }
+      if (bodyCase_ == 22) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(22, (com.game.protocol.GameProto.CoinSync) body_);
+      }
+      if (bodyCase_ == 23) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(23, (com.game.protocol.GameProto.CoinPickEvent) body_);
+      }
+      if (bodyCase_ == 24) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(24, (com.game.protocol.GameProto.MatchStateEvent) body_);
+      }
+      if (bodyCase_ == 25) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(25, (com.game.protocol.GameProto.MatchResultEvent) body_);
+      }
+      if (bodyCase_ == 26) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(26, (com.game.protocol.GameProto.StreakEvent) body_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -1884,6 +2279,26 @@ public final class GameProto {
           if (!getClassSelectEvent()
               .equals(other.getClassSelectEvent())) return false;
           break;
+        case 22:
+          if (!getCoinSync()
+              .equals(other.getCoinSync())) return false;
+          break;
+        case 23:
+          if (!getCoinPickEvent()
+              .equals(other.getCoinPickEvent())) return false;
+          break;
+        case 24:
+          if (!getMatchStateEvent()
+              .equals(other.getMatchStateEvent())) return false;
+          break;
+        case 25:
+          if (!getMatchResultEvent()
+              .equals(other.getMatchResultEvent())) return false;
+          break;
+        case 26:
+          if (!getStreakEvent()
+              .equals(other.getStreakEvent())) return false;
+          break;
         case 0:
         default:
       }
@@ -1982,6 +2397,26 @@ public final class GameProto {
         case 21:
           hash = (37 * hash) + CLASS_SELECT_EVENT_FIELD_NUMBER;
           hash = (53 * hash) + getClassSelectEvent().hashCode();
+          break;
+        case 22:
+          hash = (37 * hash) + COIN_SYNC_FIELD_NUMBER;
+          hash = (53 * hash) + getCoinSync().hashCode();
+          break;
+        case 23:
+          hash = (37 * hash) + COIN_PICK_EVENT_FIELD_NUMBER;
+          hash = (53 * hash) + getCoinPickEvent().hashCode();
+          break;
+        case 24:
+          hash = (37 * hash) + MATCH_STATE_EVENT_FIELD_NUMBER;
+          hash = (53 * hash) + getMatchStateEvent().hashCode();
+          break;
+        case 25:
+          hash = (37 * hash) + MATCH_RESULT_EVENT_FIELD_NUMBER;
+          hash = (53 * hash) + getMatchResultEvent().hashCode();
+          break;
+        case 26:
+          hash = (37 * hash) + STREAK_EVENT_FIELD_NUMBER;
+          hash = (53 * hash) + getStreakEvent().hashCode();
           break;
         case 0:
         default:
@@ -2187,6 +2622,21 @@ public final class GameProto {
         if (classSelectEventBuilder_ != null) {
           classSelectEventBuilder_.clear();
         }
+        if (coinSyncBuilder_ != null) {
+          coinSyncBuilder_.clear();
+        }
+        if (coinPickEventBuilder_ != null) {
+          coinPickEventBuilder_.clear();
+        }
+        if (matchStateEventBuilder_ != null) {
+          matchStateEventBuilder_.clear();
+        }
+        if (matchResultEventBuilder_ != null) {
+          matchResultEventBuilder_.clear();
+        }
+        if (streakEventBuilder_ != null) {
+          streakEventBuilder_.clear();
+        }
         bodyCase_ = 0;
         body_ = null;
         return this;
@@ -2311,6 +2761,26 @@ public final class GameProto {
         if (bodyCase_ == 21 &&
             classSelectEventBuilder_ != null) {
           result.body_ = classSelectEventBuilder_.build();
+        }
+        if (bodyCase_ == 22 &&
+            coinSyncBuilder_ != null) {
+          result.body_ = coinSyncBuilder_.build();
+        }
+        if (bodyCase_ == 23 &&
+            coinPickEventBuilder_ != null) {
+          result.body_ = coinPickEventBuilder_.build();
+        }
+        if (bodyCase_ == 24 &&
+            matchStateEventBuilder_ != null) {
+          result.body_ = matchStateEventBuilder_.build();
+        }
+        if (bodyCase_ == 25 &&
+            matchResultEventBuilder_ != null) {
+          result.body_ = matchResultEventBuilder_.build();
+        }
+        if (bodyCase_ == 26 &&
+            streakEventBuilder_ != null) {
+          result.body_ = streakEventBuilder_.build();
         }
       }
 
@@ -2441,6 +2911,26 @@ public final class GameProto {
           }
           case CLASS_SELECT_EVENT: {
             mergeClassSelectEvent(other.getClassSelectEvent());
+            break;
+          }
+          case COIN_SYNC: {
+            mergeCoinSync(other.getCoinSync());
+            break;
+          }
+          case COIN_PICK_EVENT: {
+            mergeCoinPickEvent(other.getCoinPickEvent());
+            break;
+          }
+          case MATCH_STATE_EVENT: {
+            mergeMatchStateEvent(other.getMatchStateEvent());
+            break;
+          }
+          case MATCH_RESULT_EVENT: {
+            mergeMatchResultEvent(other.getMatchResultEvent());
+            break;
+          }
+          case STREAK_EVENT: {
+            mergeStreakEvent(other.getStreakEvent());
             break;
           }
           case BODY_NOT_SET: {
@@ -2620,6 +3110,41 @@ public final class GameProto {
                 bodyCase_ = 21;
                 break;
               } // case 170
+              case 178: {
+                input.readMessage(
+                    getCoinSyncFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bodyCase_ = 22;
+                break;
+              } // case 178
+              case 186: {
+                input.readMessage(
+                    getCoinPickEventFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bodyCase_ = 23;
+                break;
+              } // case 186
+              case 194: {
+                input.readMessage(
+                    getMatchStateEventFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bodyCase_ = 24;
+                break;
+              } // case 194
+              case 202: {
+                input.readMessage(
+                    getMatchResultEventFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bodyCase_ = 25;
+                break;
+              } // case 202
+              case 210: {
+                input.readMessage(
+                    getStreakEventFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bodyCase_ = 26;
+                break;
+              } // case 210
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -6388,6 +6913,896 @@ public final class GameProto {
         bodyCase_ = 21;
         onChanged();
         return classSelectEventBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.game.protocol.GameProto.CoinSync, com.game.protocol.GameProto.CoinSync.Builder, com.game.protocol.GameProto.CoinSyncOrBuilder> coinSyncBuilder_;
+      /**
+       * <pre>
+       * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+       * </pre>
+       *
+       * <code>.game.CoinSync coin_sync = 22;</code>
+       * @return Whether the coinSync field is set.
+       */
+      @java.lang.Override
+      public boolean hasCoinSync() {
+        return bodyCase_ == 22;
+      }
+      /**
+       * <pre>
+       * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+       * </pre>
+       *
+       * <code>.game.CoinSync coin_sync = 22;</code>
+       * @return The coinSync.
+       */
+      @java.lang.Override
+      public com.game.protocol.GameProto.CoinSync getCoinSync() {
+        if (coinSyncBuilder_ == null) {
+          if (bodyCase_ == 22) {
+            return (com.game.protocol.GameProto.CoinSync) body_;
+          }
+          return com.game.protocol.GameProto.CoinSync.getDefaultInstance();
+        } else {
+          if (bodyCase_ == 22) {
+            return coinSyncBuilder_.getMessage();
+          }
+          return com.game.protocol.GameProto.CoinSync.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+       * </pre>
+       *
+       * <code>.game.CoinSync coin_sync = 22;</code>
+       */
+      public Builder setCoinSync(com.game.protocol.GameProto.CoinSync value) {
+        if (coinSyncBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          body_ = value;
+          onChanged();
+        } else {
+          coinSyncBuilder_.setMessage(value);
+        }
+        bodyCase_ = 22;
+        return this;
+      }
+      /**
+       * <pre>
+       * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+       * </pre>
+       *
+       * <code>.game.CoinSync coin_sync = 22;</code>
+       */
+      public Builder setCoinSync(
+          com.game.protocol.GameProto.CoinSync.Builder builderForValue) {
+        if (coinSyncBuilder_ == null) {
+          body_ = builderForValue.build();
+          onChanged();
+        } else {
+          coinSyncBuilder_.setMessage(builderForValue.build());
+        }
+        bodyCase_ = 22;
+        return this;
+      }
+      /**
+       * <pre>
+       * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+       * </pre>
+       *
+       * <code>.game.CoinSync coin_sync = 22;</code>
+       */
+      public Builder mergeCoinSync(com.game.protocol.GameProto.CoinSync value) {
+        if (coinSyncBuilder_ == null) {
+          if (bodyCase_ == 22 &&
+              body_ != com.game.protocol.GameProto.CoinSync.getDefaultInstance()) {
+            body_ = com.game.protocol.GameProto.CoinSync.newBuilder((com.game.protocol.GameProto.CoinSync) body_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            body_ = value;
+          }
+          onChanged();
+        } else {
+          if (bodyCase_ == 22) {
+            coinSyncBuilder_.mergeFrom(value);
+          } else {
+            coinSyncBuilder_.setMessage(value);
+          }
+        }
+        bodyCase_ = 22;
+        return this;
+      }
+      /**
+       * <pre>
+       * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+       * </pre>
+       *
+       * <code>.game.CoinSync coin_sync = 22;</code>
+       */
+      public Builder clearCoinSync() {
+        if (coinSyncBuilder_ == null) {
+          if (bodyCase_ == 22) {
+            bodyCase_ = 0;
+            body_ = null;
+            onChanged();
+          }
+        } else {
+          if (bodyCase_ == 22) {
+            bodyCase_ = 0;
+            body_ = null;
+          }
+          coinSyncBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+       * </pre>
+       *
+       * <code>.game.CoinSync coin_sync = 22;</code>
+       */
+      public com.game.protocol.GameProto.CoinSync.Builder getCoinSyncBuilder() {
+        return getCoinSyncFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+       * </pre>
+       *
+       * <code>.game.CoinSync coin_sync = 22;</code>
+       */
+      @java.lang.Override
+      public com.game.protocol.GameProto.CoinSyncOrBuilder getCoinSyncOrBuilder() {
+        if ((bodyCase_ == 22) && (coinSyncBuilder_ != null)) {
+          return coinSyncBuilder_.getMessageOrBuilder();
+        } else {
+          if (bodyCase_ == 22) {
+            return (com.game.protocol.GameProto.CoinSync) body_;
+          }
+          return com.game.protocol.GameProto.CoinSync.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * ---- 抢金币玩法 + 计分赛（第 22 轮） ----
+       * </pre>
+       *
+       * <code>.game.CoinSync coin_sync = 22;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.game.protocol.GameProto.CoinSync, com.game.protocol.GameProto.CoinSync.Builder, com.game.protocol.GameProto.CoinSyncOrBuilder> 
+          getCoinSyncFieldBuilder() {
+        if (coinSyncBuilder_ == null) {
+          if (!(bodyCase_ == 22)) {
+            body_ = com.game.protocol.GameProto.CoinSync.getDefaultInstance();
+          }
+          coinSyncBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.game.protocol.GameProto.CoinSync, com.game.protocol.GameProto.CoinSync.Builder, com.game.protocol.GameProto.CoinSyncOrBuilder>(
+                  (com.game.protocol.GameProto.CoinSync) body_,
+                  getParentForChildren(),
+                  isClean());
+          body_ = null;
+        }
+        bodyCase_ = 22;
+        onChanged();
+        return coinSyncBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.game.protocol.GameProto.CoinPickEvent, com.game.protocol.GameProto.CoinPickEvent.Builder, com.game.protocol.GameProto.CoinPickEventOrBuilder> coinPickEventBuilder_;
+      /**
+       * <pre>
+       * 金币被拾取：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+       * @return Whether the coinPickEvent field is set.
+       */
+      @java.lang.Override
+      public boolean hasCoinPickEvent() {
+        return bodyCase_ == 23;
+      }
+      /**
+       * <pre>
+       * 金币被拾取：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+       * @return The coinPickEvent.
+       */
+      @java.lang.Override
+      public com.game.protocol.GameProto.CoinPickEvent getCoinPickEvent() {
+        if (coinPickEventBuilder_ == null) {
+          if (bodyCase_ == 23) {
+            return (com.game.protocol.GameProto.CoinPickEvent) body_;
+          }
+          return com.game.protocol.GameProto.CoinPickEvent.getDefaultInstance();
+        } else {
+          if (bodyCase_ == 23) {
+            return coinPickEventBuilder_.getMessage();
+          }
+          return com.game.protocol.GameProto.CoinPickEvent.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 金币被拾取：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+       */
+      public Builder setCoinPickEvent(com.game.protocol.GameProto.CoinPickEvent value) {
+        if (coinPickEventBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          body_ = value;
+          onChanged();
+        } else {
+          coinPickEventBuilder_.setMessage(value);
+        }
+        bodyCase_ = 23;
+        return this;
+      }
+      /**
+       * <pre>
+       * 金币被拾取：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+       */
+      public Builder setCoinPickEvent(
+          com.game.protocol.GameProto.CoinPickEvent.Builder builderForValue) {
+        if (coinPickEventBuilder_ == null) {
+          body_ = builderForValue.build();
+          onChanged();
+        } else {
+          coinPickEventBuilder_.setMessage(builderForValue.build());
+        }
+        bodyCase_ = 23;
+        return this;
+      }
+      /**
+       * <pre>
+       * 金币被拾取：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+       */
+      public Builder mergeCoinPickEvent(com.game.protocol.GameProto.CoinPickEvent value) {
+        if (coinPickEventBuilder_ == null) {
+          if (bodyCase_ == 23 &&
+              body_ != com.game.protocol.GameProto.CoinPickEvent.getDefaultInstance()) {
+            body_ = com.game.protocol.GameProto.CoinPickEvent.newBuilder((com.game.protocol.GameProto.CoinPickEvent) body_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            body_ = value;
+          }
+          onChanged();
+        } else {
+          if (bodyCase_ == 23) {
+            coinPickEventBuilder_.mergeFrom(value);
+          } else {
+            coinPickEventBuilder_.setMessage(value);
+          }
+        }
+        bodyCase_ = 23;
+        return this;
+      }
+      /**
+       * <pre>
+       * 金币被拾取：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+       */
+      public Builder clearCoinPickEvent() {
+        if (coinPickEventBuilder_ == null) {
+          if (bodyCase_ == 23) {
+            bodyCase_ = 0;
+            body_ = null;
+            onChanged();
+          }
+        } else {
+          if (bodyCase_ == 23) {
+            bodyCase_ = 0;
+            body_ = null;
+          }
+          coinPickEventBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 金币被拾取：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+       */
+      public com.game.protocol.GameProto.CoinPickEvent.Builder getCoinPickEventBuilder() {
+        return getCoinPickEventFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * 金币被拾取：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+       */
+      @java.lang.Override
+      public com.game.protocol.GameProto.CoinPickEventOrBuilder getCoinPickEventOrBuilder() {
+        if ((bodyCase_ == 23) && (coinPickEventBuilder_ != null)) {
+          return coinPickEventBuilder_.getMessageOrBuilder();
+        } else {
+          if (bodyCase_ == 23) {
+            return (com.game.protocol.GameProto.CoinPickEvent) body_;
+          }
+          return com.game.protocol.GameProto.CoinPickEvent.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 金币被拾取：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.CoinPickEvent coin_pick_event = 23;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.game.protocol.GameProto.CoinPickEvent, com.game.protocol.GameProto.CoinPickEvent.Builder, com.game.protocol.GameProto.CoinPickEventOrBuilder> 
+          getCoinPickEventFieldBuilder() {
+        if (coinPickEventBuilder_ == null) {
+          if (!(bodyCase_ == 23)) {
+            body_ = com.game.protocol.GameProto.CoinPickEvent.getDefaultInstance();
+          }
+          coinPickEventBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.game.protocol.GameProto.CoinPickEvent, com.game.protocol.GameProto.CoinPickEvent.Builder, com.game.protocol.GameProto.CoinPickEventOrBuilder>(
+                  (com.game.protocol.GameProto.CoinPickEvent) body_,
+                  getParentForChildren(),
+                  isClean());
+          body_ = null;
+        }
+        bodyCase_ = 23;
+        onChanged();
+        return coinPickEventBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.game.protocol.GameProto.MatchStateEvent, com.game.protocol.GameProto.MatchStateEvent.Builder, com.game.protocol.GameProto.MatchStateEventOrBuilder> matchStateEventBuilder_;
+      /**
+       * <pre>
+       * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchStateEvent match_state_event = 24;</code>
+       * @return Whether the matchStateEvent field is set.
+       */
+      @java.lang.Override
+      public boolean hasMatchStateEvent() {
+        return bodyCase_ == 24;
+      }
+      /**
+       * <pre>
+       * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchStateEvent match_state_event = 24;</code>
+       * @return The matchStateEvent.
+       */
+      @java.lang.Override
+      public com.game.protocol.GameProto.MatchStateEvent getMatchStateEvent() {
+        if (matchStateEventBuilder_ == null) {
+          if (bodyCase_ == 24) {
+            return (com.game.protocol.GameProto.MatchStateEvent) body_;
+          }
+          return com.game.protocol.GameProto.MatchStateEvent.getDefaultInstance();
+        } else {
+          if (bodyCase_ == 24) {
+            return matchStateEventBuilder_.getMessage();
+          }
+          return com.game.protocol.GameProto.MatchStateEvent.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchStateEvent match_state_event = 24;</code>
+       */
+      public Builder setMatchStateEvent(com.game.protocol.GameProto.MatchStateEvent value) {
+        if (matchStateEventBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          body_ = value;
+          onChanged();
+        } else {
+          matchStateEventBuilder_.setMessage(value);
+        }
+        bodyCase_ = 24;
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchStateEvent match_state_event = 24;</code>
+       */
+      public Builder setMatchStateEvent(
+          com.game.protocol.GameProto.MatchStateEvent.Builder builderForValue) {
+        if (matchStateEventBuilder_ == null) {
+          body_ = builderForValue.build();
+          onChanged();
+        } else {
+          matchStateEventBuilder_.setMessage(builderForValue.build());
+        }
+        bodyCase_ = 24;
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchStateEvent match_state_event = 24;</code>
+       */
+      public Builder mergeMatchStateEvent(com.game.protocol.GameProto.MatchStateEvent value) {
+        if (matchStateEventBuilder_ == null) {
+          if (bodyCase_ == 24 &&
+              body_ != com.game.protocol.GameProto.MatchStateEvent.getDefaultInstance()) {
+            body_ = com.game.protocol.GameProto.MatchStateEvent.newBuilder((com.game.protocol.GameProto.MatchStateEvent) body_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            body_ = value;
+          }
+          onChanged();
+        } else {
+          if (bodyCase_ == 24) {
+            matchStateEventBuilder_.mergeFrom(value);
+          } else {
+            matchStateEventBuilder_.setMessage(value);
+          }
+        }
+        bodyCase_ = 24;
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchStateEvent match_state_event = 24;</code>
+       */
+      public Builder clearMatchStateEvent() {
+        if (matchStateEventBuilder_ == null) {
+          if (bodyCase_ == 24) {
+            bodyCase_ = 0;
+            body_ = null;
+            onChanged();
+          }
+        } else {
+          if (bodyCase_ == 24) {
+            bodyCase_ = 0;
+            body_ = null;
+          }
+          matchStateEventBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchStateEvent match_state_event = 24;</code>
+       */
+      public com.game.protocol.GameProto.MatchStateEvent.Builder getMatchStateEventBuilder() {
+        return getMatchStateEventFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchStateEvent match_state_event = 24;</code>
+       */
+      @java.lang.Override
+      public com.game.protocol.GameProto.MatchStateEventOrBuilder getMatchStateEventOrBuilder() {
+        if ((bodyCase_ == 24) && (matchStateEventBuilder_ != null)) {
+          return matchStateEventBuilder_.getMessageOrBuilder();
+        } else {
+          if (bodyCase_ == 24) {
+            return (com.game.protocol.GameProto.MatchStateEvent) body_;
+          }
+          return com.game.protocol.GameProto.MatchStateEvent.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 本局状态与倒计时：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchStateEvent match_state_event = 24;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.game.protocol.GameProto.MatchStateEvent, com.game.protocol.GameProto.MatchStateEvent.Builder, com.game.protocol.GameProto.MatchStateEventOrBuilder> 
+          getMatchStateEventFieldBuilder() {
+        if (matchStateEventBuilder_ == null) {
+          if (!(bodyCase_ == 24)) {
+            body_ = com.game.protocol.GameProto.MatchStateEvent.getDefaultInstance();
+          }
+          matchStateEventBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.game.protocol.GameProto.MatchStateEvent, com.game.protocol.GameProto.MatchStateEvent.Builder, com.game.protocol.GameProto.MatchStateEventOrBuilder>(
+                  (com.game.protocol.GameProto.MatchStateEvent) body_,
+                  getParentForChildren(),
+                  isClean());
+          body_ = null;
+        }
+        bodyCase_ = 24;
+        onChanged();
+        return matchStateEventBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.game.protocol.GameProto.MatchResultEvent, com.game.protocol.GameProto.MatchResultEvent.Builder, com.game.protocol.GameProto.MatchResultEventOrBuilder> matchResultEventBuilder_;
+      /**
+       * <pre>
+       * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchResultEvent match_result_event = 25;</code>
+       * @return Whether the matchResultEvent field is set.
+       */
+      @java.lang.Override
+      public boolean hasMatchResultEvent() {
+        return bodyCase_ == 25;
+      }
+      /**
+       * <pre>
+       * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchResultEvent match_result_event = 25;</code>
+       * @return The matchResultEvent.
+       */
+      @java.lang.Override
+      public com.game.protocol.GameProto.MatchResultEvent getMatchResultEvent() {
+        if (matchResultEventBuilder_ == null) {
+          if (bodyCase_ == 25) {
+            return (com.game.protocol.GameProto.MatchResultEvent) body_;
+          }
+          return com.game.protocol.GameProto.MatchResultEvent.getDefaultInstance();
+        } else {
+          if (bodyCase_ == 25) {
+            return matchResultEventBuilder_.getMessage();
+          }
+          return com.game.protocol.GameProto.MatchResultEvent.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchResultEvent match_result_event = 25;</code>
+       */
+      public Builder setMatchResultEvent(com.game.protocol.GameProto.MatchResultEvent value) {
+        if (matchResultEventBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          body_ = value;
+          onChanged();
+        } else {
+          matchResultEventBuilder_.setMessage(value);
+        }
+        bodyCase_ = 25;
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchResultEvent match_result_event = 25;</code>
+       */
+      public Builder setMatchResultEvent(
+          com.game.protocol.GameProto.MatchResultEvent.Builder builderForValue) {
+        if (matchResultEventBuilder_ == null) {
+          body_ = builderForValue.build();
+          onChanged();
+        } else {
+          matchResultEventBuilder_.setMessage(builderForValue.build());
+        }
+        bodyCase_ = 25;
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchResultEvent match_result_event = 25;</code>
+       */
+      public Builder mergeMatchResultEvent(com.game.protocol.GameProto.MatchResultEvent value) {
+        if (matchResultEventBuilder_ == null) {
+          if (bodyCase_ == 25 &&
+              body_ != com.game.protocol.GameProto.MatchResultEvent.getDefaultInstance()) {
+            body_ = com.game.protocol.GameProto.MatchResultEvent.newBuilder((com.game.protocol.GameProto.MatchResultEvent) body_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            body_ = value;
+          }
+          onChanged();
+        } else {
+          if (bodyCase_ == 25) {
+            matchResultEventBuilder_.mergeFrom(value);
+          } else {
+            matchResultEventBuilder_.setMessage(value);
+          }
+        }
+        bodyCase_ = 25;
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchResultEvent match_result_event = 25;</code>
+       */
+      public Builder clearMatchResultEvent() {
+        if (matchResultEventBuilder_ == null) {
+          if (bodyCase_ == 25) {
+            bodyCase_ = 0;
+            body_ = null;
+            onChanged();
+          }
+        } else {
+          if (bodyCase_ == 25) {
+            bodyCase_ = 0;
+            body_ = null;
+          }
+          matchResultEventBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchResultEvent match_result_event = 25;</code>
+       */
+      public com.game.protocol.GameProto.MatchResultEvent.Builder getMatchResultEventBuilder() {
+        return getMatchResultEventFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchResultEvent match_result_event = 25;</code>
+       */
+      @java.lang.Override
+      public com.game.protocol.GameProto.MatchResultEventOrBuilder getMatchResultEventOrBuilder() {
+        if ((bodyCase_ == 25) && (matchResultEventBuilder_ != null)) {
+          return matchResultEventBuilder_.getMessageOrBuilder();
+        } else {
+          if (bodyCase_ == 25) {
+            return (com.game.protocol.GameProto.MatchResultEvent) body_;
+          }
+          return com.game.protocol.GameProto.MatchResultEvent.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 本局结算排行榜：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.MatchResultEvent match_result_event = 25;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.game.protocol.GameProto.MatchResultEvent, com.game.protocol.GameProto.MatchResultEvent.Builder, com.game.protocol.GameProto.MatchResultEventOrBuilder> 
+          getMatchResultEventFieldBuilder() {
+        if (matchResultEventBuilder_ == null) {
+          if (!(bodyCase_ == 25)) {
+            body_ = com.game.protocol.GameProto.MatchResultEvent.getDefaultInstance();
+          }
+          matchResultEventBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.game.protocol.GameProto.MatchResultEvent, com.game.protocol.GameProto.MatchResultEvent.Builder, com.game.protocol.GameProto.MatchResultEventOrBuilder>(
+                  (com.game.protocol.GameProto.MatchResultEvent) body_,
+                  getParentForChildren(),
+                  isClean());
+          body_ = null;
+        }
+        bodyCase_ = 25;
+        onChanged();
+        return matchResultEventBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.game.protocol.GameProto.StreakEvent, com.game.protocol.GameProto.StreakEvent.Builder, com.game.protocol.GameProto.StreakEventOrBuilder> streakEventBuilder_;
+      /**
+       * <pre>
+       * 连杀播报：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.StreakEvent streak_event = 26;</code>
+       * @return Whether the streakEvent field is set.
+       */
+      @java.lang.Override
+      public boolean hasStreakEvent() {
+        return bodyCase_ == 26;
+      }
+      /**
+       * <pre>
+       * 连杀播报：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.StreakEvent streak_event = 26;</code>
+       * @return The streakEvent.
+       */
+      @java.lang.Override
+      public com.game.protocol.GameProto.StreakEvent getStreakEvent() {
+        if (streakEventBuilder_ == null) {
+          if (bodyCase_ == 26) {
+            return (com.game.protocol.GameProto.StreakEvent) body_;
+          }
+          return com.game.protocol.GameProto.StreakEvent.getDefaultInstance();
+        } else {
+          if (bodyCase_ == 26) {
+            return streakEventBuilder_.getMessage();
+          }
+          return com.game.protocol.GameProto.StreakEvent.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 连杀播报：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.StreakEvent streak_event = 26;</code>
+       */
+      public Builder setStreakEvent(com.game.protocol.GameProto.StreakEvent value) {
+        if (streakEventBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          body_ = value;
+          onChanged();
+        } else {
+          streakEventBuilder_.setMessage(value);
+        }
+        bodyCase_ = 26;
+        return this;
+      }
+      /**
+       * <pre>
+       * 连杀播报：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.StreakEvent streak_event = 26;</code>
+       */
+      public Builder setStreakEvent(
+          com.game.protocol.GameProto.StreakEvent.Builder builderForValue) {
+        if (streakEventBuilder_ == null) {
+          body_ = builderForValue.build();
+          onChanged();
+        } else {
+          streakEventBuilder_.setMessage(builderForValue.build());
+        }
+        bodyCase_ = 26;
+        return this;
+      }
+      /**
+       * <pre>
+       * 连杀播报：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.StreakEvent streak_event = 26;</code>
+       */
+      public Builder mergeStreakEvent(com.game.protocol.GameProto.StreakEvent value) {
+        if (streakEventBuilder_ == null) {
+          if (bodyCase_ == 26 &&
+              body_ != com.game.protocol.GameProto.StreakEvent.getDefaultInstance()) {
+            body_ = com.game.protocol.GameProto.StreakEvent.newBuilder((com.game.protocol.GameProto.StreakEvent) body_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            body_ = value;
+          }
+          onChanged();
+        } else {
+          if (bodyCase_ == 26) {
+            streakEventBuilder_.mergeFrom(value);
+          } else {
+            streakEventBuilder_.setMessage(value);
+          }
+        }
+        bodyCase_ = 26;
+        return this;
+      }
+      /**
+       * <pre>
+       * 连杀播报：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.StreakEvent streak_event = 26;</code>
+       */
+      public Builder clearStreakEvent() {
+        if (streakEventBuilder_ == null) {
+          if (bodyCase_ == 26) {
+            bodyCase_ = 0;
+            body_ = null;
+            onChanged();
+          }
+        } else {
+          if (bodyCase_ == 26) {
+            bodyCase_ = 0;
+            body_ = null;
+          }
+          streakEventBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 连杀播报：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.StreakEvent streak_event = 26;</code>
+       */
+      public com.game.protocol.GameProto.StreakEvent.Builder getStreakEventBuilder() {
+        return getStreakEventFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * 连杀播报：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.StreakEvent streak_event = 26;</code>
+       */
+      @java.lang.Override
+      public com.game.protocol.GameProto.StreakEventOrBuilder getStreakEventOrBuilder() {
+        if ((bodyCase_ == 26) && (streakEventBuilder_ != null)) {
+          return streakEventBuilder_.getMessageOrBuilder();
+        } else {
+          if (bodyCase_ == 26) {
+            return (com.game.protocol.GameProto.StreakEvent) body_;
+          }
+          return com.game.protocol.GameProto.StreakEvent.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 连杀播报：服务端 -&gt; 房间内所有客户端
+       * </pre>
+       *
+       * <code>.game.StreakEvent streak_event = 26;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.game.protocol.GameProto.StreakEvent, com.game.protocol.GameProto.StreakEvent.Builder, com.game.protocol.GameProto.StreakEventOrBuilder> 
+          getStreakEventFieldBuilder() {
+        if (streakEventBuilder_ == null) {
+          if (!(bodyCase_ == 26)) {
+            body_ = com.game.protocol.GameProto.StreakEvent.getDefaultInstance();
+          }
+          streakEventBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.game.protocol.GameProto.StreakEvent, com.game.protocol.GameProto.StreakEvent.Builder, com.game.protocol.GameProto.StreakEventOrBuilder>(
+                  (com.game.protocol.GameProto.StreakEvent) body_,
+                  getParentForChildren(),
+                  isClean());
+          body_ = null;
+        }
+        bodyCase_ = 26;
+        onChanged();
+        return streakEventBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -14073,6 +15488,66 @@ public final class GameProto {
      * @return The classId.
      */
     int getClassId();
+
+    /**
+     * <pre>
+     * ---- 第 22 轮：计分赛数据（全部服务端权威，客户端只展示） ----
+     * </pre>
+     *
+     * <code>int32 total_score = 11;</code>
+     * @return The totalScore.
+     */
+    int getTotalScore();
+
+    /**
+     * <pre>
+     * 金币分（捡金币 + 抢别人金币得来，可被抢走）
+     * </pre>
+     *
+     * <code>int32 coin_score = 12;</code>
+     * @return The coinScore.
+     */
+    int getCoinScore();
+
+    /**
+     * <pre>
+     * 击杀分（含连杀倍数加成，结算后不可被抢）
+     * </pre>
+     *
+     * <code>int32 kill_score = 13;</code>
+     * @return The killScore.
+     */
+    int getKillScore();
+
+    /**
+     * <pre>
+     * 本局击杀数
+     * </pre>
+     *
+     * <code>int32 kills = 14;</code>
+     * @return The kills.
+     */
+    int getKills();
+
+    /**
+     * <pre>
+     * 本局死亡数
+     * </pre>
+     *
+     * <code>int32 deaths = 15;</code>
+     * @return The deaths.
+     */
+    int getDeaths();
+
+    /**
+     * <pre>
+     * 当前连杀数（2 秒内连续击杀累加，超时清零）
+     * </pre>
+     *
+     * <code>int32 streak = 16;</code>
+     * @return The streak.
+     */
+    int getStreak();
   }
   /**
    * <pre>
@@ -14265,6 +15740,96 @@ public final class GameProto {
       return classId_;
     }
 
+    public static final int TOTAL_SCORE_FIELD_NUMBER = 11;
+    private int totalScore_ = 0;
+    /**
+     * <pre>
+     * ---- 第 22 轮：计分赛数据（全部服务端权威，客户端只展示） ----
+     * </pre>
+     *
+     * <code>int32 total_score = 11;</code>
+     * @return The totalScore.
+     */
+    @java.lang.Override
+    public int getTotalScore() {
+      return totalScore_;
+    }
+
+    public static final int COIN_SCORE_FIELD_NUMBER = 12;
+    private int coinScore_ = 0;
+    /**
+     * <pre>
+     * 金币分（捡金币 + 抢别人金币得来，可被抢走）
+     * </pre>
+     *
+     * <code>int32 coin_score = 12;</code>
+     * @return The coinScore.
+     */
+    @java.lang.Override
+    public int getCoinScore() {
+      return coinScore_;
+    }
+
+    public static final int KILL_SCORE_FIELD_NUMBER = 13;
+    private int killScore_ = 0;
+    /**
+     * <pre>
+     * 击杀分（含连杀倍数加成，结算后不可被抢）
+     * </pre>
+     *
+     * <code>int32 kill_score = 13;</code>
+     * @return The killScore.
+     */
+    @java.lang.Override
+    public int getKillScore() {
+      return killScore_;
+    }
+
+    public static final int KILLS_FIELD_NUMBER = 14;
+    private int kills_ = 0;
+    /**
+     * <pre>
+     * 本局击杀数
+     * </pre>
+     *
+     * <code>int32 kills = 14;</code>
+     * @return The kills.
+     */
+    @java.lang.Override
+    public int getKills() {
+      return kills_;
+    }
+
+    public static final int DEATHS_FIELD_NUMBER = 15;
+    private int deaths_ = 0;
+    /**
+     * <pre>
+     * 本局死亡数
+     * </pre>
+     *
+     * <code>int32 deaths = 15;</code>
+     * @return The deaths.
+     */
+    @java.lang.Override
+    public int getDeaths() {
+      return deaths_;
+    }
+
+    public static final int STREAK_FIELD_NUMBER = 16;
+    private int streak_ = 0;
+    /**
+     * <pre>
+     * 当前连杀数（2 秒内连续击杀累加，超时清零）
+     * </pre>
+     *
+     * <code>int32 streak = 16;</code>
+     * @return The streak.
+     */
+    @java.lang.Override
+    public int getStreak() {
+      return streak_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -14308,6 +15873,24 @@ public final class GameProto {
       }
       if (classId_ != 0) {
         output.writeInt32(10, classId_);
+      }
+      if (totalScore_ != 0) {
+        output.writeInt32(11, totalScore_);
+      }
+      if (coinScore_ != 0) {
+        output.writeInt32(12, coinScore_);
+      }
+      if (killScore_ != 0) {
+        output.writeInt32(13, killScore_);
+      }
+      if (kills_ != 0) {
+        output.writeInt32(14, kills_);
+      }
+      if (deaths_ != 0) {
+        output.writeInt32(15, deaths_);
+      }
+      if (streak_ != 0) {
+        output.writeInt32(16, streak_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -14358,6 +15941,30 @@ public final class GameProto {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(10, classId_);
       }
+      if (totalScore_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(11, totalScore_);
+      }
+      if (coinScore_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(12, coinScore_);
+      }
+      if (killScore_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(13, killScore_);
+      }
+      if (kills_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(14, kills_);
+      }
+      if (deaths_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(15, deaths_);
+      }
+      if (streak_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(16, streak_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -14396,6 +16003,18 @@ public final class GameProto {
           != other.getBuffFlags()) return false;
       if (getClassId()
           != other.getClassId()) return false;
+      if (getTotalScore()
+          != other.getTotalScore()) return false;
+      if (getCoinScore()
+          != other.getCoinScore()) return false;
+      if (getKillScore()
+          != other.getKillScore()) return false;
+      if (getKills()
+          != other.getKills()) return false;
+      if (getDeaths()
+          != other.getDeaths()) return false;
+      if (getStreak()
+          != other.getStreak()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -14432,6 +16051,18 @@ public final class GameProto {
       hash = (53 * hash) + getBuffFlags();
       hash = (37 * hash) + CLASS_ID_FIELD_NUMBER;
       hash = (53 * hash) + getClassId();
+      hash = (37 * hash) + TOTAL_SCORE_FIELD_NUMBER;
+      hash = (53 * hash) + getTotalScore();
+      hash = (37 * hash) + COIN_SCORE_FIELD_NUMBER;
+      hash = (53 * hash) + getCoinScore();
+      hash = (37 * hash) + KILL_SCORE_FIELD_NUMBER;
+      hash = (53 * hash) + getKillScore();
+      hash = (37 * hash) + KILLS_FIELD_NUMBER;
+      hash = (53 * hash) + getKills();
+      hash = (37 * hash) + DEATHS_FIELD_NUMBER;
+      hash = (53 * hash) + getDeaths();
+      hash = (37 * hash) + STREAK_FIELD_NUMBER;
+      hash = (53 * hash) + getStreak();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -14579,6 +16210,12 @@ public final class GameProto {
         score_ = 0;
         buffFlags_ = 0;
         classId_ = 0;
+        totalScore_ = 0;
+        coinScore_ = 0;
+        killScore_ = 0;
+        kills_ = 0;
+        deaths_ = 0;
+        streak_ = 0;
         return this;
       }
 
@@ -14641,6 +16278,24 @@ public final class GameProto {
         }
         if (((from_bitField0_ & 0x00000200) != 0)) {
           result.classId_ = classId_;
+        }
+        if (((from_bitField0_ & 0x00000400) != 0)) {
+          result.totalScore_ = totalScore_;
+        }
+        if (((from_bitField0_ & 0x00000800) != 0)) {
+          result.coinScore_ = coinScore_;
+        }
+        if (((from_bitField0_ & 0x00001000) != 0)) {
+          result.killScore_ = killScore_;
+        }
+        if (((from_bitField0_ & 0x00002000) != 0)) {
+          result.kills_ = kills_;
+        }
+        if (((from_bitField0_ & 0x00004000) != 0)) {
+          result.deaths_ = deaths_;
+        }
+        if (((from_bitField0_ & 0x00008000) != 0)) {
+          result.streak_ = streak_;
         }
       }
 
@@ -14718,6 +16373,24 @@ public final class GameProto {
         if (other.getClassId() != 0) {
           setClassId(other.getClassId());
         }
+        if (other.getTotalScore() != 0) {
+          setTotalScore(other.getTotalScore());
+        }
+        if (other.getCoinScore() != 0) {
+          setCoinScore(other.getCoinScore());
+        }
+        if (other.getKillScore() != 0) {
+          setKillScore(other.getKillScore());
+        }
+        if (other.getKills() != 0) {
+          setKills(other.getKills());
+        }
+        if (other.getDeaths() != 0) {
+          setDeaths(other.getDeaths());
+        }
+        if (other.getStreak() != 0) {
+          setStreak(other.getStreak());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -14794,6 +16467,36 @@ public final class GameProto {
                 bitField0_ |= 0x00000200;
                 break;
               } // case 80
+              case 88: {
+                totalScore_ = input.readInt32();
+                bitField0_ |= 0x00000400;
+                break;
+              } // case 88
+              case 96: {
+                coinScore_ = input.readInt32();
+                bitField0_ |= 0x00000800;
+                break;
+              } // case 96
+              case 104: {
+                killScore_ = input.readInt32();
+                bitField0_ |= 0x00001000;
+                break;
+              } // case 104
+              case 112: {
+                kills_ = input.readInt32();
+                bitField0_ |= 0x00002000;
+                break;
+              } // case 112
+              case 120: {
+                deaths_ = input.readInt32();
+                bitField0_ |= 0x00004000;
+                break;
+              } // case 120
+              case 128: {
+                streak_ = input.readInt32();
+                bitField0_ |= 0x00008000;
+                break;
+              } // case 128
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -15247,6 +16950,270 @@ public final class GameProto {
       public Builder clearClassId() {
         bitField0_ = (bitField0_ & ~0x00000200);
         classId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int totalScore_ ;
+      /**
+       * <pre>
+       * ---- 第 22 轮：计分赛数据（全部服务端权威，客户端只展示） ----
+       * </pre>
+       *
+       * <code>int32 total_score = 11;</code>
+       * @return The totalScore.
+       */
+      @java.lang.Override
+      public int getTotalScore() {
+        return totalScore_;
+      }
+      /**
+       * <pre>
+       * ---- 第 22 轮：计分赛数据（全部服务端权威，客户端只展示） ----
+       * </pre>
+       *
+       * <code>int32 total_score = 11;</code>
+       * @param value The totalScore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTotalScore(int value) {
+
+        totalScore_ = value;
+        bitField0_ |= 0x00000400;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * ---- 第 22 轮：计分赛数据（全部服务端权威，客户端只展示） ----
+       * </pre>
+       *
+       * <code>int32 total_score = 11;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTotalScore() {
+        bitField0_ = (bitField0_ & ~0x00000400);
+        totalScore_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int coinScore_ ;
+      /**
+       * <pre>
+       * 金币分（捡金币 + 抢别人金币得来，可被抢走）
+       * </pre>
+       *
+       * <code>int32 coin_score = 12;</code>
+       * @return The coinScore.
+       */
+      @java.lang.Override
+      public int getCoinScore() {
+        return coinScore_;
+      }
+      /**
+       * <pre>
+       * 金币分（捡金币 + 抢别人金币得来，可被抢走）
+       * </pre>
+       *
+       * <code>int32 coin_score = 12;</code>
+       * @param value The coinScore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCoinScore(int value) {
+
+        coinScore_ = value;
+        bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 金币分（捡金币 + 抢别人金币得来，可被抢走）
+       * </pre>
+       *
+       * <code>int32 coin_score = 12;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCoinScore() {
+        bitField0_ = (bitField0_ & ~0x00000800);
+        coinScore_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int killScore_ ;
+      /**
+       * <pre>
+       * 击杀分（含连杀倍数加成，结算后不可被抢）
+       * </pre>
+       *
+       * <code>int32 kill_score = 13;</code>
+       * @return The killScore.
+       */
+      @java.lang.Override
+      public int getKillScore() {
+        return killScore_;
+      }
+      /**
+       * <pre>
+       * 击杀分（含连杀倍数加成，结算后不可被抢）
+       * </pre>
+       *
+       * <code>int32 kill_score = 13;</code>
+       * @param value The killScore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKillScore(int value) {
+
+        killScore_ = value;
+        bitField0_ |= 0x00001000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 击杀分（含连杀倍数加成，结算后不可被抢）
+       * </pre>
+       *
+       * <code>int32 kill_score = 13;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearKillScore() {
+        bitField0_ = (bitField0_ & ~0x00001000);
+        killScore_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int kills_ ;
+      /**
+       * <pre>
+       * 本局击杀数
+       * </pre>
+       *
+       * <code>int32 kills = 14;</code>
+       * @return The kills.
+       */
+      @java.lang.Override
+      public int getKills() {
+        return kills_;
+      }
+      /**
+       * <pre>
+       * 本局击杀数
+       * </pre>
+       *
+       * <code>int32 kills = 14;</code>
+       * @param value The kills to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKills(int value) {
+
+        kills_ = value;
+        bitField0_ |= 0x00002000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局击杀数
+       * </pre>
+       *
+       * <code>int32 kills = 14;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearKills() {
+        bitField0_ = (bitField0_ & ~0x00002000);
+        kills_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int deaths_ ;
+      /**
+       * <pre>
+       * 本局死亡数
+       * </pre>
+       *
+       * <code>int32 deaths = 15;</code>
+       * @return The deaths.
+       */
+      @java.lang.Override
+      public int getDeaths() {
+        return deaths_;
+      }
+      /**
+       * <pre>
+       * 本局死亡数
+       * </pre>
+       *
+       * <code>int32 deaths = 15;</code>
+       * @param value The deaths to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeaths(int value) {
+
+        deaths_ = value;
+        bitField0_ |= 0x00004000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局死亡数
+       * </pre>
+       *
+       * <code>int32 deaths = 15;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeaths() {
+        bitField0_ = (bitField0_ & ~0x00004000);
+        deaths_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int streak_ ;
+      /**
+       * <pre>
+       * 当前连杀数（2 秒内连续击杀累加，超时清零）
+       * </pre>
+       *
+       * <code>int32 streak = 16;</code>
+       * @return The streak.
+       */
+      @java.lang.Override
+      public int getStreak() {
+        return streak_;
+      }
+      /**
+       * <pre>
+       * 当前连杀数（2 秒内连续击杀累加，超时清零）
+       * </pre>
+       *
+       * <code>int32 streak = 16;</code>
+       * @param value The streak to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStreak(int value) {
+
+        streak_ = value;
+        bitField0_ |= 0x00008000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 当前连杀数（2 秒内连续击杀累加，超时清零）
+       * </pre>
+       *
+       * <code>int32 streak = 16;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStreak() {
+        bitField0_ = (bitField0_ & ~0x00008000);
+        streak_ = 0;
         onChanged();
         return this;
       }
@@ -24053,6 +26020,6829 @@ public final class GameProto {
 
   }
 
+  public interface CoinOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:game.Coin)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * 金币编号（0~5，对应固定刷新点）
+     * </pre>
+     *
+     * <code>int32 coin_id = 1;</code>
+     * @return The coinId.
+     */
+    int getCoinId();
+
+    /**
+     * <pre>
+     * 刷新点 X（服务端权威）
+     * </pre>
+     *
+     * <code>float pos_x = 2;</code>
+     * @return The posX.
+     */
+    float getPosX();
+
+    /**
+     * <pre>
+     * 刷新点 Y
+     * </pre>
+     *
+     * <code>float pos_y = 3;</code>
+     * @return The posY.
+     */
+    float getPosY();
+
+    /**
+     * <pre>
+     * true=在场可拾取；false=已被捡走、正在冷却
+     * </pre>
+     *
+     * <code>bool active = 4;</code>
+     * @return The active.
+     */
+    boolean getActive();
+  }
+  /**
+   * <pre>
+   * 单个金币实体：位置固定（服务端定义的刷新区），只有存在与冷却两种状态
+   * </pre>
+   *
+   * Protobuf type {@code game.Coin}
+   */
+  public static final class Coin extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:game.Coin)
+      CoinOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use Coin.newBuilder() to construct.
+    private Coin(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private Coin() {
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new Coin();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.game.protocol.GameProto.internal_static_game_Coin_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.game.protocol.GameProto.internal_static_game_Coin_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.game.protocol.GameProto.Coin.class, com.game.protocol.GameProto.Coin.Builder.class);
+    }
+
+    public static final int COIN_ID_FIELD_NUMBER = 1;
+    private int coinId_ = 0;
+    /**
+     * <pre>
+     * 金币编号（0~5，对应固定刷新点）
+     * </pre>
+     *
+     * <code>int32 coin_id = 1;</code>
+     * @return The coinId.
+     */
+    @java.lang.Override
+    public int getCoinId() {
+      return coinId_;
+    }
+
+    public static final int POS_X_FIELD_NUMBER = 2;
+    private float posX_ = 0F;
+    /**
+     * <pre>
+     * 刷新点 X（服务端权威）
+     * </pre>
+     *
+     * <code>float pos_x = 2;</code>
+     * @return The posX.
+     */
+    @java.lang.Override
+    public float getPosX() {
+      return posX_;
+    }
+
+    public static final int POS_Y_FIELD_NUMBER = 3;
+    private float posY_ = 0F;
+    /**
+     * <pre>
+     * 刷新点 Y
+     * </pre>
+     *
+     * <code>float pos_y = 3;</code>
+     * @return The posY.
+     */
+    @java.lang.Override
+    public float getPosY() {
+      return posY_;
+    }
+
+    public static final int ACTIVE_FIELD_NUMBER = 4;
+    private boolean active_ = false;
+    /**
+     * <pre>
+     * true=在场可拾取；false=已被捡走、正在冷却
+     * </pre>
+     *
+     * <code>bool active = 4;</code>
+     * @return The active.
+     */
+    @java.lang.Override
+    public boolean getActive() {
+      return active_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (coinId_ != 0) {
+        output.writeInt32(1, coinId_);
+      }
+      if (java.lang.Float.floatToRawIntBits(posX_) != 0) {
+        output.writeFloat(2, posX_);
+      }
+      if (java.lang.Float.floatToRawIntBits(posY_) != 0) {
+        output.writeFloat(3, posY_);
+      }
+      if (active_ != false) {
+        output.writeBool(4, active_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (coinId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, coinId_);
+      }
+      if (java.lang.Float.floatToRawIntBits(posX_) != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFloatSize(2, posX_);
+      }
+      if (java.lang.Float.floatToRawIntBits(posY_) != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFloatSize(3, posY_);
+      }
+      if (active_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(4, active_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.game.protocol.GameProto.Coin)) {
+        return super.equals(obj);
+      }
+      com.game.protocol.GameProto.Coin other = (com.game.protocol.GameProto.Coin) obj;
+
+      if (getCoinId()
+          != other.getCoinId()) return false;
+      if (java.lang.Float.floatToIntBits(getPosX())
+          != java.lang.Float.floatToIntBits(
+              other.getPosX())) return false;
+      if (java.lang.Float.floatToIntBits(getPosY())
+          != java.lang.Float.floatToIntBits(
+              other.getPosY())) return false;
+      if (getActive()
+          != other.getActive()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + COIN_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getCoinId();
+      hash = (37 * hash) + POS_X_FIELD_NUMBER;
+      hash = (53 * hash) + java.lang.Float.floatToIntBits(
+          getPosX());
+      hash = (37 * hash) + POS_Y_FIELD_NUMBER;
+      hash = (53 * hash) + java.lang.Float.floatToIntBits(
+          getPosY());
+      hash = (37 * hash) + ACTIVE_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getActive());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.game.protocol.GameProto.Coin parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.Coin parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.Coin parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.Coin parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.Coin parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.Coin parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.Coin parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.Coin parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static com.game.protocol.GameProto.Coin parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.game.protocol.GameProto.Coin parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.Coin parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.Coin parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.game.protocol.GameProto.Coin prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * 单个金币实体：位置固定（服务端定义的刷新区），只有存在与冷却两种状态
+     * </pre>
+     *
+     * Protobuf type {@code game.Coin}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:game.Coin)
+        com.game.protocol.GameProto.CoinOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.game.protocol.GameProto.internal_static_game_Coin_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.game.protocol.GameProto.internal_static_game_Coin_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.game.protocol.GameProto.Coin.class, com.game.protocol.GameProto.Coin.Builder.class);
+      }
+
+      // Construct using com.game.protocol.GameProto.Coin.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        coinId_ = 0;
+        posX_ = 0F;
+        posY_ = 0F;
+        active_ = false;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.game.protocol.GameProto.internal_static_game_Coin_descriptor;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.Coin getDefaultInstanceForType() {
+        return com.game.protocol.GameProto.Coin.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.Coin build() {
+        com.game.protocol.GameProto.Coin result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.Coin buildPartial() {
+        com.game.protocol.GameProto.Coin result = new com.game.protocol.GameProto.Coin(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.game.protocol.GameProto.Coin result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.coinId_ = coinId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.posX_ = posX_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.posY_ = posY_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.active_ = active_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.game.protocol.GameProto.Coin) {
+          return mergeFrom((com.game.protocol.GameProto.Coin)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.game.protocol.GameProto.Coin other) {
+        if (other == com.game.protocol.GameProto.Coin.getDefaultInstance()) return this;
+        if (other.getCoinId() != 0) {
+          setCoinId(other.getCoinId());
+        }
+        if (other.getPosX() != 0F) {
+          setPosX(other.getPosX());
+        }
+        if (other.getPosY() != 0F) {
+          setPosY(other.getPosY());
+        }
+        if (other.getActive() != false) {
+          setActive(other.getActive());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                coinId_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 21: {
+                posX_ = input.readFloat();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 21
+              case 29: {
+                posY_ = input.readFloat();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 29
+              case 32: {
+                active_ = input.readBool();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int coinId_ ;
+      /**
+       * <pre>
+       * 金币编号（0~5，对应固定刷新点）
+       * </pre>
+       *
+       * <code>int32 coin_id = 1;</code>
+       * @return The coinId.
+       */
+      @java.lang.Override
+      public int getCoinId() {
+        return coinId_;
+      }
+      /**
+       * <pre>
+       * 金币编号（0~5，对应固定刷新点）
+       * </pre>
+       *
+       * <code>int32 coin_id = 1;</code>
+       * @param value The coinId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCoinId(int value) {
+
+        coinId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 金币编号（0~5，对应固定刷新点）
+       * </pre>
+       *
+       * <code>int32 coin_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCoinId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        coinId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private float posX_ ;
+      /**
+       * <pre>
+       * 刷新点 X（服务端权威）
+       * </pre>
+       *
+       * <code>float pos_x = 2;</code>
+       * @return The posX.
+       */
+      @java.lang.Override
+      public float getPosX() {
+        return posX_;
+      }
+      /**
+       * <pre>
+       * 刷新点 X（服务端权威）
+       * </pre>
+       *
+       * <code>float pos_x = 2;</code>
+       * @param value The posX to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPosX(float value) {
+
+        posX_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 刷新点 X（服务端权威）
+       * </pre>
+       *
+       * <code>float pos_x = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPosX() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        posX_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private float posY_ ;
+      /**
+       * <pre>
+       * 刷新点 Y
+       * </pre>
+       *
+       * <code>float pos_y = 3;</code>
+       * @return The posY.
+       */
+      @java.lang.Override
+      public float getPosY() {
+        return posY_;
+      }
+      /**
+       * <pre>
+       * 刷新点 Y
+       * </pre>
+       *
+       * <code>float pos_y = 3;</code>
+       * @param value The posY to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPosY(float value) {
+
+        posY_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 刷新点 Y
+       * </pre>
+       *
+       * <code>float pos_y = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPosY() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        posY_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private boolean active_ ;
+      /**
+       * <pre>
+       * true=在场可拾取；false=已被捡走、正在冷却
+       * </pre>
+       *
+       * <code>bool active = 4;</code>
+       * @return The active.
+       */
+      @java.lang.Override
+      public boolean getActive() {
+        return active_;
+      }
+      /**
+       * <pre>
+       * true=在场可拾取；false=已被捡走、正在冷却
+       * </pre>
+       *
+       * <code>bool active = 4;</code>
+       * @param value The active to set.
+       * @return This builder for chaining.
+       */
+      public Builder setActive(boolean value) {
+
+        active_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * true=在场可拾取；false=已被捡走、正在冷却
+       * </pre>
+       *
+       * <code>bool active = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearActive() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        active_ = false;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:game.Coin)
+    }
+
+    // @@protoc_insertion_point(class_scope:game.Coin)
+    private static final com.game.protocol.GameProto.Coin DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.game.protocol.GameProto.Coin();
+    }
+
+    public static com.game.protocol.GameProto.Coin getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<Coin>
+        PARSER = new com.google.protobuf.AbstractParser<Coin>() {
+      @java.lang.Override
+      public Coin parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<Coin> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<Coin> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.game.protocol.GameProto.Coin getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface CoinSyncOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:game.CoinSync)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * 全部金币点的当前状态
+     * </pre>
+     *
+     * <code>repeated .game.Coin coins = 1;</code>
+     */
+    java.util.List<com.game.protocol.GameProto.Coin> 
+        getCoinsList();
+    /**
+     * <pre>
+     * 全部金币点的当前状态
+     * </pre>
+     *
+     * <code>repeated .game.Coin coins = 1;</code>
+     */
+    com.game.protocol.GameProto.Coin getCoins(int index);
+    /**
+     * <pre>
+     * 全部金币点的当前状态
+     * </pre>
+     *
+     * <code>repeated .game.Coin coins = 1;</code>
+     */
+    int getCoinsCount();
+    /**
+     * <pre>
+     * 全部金币点的当前状态
+     * </pre>
+     *
+     * <code>repeated .game.Coin coins = 1;</code>
+     */
+    java.util.List<? extends com.game.protocol.GameProto.CoinOrBuilder> 
+        getCoinsOrBuilderList();
+    /**
+     * <pre>
+     * 全部金币点的当前状态
+     * </pre>
+     *
+     * <code>repeated .game.Coin coins = 1;</code>
+     */
+    com.game.protocol.GameProto.CoinOrBuilder getCoinsOrBuilder(
+        int index);
+
+    /**
+     * <pre>
+     * 拾取后重生冷却（毫秒，固定 10000）
+     * </pre>
+     *
+     * <code>int32 respawn_ms = 2;</code>
+     * @return The respawnMs.
+     */
+    int getRespawnMs();
+
+    /**
+     * <pre>
+     * 单枚金币分值（固定 10）
+     * </pre>
+     *
+     * <code>int32 pick_score = 3;</code>
+     * @return The pickScore.
+     */
+    int getPickScore();
+  }
+  /**
+   * <pre>
+   * 金币全量同步：进房、开新局、或客户端重连时下发，保证客户端与服务端完全一致
+   * </pre>
+   *
+   * Protobuf type {@code game.CoinSync}
+   */
+  public static final class CoinSync extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:game.CoinSync)
+      CoinSyncOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use CoinSync.newBuilder() to construct.
+    private CoinSync(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private CoinSync() {
+      coins_ = java.util.Collections.emptyList();
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new CoinSync();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.game.protocol.GameProto.internal_static_game_CoinSync_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.game.protocol.GameProto.internal_static_game_CoinSync_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.game.protocol.GameProto.CoinSync.class, com.game.protocol.GameProto.CoinSync.Builder.class);
+    }
+
+    public static final int COINS_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private java.util.List<com.game.protocol.GameProto.Coin> coins_;
+    /**
+     * <pre>
+     * 全部金币点的当前状态
+     * </pre>
+     *
+     * <code>repeated .game.Coin coins = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<com.game.protocol.GameProto.Coin> getCoinsList() {
+      return coins_;
+    }
+    /**
+     * <pre>
+     * 全部金币点的当前状态
+     * </pre>
+     *
+     * <code>repeated .game.Coin coins = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends com.game.protocol.GameProto.CoinOrBuilder> 
+        getCoinsOrBuilderList() {
+      return coins_;
+    }
+    /**
+     * <pre>
+     * 全部金币点的当前状态
+     * </pre>
+     *
+     * <code>repeated .game.Coin coins = 1;</code>
+     */
+    @java.lang.Override
+    public int getCoinsCount() {
+      return coins_.size();
+    }
+    /**
+     * <pre>
+     * 全部金币点的当前状态
+     * </pre>
+     *
+     * <code>repeated .game.Coin coins = 1;</code>
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.Coin getCoins(int index) {
+      return coins_.get(index);
+    }
+    /**
+     * <pre>
+     * 全部金币点的当前状态
+     * </pre>
+     *
+     * <code>repeated .game.Coin coins = 1;</code>
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.CoinOrBuilder getCoinsOrBuilder(
+        int index) {
+      return coins_.get(index);
+    }
+
+    public static final int RESPAWN_MS_FIELD_NUMBER = 2;
+    private int respawnMs_ = 0;
+    /**
+     * <pre>
+     * 拾取后重生冷却（毫秒，固定 10000）
+     * </pre>
+     *
+     * <code>int32 respawn_ms = 2;</code>
+     * @return The respawnMs.
+     */
+    @java.lang.Override
+    public int getRespawnMs() {
+      return respawnMs_;
+    }
+
+    public static final int PICK_SCORE_FIELD_NUMBER = 3;
+    private int pickScore_ = 0;
+    /**
+     * <pre>
+     * 单枚金币分值（固定 10）
+     * </pre>
+     *
+     * <code>int32 pick_score = 3;</code>
+     * @return The pickScore.
+     */
+    @java.lang.Override
+    public int getPickScore() {
+      return pickScore_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < coins_.size(); i++) {
+        output.writeMessage(1, coins_.get(i));
+      }
+      if (respawnMs_ != 0) {
+        output.writeInt32(2, respawnMs_);
+      }
+      if (pickScore_ != 0) {
+        output.writeInt32(3, pickScore_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < coins_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, coins_.get(i));
+      }
+      if (respawnMs_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, respawnMs_);
+      }
+      if (pickScore_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, pickScore_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.game.protocol.GameProto.CoinSync)) {
+        return super.equals(obj);
+      }
+      com.game.protocol.GameProto.CoinSync other = (com.game.protocol.GameProto.CoinSync) obj;
+
+      if (!getCoinsList()
+          .equals(other.getCoinsList())) return false;
+      if (getRespawnMs()
+          != other.getRespawnMs()) return false;
+      if (getPickScore()
+          != other.getPickScore()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getCoinsCount() > 0) {
+        hash = (37 * hash) + COINS_FIELD_NUMBER;
+        hash = (53 * hash) + getCoinsList().hashCode();
+      }
+      hash = (37 * hash) + RESPAWN_MS_FIELD_NUMBER;
+      hash = (53 * hash) + getRespawnMs();
+      hash = (37 * hash) + PICK_SCORE_FIELD_NUMBER;
+      hash = (53 * hash) + getPickScore();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.game.protocol.GameProto.CoinSync parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.CoinSync parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.CoinSync parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.CoinSync parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.CoinSync parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.CoinSync parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.CoinSync parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.CoinSync parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static com.game.protocol.GameProto.CoinSync parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.game.protocol.GameProto.CoinSync parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.CoinSync parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.CoinSync parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.game.protocol.GameProto.CoinSync prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * 金币全量同步：进房、开新局、或客户端重连时下发，保证客户端与服务端完全一致
+     * </pre>
+     *
+     * Protobuf type {@code game.CoinSync}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:game.CoinSync)
+        com.game.protocol.GameProto.CoinSyncOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.game.protocol.GameProto.internal_static_game_CoinSync_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.game.protocol.GameProto.internal_static_game_CoinSync_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.game.protocol.GameProto.CoinSync.class, com.game.protocol.GameProto.CoinSync.Builder.class);
+      }
+
+      // Construct using com.game.protocol.GameProto.CoinSync.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (coinsBuilder_ == null) {
+          coins_ = java.util.Collections.emptyList();
+        } else {
+          coins_ = null;
+          coinsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        respawnMs_ = 0;
+        pickScore_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.game.protocol.GameProto.internal_static_game_CoinSync_descriptor;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.CoinSync getDefaultInstanceForType() {
+        return com.game.protocol.GameProto.CoinSync.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.CoinSync build() {
+        com.game.protocol.GameProto.CoinSync result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.CoinSync buildPartial() {
+        com.game.protocol.GameProto.CoinSync result = new com.game.protocol.GameProto.CoinSync(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(com.game.protocol.GameProto.CoinSync result) {
+        if (coinsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            coins_ = java.util.Collections.unmodifiableList(coins_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.coins_ = coins_;
+        } else {
+          result.coins_ = coinsBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(com.game.protocol.GameProto.CoinSync result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.respawnMs_ = respawnMs_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.pickScore_ = pickScore_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.game.protocol.GameProto.CoinSync) {
+          return mergeFrom((com.game.protocol.GameProto.CoinSync)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.game.protocol.GameProto.CoinSync other) {
+        if (other == com.game.protocol.GameProto.CoinSync.getDefaultInstance()) return this;
+        if (coinsBuilder_ == null) {
+          if (!other.coins_.isEmpty()) {
+            if (coins_.isEmpty()) {
+              coins_ = other.coins_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureCoinsIsMutable();
+              coins_.addAll(other.coins_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.coins_.isEmpty()) {
+            if (coinsBuilder_.isEmpty()) {
+              coinsBuilder_.dispose();
+              coinsBuilder_ = null;
+              coins_ = other.coins_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              coinsBuilder_ = 
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getCoinsFieldBuilder() : null;
+            } else {
+              coinsBuilder_.addAllMessages(other.coins_);
+            }
+          }
+        }
+        if (other.getRespawnMs() != 0) {
+          setRespawnMs(other.getRespawnMs());
+        }
+        if (other.getPickScore() != 0) {
+          setPickScore(other.getPickScore());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                com.game.protocol.GameProto.Coin m =
+                    input.readMessage(
+                        com.game.protocol.GameProto.Coin.parser(),
+                        extensionRegistry);
+                if (coinsBuilder_ == null) {
+                  ensureCoinsIsMutable();
+                  coins_.add(m);
+                } else {
+                  coinsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 10
+              case 16: {
+                respawnMs_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 24: {
+                pickScore_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<com.game.protocol.GameProto.Coin> coins_ =
+        java.util.Collections.emptyList();
+      private void ensureCoinsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          coins_ = new java.util.ArrayList<com.game.protocol.GameProto.Coin>(coins_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          com.game.protocol.GameProto.Coin, com.game.protocol.GameProto.Coin.Builder, com.game.protocol.GameProto.CoinOrBuilder> coinsBuilder_;
+
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public java.util.List<com.game.protocol.GameProto.Coin> getCoinsList() {
+        if (coinsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(coins_);
+        } else {
+          return coinsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public int getCoinsCount() {
+        if (coinsBuilder_ == null) {
+          return coins_.size();
+        } else {
+          return coinsBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public com.game.protocol.GameProto.Coin getCoins(int index) {
+        if (coinsBuilder_ == null) {
+          return coins_.get(index);
+        } else {
+          return coinsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public Builder setCoins(
+          int index, com.game.protocol.GameProto.Coin value) {
+        if (coinsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCoinsIsMutable();
+          coins_.set(index, value);
+          onChanged();
+        } else {
+          coinsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public Builder setCoins(
+          int index, com.game.protocol.GameProto.Coin.Builder builderForValue) {
+        if (coinsBuilder_ == null) {
+          ensureCoinsIsMutable();
+          coins_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          coinsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public Builder addCoins(com.game.protocol.GameProto.Coin value) {
+        if (coinsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCoinsIsMutable();
+          coins_.add(value);
+          onChanged();
+        } else {
+          coinsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public Builder addCoins(
+          int index, com.game.protocol.GameProto.Coin value) {
+        if (coinsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCoinsIsMutable();
+          coins_.add(index, value);
+          onChanged();
+        } else {
+          coinsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public Builder addCoins(
+          com.game.protocol.GameProto.Coin.Builder builderForValue) {
+        if (coinsBuilder_ == null) {
+          ensureCoinsIsMutable();
+          coins_.add(builderForValue.build());
+          onChanged();
+        } else {
+          coinsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public Builder addCoins(
+          int index, com.game.protocol.GameProto.Coin.Builder builderForValue) {
+        if (coinsBuilder_ == null) {
+          ensureCoinsIsMutable();
+          coins_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          coinsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public Builder addAllCoins(
+          java.lang.Iterable<? extends com.game.protocol.GameProto.Coin> values) {
+        if (coinsBuilder_ == null) {
+          ensureCoinsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, coins_);
+          onChanged();
+        } else {
+          coinsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public Builder clearCoins() {
+        if (coinsBuilder_ == null) {
+          coins_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          coinsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public Builder removeCoins(int index) {
+        if (coinsBuilder_ == null) {
+          ensureCoinsIsMutable();
+          coins_.remove(index);
+          onChanged();
+        } else {
+          coinsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public com.game.protocol.GameProto.Coin.Builder getCoinsBuilder(
+          int index) {
+        return getCoinsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public com.game.protocol.GameProto.CoinOrBuilder getCoinsOrBuilder(
+          int index) {
+        if (coinsBuilder_ == null) {
+          return coins_.get(index);  } else {
+          return coinsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public java.util.List<? extends com.game.protocol.GameProto.CoinOrBuilder> 
+           getCoinsOrBuilderList() {
+        if (coinsBuilder_ != null) {
+          return coinsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(coins_);
+        }
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public com.game.protocol.GameProto.Coin.Builder addCoinsBuilder() {
+        return getCoinsFieldBuilder().addBuilder(
+            com.game.protocol.GameProto.Coin.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public com.game.protocol.GameProto.Coin.Builder addCoinsBuilder(
+          int index) {
+        return getCoinsFieldBuilder().addBuilder(
+            index, com.game.protocol.GameProto.Coin.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * 全部金币点的当前状态
+       * </pre>
+       *
+       * <code>repeated .game.Coin coins = 1;</code>
+       */
+      public java.util.List<com.game.protocol.GameProto.Coin.Builder> 
+           getCoinsBuilderList() {
+        return getCoinsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          com.game.protocol.GameProto.Coin, com.game.protocol.GameProto.Coin.Builder, com.game.protocol.GameProto.CoinOrBuilder> 
+          getCoinsFieldBuilder() {
+        if (coinsBuilder_ == null) {
+          coinsBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              com.game.protocol.GameProto.Coin, com.game.protocol.GameProto.Coin.Builder, com.game.protocol.GameProto.CoinOrBuilder>(
+                  coins_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          coins_ = null;
+        }
+        return coinsBuilder_;
+      }
+
+      private int respawnMs_ ;
+      /**
+       * <pre>
+       * 拾取后重生冷却（毫秒，固定 10000）
+       * </pre>
+       *
+       * <code>int32 respawn_ms = 2;</code>
+       * @return The respawnMs.
+       */
+      @java.lang.Override
+      public int getRespawnMs() {
+        return respawnMs_;
+      }
+      /**
+       * <pre>
+       * 拾取后重生冷却（毫秒，固定 10000）
+       * </pre>
+       *
+       * <code>int32 respawn_ms = 2;</code>
+       * @param value The respawnMs to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRespawnMs(int value) {
+
+        respawnMs_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 拾取后重生冷却（毫秒，固定 10000）
+       * </pre>
+       *
+       * <code>int32 respawn_ms = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRespawnMs() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        respawnMs_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int pickScore_ ;
+      /**
+       * <pre>
+       * 单枚金币分值（固定 10）
+       * </pre>
+       *
+       * <code>int32 pick_score = 3;</code>
+       * @return The pickScore.
+       */
+      @java.lang.Override
+      public int getPickScore() {
+        return pickScore_;
+      }
+      /**
+       * <pre>
+       * 单枚金币分值（固定 10）
+       * </pre>
+       *
+       * <code>int32 pick_score = 3;</code>
+       * @param value The pickScore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPickScore(int value) {
+
+        pickScore_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 单枚金币分值（固定 10）
+       * </pre>
+       *
+       * <code>int32 pick_score = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPickScore() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        pickScore_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:game.CoinSync)
+    }
+
+    // @@protoc_insertion_point(class_scope:game.CoinSync)
+    private static final com.game.protocol.GameProto.CoinSync DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.game.protocol.GameProto.CoinSync();
+    }
+
+    public static com.game.protocol.GameProto.CoinSync getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<CoinSync>
+        PARSER = new com.google.protobuf.AbstractParser<CoinSync>() {
+      @java.lang.Override
+      public CoinSync parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<CoinSync> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CoinSync> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.game.protocol.GameProto.CoinSync getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface CoinPickEventOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:game.CoinPickEvent)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * 被拾取的金币编号
+     * </pre>
+     *
+     * <code>int32 coin_id = 1;</code>
+     * @return The coinId.
+     */
+    int getCoinId();
+
+    /**
+     * <pre>
+     * 拾取者 playerId
+     * </pre>
+     *
+     * <code>int64 player_id = 2;</code>
+     * @return The playerId.
+     */
+    long getPlayerId();
+
+    /**
+     * <pre>
+     * 本次获得的积分
+     * </pre>
+     *
+     * <code>int32 gain_score = 3;</code>
+     * @return The gainScore.
+     */
+    int getGainScore();
+
+    /**
+     * <pre>
+     * 金币位置 X（飘字起点）
+     * </pre>
+     *
+     * <code>float pos_x = 4;</code>
+     * @return The posX.
+     */
+    float getPosX();
+
+    /**
+     * <pre>
+     * 金币位置 Y
+     * </pre>
+     *
+     * <code>float pos_y = 5;</code>
+     * @return The posY.
+     */
+    float getPosY();
+
+    /**
+     * <pre>
+     * 拾取者拾取后的总积分
+     * </pre>
+     *
+     * <code>int32 total_score = 6;</code>
+     * @return The totalScore.
+     */
+    int getTotalScore();
+  }
+  /**
+   * <pre>
+   * 金币被拾取：服务端广播给房间内所有人，供客户端播金币飞起、加分飘字与冷却表现
+   * </pre>
+   *
+   * Protobuf type {@code game.CoinPickEvent}
+   */
+  public static final class CoinPickEvent extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:game.CoinPickEvent)
+      CoinPickEventOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use CoinPickEvent.newBuilder() to construct.
+    private CoinPickEvent(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private CoinPickEvent() {
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new CoinPickEvent();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.game.protocol.GameProto.internal_static_game_CoinPickEvent_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.game.protocol.GameProto.internal_static_game_CoinPickEvent_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.game.protocol.GameProto.CoinPickEvent.class, com.game.protocol.GameProto.CoinPickEvent.Builder.class);
+    }
+
+    public static final int COIN_ID_FIELD_NUMBER = 1;
+    private int coinId_ = 0;
+    /**
+     * <pre>
+     * 被拾取的金币编号
+     * </pre>
+     *
+     * <code>int32 coin_id = 1;</code>
+     * @return The coinId.
+     */
+    @java.lang.Override
+    public int getCoinId() {
+      return coinId_;
+    }
+
+    public static final int PLAYER_ID_FIELD_NUMBER = 2;
+    private long playerId_ = 0L;
+    /**
+     * <pre>
+     * 拾取者 playerId
+     * </pre>
+     *
+     * <code>int64 player_id = 2;</code>
+     * @return The playerId.
+     */
+    @java.lang.Override
+    public long getPlayerId() {
+      return playerId_;
+    }
+
+    public static final int GAIN_SCORE_FIELD_NUMBER = 3;
+    private int gainScore_ = 0;
+    /**
+     * <pre>
+     * 本次获得的积分
+     * </pre>
+     *
+     * <code>int32 gain_score = 3;</code>
+     * @return The gainScore.
+     */
+    @java.lang.Override
+    public int getGainScore() {
+      return gainScore_;
+    }
+
+    public static final int POS_X_FIELD_NUMBER = 4;
+    private float posX_ = 0F;
+    /**
+     * <pre>
+     * 金币位置 X（飘字起点）
+     * </pre>
+     *
+     * <code>float pos_x = 4;</code>
+     * @return The posX.
+     */
+    @java.lang.Override
+    public float getPosX() {
+      return posX_;
+    }
+
+    public static final int POS_Y_FIELD_NUMBER = 5;
+    private float posY_ = 0F;
+    /**
+     * <pre>
+     * 金币位置 Y
+     * </pre>
+     *
+     * <code>float pos_y = 5;</code>
+     * @return The posY.
+     */
+    @java.lang.Override
+    public float getPosY() {
+      return posY_;
+    }
+
+    public static final int TOTAL_SCORE_FIELD_NUMBER = 6;
+    private int totalScore_ = 0;
+    /**
+     * <pre>
+     * 拾取者拾取后的总积分
+     * </pre>
+     *
+     * <code>int32 total_score = 6;</code>
+     * @return The totalScore.
+     */
+    @java.lang.Override
+    public int getTotalScore() {
+      return totalScore_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (coinId_ != 0) {
+        output.writeInt32(1, coinId_);
+      }
+      if (playerId_ != 0L) {
+        output.writeInt64(2, playerId_);
+      }
+      if (gainScore_ != 0) {
+        output.writeInt32(3, gainScore_);
+      }
+      if (java.lang.Float.floatToRawIntBits(posX_) != 0) {
+        output.writeFloat(4, posX_);
+      }
+      if (java.lang.Float.floatToRawIntBits(posY_) != 0) {
+        output.writeFloat(5, posY_);
+      }
+      if (totalScore_ != 0) {
+        output.writeInt32(6, totalScore_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (coinId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, coinId_);
+      }
+      if (playerId_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, playerId_);
+      }
+      if (gainScore_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, gainScore_);
+      }
+      if (java.lang.Float.floatToRawIntBits(posX_) != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFloatSize(4, posX_);
+      }
+      if (java.lang.Float.floatToRawIntBits(posY_) != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFloatSize(5, posY_);
+      }
+      if (totalScore_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, totalScore_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.game.protocol.GameProto.CoinPickEvent)) {
+        return super.equals(obj);
+      }
+      com.game.protocol.GameProto.CoinPickEvent other = (com.game.protocol.GameProto.CoinPickEvent) obj;
+
+      if (getCoinId()
+          != other.getCoinId()) return false;
+      if (getPlayerId()
+          != other.getPlayerId()) return false;
+      if (getGainScore()
+          != other.getGainScore()) return false;
+      if (java.lang.Float.floatToIntBits(getPosX())
+          != java.lang.Float.floatToIntBits(
+              other.getPosX())) return false;
+      if (java.lang.Float.floatToIntBits(getPosY())
+          != java.lang.Float.floatToIntBits(
+              other.getPosY())) return false;
+      if (getTotalScore()
+          != other.getTotalScore()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + COIN_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getCoinId();
+      hash = (37 * hash) + PLAYER_ID_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getPlayerId());
+      hash = (37 * hash) + GAIN_SCORE_FIELD_NUMBER;
+      hash = (53 * hash) + getGainScore();
+      hash = (37 * hash) + POS_X_FIELD_NUMBER;
+      hash = (53 * hash) + java.lang.Float.floatToIntBits(
+          getPosX());
+      hash = (37 * hash) + POS_Y_FIELD_NUMBER;
+      hash = (53 * hash) + java.lang.Float.floatToIntBits(
+          getPosY());
+      hash = (37 * hash) + TOTAL_SCORE_FIELD_NUMBER;
+      hash = (53 * hash) + getTotalScore();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.game.protocol.GameProto.CoinPickEvent parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.CoinPickEvent parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.CoinPickEvent parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.CoinPickEvent parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.CoinPickEvent parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.CoinPickEvent parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.CoinPickEvent parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.CoinPickEvent parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static com.game.protocol.GameProto.CoinPickEvent parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.game.protocol.GameProto.CoinPickEvent parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.CoinPickEvent parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.CoinPickEvent parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.game.protocol.GameProto.CoinPickEvent prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * 金币被拾取：服务端广播给房间内所有人，供客户端播金币飞起、加分飘字与冷却表现
+     * </pre>
+     *
+     * Protobuf type {@code game.CoinPickEvent}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:game.CoinPickEvent)
+        com.game.protocol.GameProto.CoinPickEventOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.game.protocol.GameProto.internal_static_game_CoinPickEvent_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.game.protocol.GameProto.internal_static_game_CoinPickEvent_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.game.protocol.GameProto.CoinPickEvent.class, com.game.protocol.GameProto.CoinPickEvent.Builder.class);
+      }
+
+      // Construct using com.game.protocol.GameProto.CoinPickEvent.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        coinId_ = 0;
+        playerId_ = 0L;
+        gainScore_ = 0;
+        posX_ = 0F;
+        posY_ = 0F;
+        totalScore_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.game.protocol.GameProto.internal_static_game_CoinPickEvent_descriptor;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.CoinPickEvent getDefaultInstanceForType() {
+        return com.game.protocol.GameProto.CoinPickEvent.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.CoinPickEvent build() {
+        com.game.protocol.GameProto.CoinPickEvent result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.CoinPickEvent buildPartial() {
+        com.game.protocol.GameProto.CoinPickEvent result = new com.game.protocol.GameProto.CoinPickEvent(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.game.protocol.GameProto.CoinPickEvent result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.coinId_ = coinId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.playerId_ = playerId_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.gainScore_ = gainScore_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.posX_ = posX_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.posY_ = posY_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.totalScore_ = totalScore_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.game.protocol.GameProto.CoinPickEvent) {
+          return mergeFrom((com.game.protocol.GameProto.CoinPickEvent)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.game.protocol.GameProto.CoinPickEvent other) {
+        if (other == com.game.protocol.GameProto.CoinPickEvent.getDefaultInstance()) return this;
+        if (other.getCoinId() != 0) {
+          setCoinId(other.getCoinId());
+        }
+        if (other.getPlayerId() != 0L) {
+          setPlayerId(other.getPlayerId());
+        }
+        if (other.getGainScore() != 0) {
+          setGainScore(other.getGainScore());
+        }
+        if (other.getPosX() != 0F) {
+          setPosX(other.getPosX());
+        }
+        if (other.getPosY() != 0F) {
+          setPosY(other.getPosY());
+        }
+        if (other.getTotalScore() != 0) {
+          setTotalScore(other.getTotalScore());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                coinId_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 16: {
+                playerId_ = input.readInt64();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 24: {
+                gainScore_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 37: {
+                posX_ = input.readFloat();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 37
+              case 45: {
+                posY_ = input.readFloat();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 45
+              case 48: {
+                totalScore_ = input.readInt32();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 48
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int coinId_ ;
+      /**
+       * <pre>
+       * 被拾取的金币编号
+       * </pre>
+       *
+       * <code>int32 coin_id = 1;</code>
+       * @return The coinId.
+       */
+      @java.lang.Override
+      public int getCoinId() {
+        return coinId_;
+      }
+      /**
+       * <pre>
+       * 被拾取的金币编号
+       * </pre>
+       *
+       * <code>int32 coin_id = 1;</code>
+       * @param value The coinId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCoinId(int value) {
+
+        coinId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 被拾取的金币编号
+       * </pre>
+       *
+       * <code>int32 coin_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCoinId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        coinId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private long playerId_ ;
+      /**
+       * <pre>
+       * 拾取者 playerId
+       * </pre>
+       *
+       * <code>int64 player_id = 2;</code>
+       * @return The playerId.
+       */
+      @java.lang.Override
+      public long getPlayerId() {
+        return playerId_;
+      }
+      /**
+       * <pre>
+       * 拾取者 playerId
+       * </pre>
+       *
+       * <code>int64 player_id = 2;</code>
+       * @param value The playerId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPlayerId(long value) {
+
+        playerId_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 拾取者 playerId
+       * </pre>
+       *
+       * <code>int64 player_id = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPlayerId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        playerId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int gainScore_ ;
+      /**
+       * <pre>
+       * 本次获得的积分
+       * </pre>
+       *
+       * <code>int32 gain_score = 3;</code>
+       * @return The gainScore.
+       */
+      @java.lang.Override
+      public int getGainScore() {
+        return gainScore_;
+      }
+      /**
+       * <pre>
+       * 本次获得的积分
+       * </pre>
+       *
+       * <code>int32 gain_score = 3;</code>
+       * @param value The gainScore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setGainScore(int value) {
+
+        gainScore_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 本次获得的积分
+       * </pre>
+       *
+       * <code>int32 gain_score = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearGainScore() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        gainScore_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private float posX_ ;
+      /**
+       * <pre>
+       * 金币位置 X（飘字起点）
+       * </pre>
+       *
+       * <code>float pos_x = 4;</code>
+       * @return The posX.
+       */
+      @java.lang.Override
+      public float getPosX() {
+        return posX_;
+      }
+      /**
+       * <pre>
+       * 金币位置 X（飘字起点）
+       * </pre>
+       *
+       * <code>float pos_x = 4;</code>
+       * @param value The posX to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPosX(float value) {
+
+        posX_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 金币位置 X（飘字起点）
+       * </pre>
+       *
+       * <code>float pos_x = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPosX() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        posX_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private float posY_ ;
+      /**
+       * <pre>
+       * 金币位置 Y
+       * </pre>
+       *
+       * <code>float pos_y = 5;</code>
+       * @return The posY.
+       */
+      @java.lang.Override
+      public float getPosY() {
+        return posY_;
+      }
+      /**
+       * <pre>
+       * 金币位置 Y
+       * </pre>
+       *
+       * <code>float pos_y = 5;</code>
+       * @param value The posY to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPosY(float value) {
+
+        posY_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 金币位置 Y
+       * </pre>
+       *
+       * <code>float pos_y = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPosY() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        posY_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private int totalScore_ ;
+      /**
+       * <pre>
+       * 拾取者拾取后的总积分
+       * </pre>
+       *
+       * <code>int32 total_score = 6;</code>
+       * @return The totalScore.
+       */
+      @java.lang.Override
+      public int getTotalScore() {
+        return totalScore_;
+      }
+      /**
+       * <pre>
+       * 拾取者拾取后的总积分
+       * </pre>
+       *
+       * <code>int32 total_score = 6;</code>
+       * @param value The totalScore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTotalScore(int value) {
+
+        totalScore_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 拾取者拾取后的总积分
+       * </pre>
+       *
+       * <code>int32 total_score = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTotalScore() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        totalScore_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:game.CoinPickEvent)
+    }
+
+    // @@protoc_insertion_point(class_scope:game.CoinPickEvent)
+    private static final com.game.protocol.GameProto.CoinPickEvent DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.game.protocol.GameProto.CoinPickEvent();
+    }
+
+    public static com.game.protocol.GameProto.CoinPickEvent getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<CoinPickEvent>
+        PARSER = new com.google.protobuf.AbstractParser<CoinPickEvent>() {
+      @java.lang.Override
+      public CoinPickEvent parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<CoinPickEvent> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CoinPickEvent> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.game.protocol.GameProto.CoinPickEvent getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface MatchStateEventOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:game.MatchStateEvent)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * 0=等待玩家 1=进行中 2=已结束（排行榜展示中）
+     * </pre>
+     *
+     * <code>int32 phase = 1;</code>
+     * @return The phase.
+     */
+    int getPhase();
+
+    /**
+     * <pre>
+     * 本局剩余毫秒（phase=1 时有效）
+     * </pre>
+     *
+     * <code>int32 remain_ms = 2;</code>
+     * @return The remainMs.
+     */
+    int getRemainMs();
+
+    /**
+     * <pre>
+     * 第几局（从 1 开始，结束后自动开下一局）
+     * </pre>
+     *
+     * <code>int32 round_index = 3;</code>
+     * @return The roundIndex.
+     */
+    int getRoundIndex();
+  }
+  /**
+   * <pre>
+   * 本局状态与倒计时：每秒推送一次，阶段切换时立即推送
+   * </pre>
+   *
+   * Protobuf type {@code game.MatchStateEvent}
+   */
+  public static final class MatchStateEvent extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:game.MatchStateEvent)
+      MatchStateEventOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use MatchStateEvent.newBuilder() to construct.
+    private MatchStateEvent(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private MatchStateEvent() {
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new MatchStateEvent();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.game.protocol.GameProto.internal_static_game_MatchStateEvent_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.game.protocol.GameProto.internal_static_game_MatchStateEvent_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.game.protocol.GameProto.MatchStateEvent.class, com.game.protocol.GameProto.MatchStateEvent.Builder.class);
+    }
+
+    public static final int PHASE_FIELD_NUMBER = 1;
+    private int phase_ = 0;
+    /**
+     * <pre>
+     * 0=等待玩家 1=进行中 2=已结束（排行榜展示中）
+     * </pre>
+     *
+     * <code>int32 phase = 1;</code>
+     * @return The phase.
+     */
+    @java.lang.Override
+    public int getPhase() {
+      return phase_;
+    }
+
+    public static final int REMAIN_MS_FIELD_NUMBER = 2;
+    private int remainMs_ = 0;
+    /**
+     * <pre>
+     * 本局剩余毫秒（phase=1 时有效）
+     * </pre>
+     *
+     * <code>int32 remain_ms = 2;</code>
+     * @return The remainMs.
+     */
+    @java.lang.Override
+    public int getRemainMs() {
+      return remainMs_;
+    }
+
+    public static final int ROUND_INDEX_FIELD_NUMBER = 3;
+    private int roundIndex_ = 0;
+    /**
+     * <pre>
+     * 第几局（从 1 开始，结束后自动开下一局）
+     * </pre>
+     *
+     * <code>int32 round_index = 3;</code>
+     * @return The roundIndex.
+     */
+    @java.lang.Override
+    public int getRoundIndex() {
+      return roundIndex_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (phase_ != 0) {
+        output.writeInt32(1, phase_);
+      }
+      if (remainMs_ != 0) {
+        output.writeInt32(2, remainMs_);
+      }
+      if (roundIndex_ != 0) {
+        output.writeInt32(3, roundIndex_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (phase_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, phase_);
+      }
+      if (remainMs_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, remainMs_);
+      }
+      if (roundIndex_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, roundIndex_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.game.protocol.GameProto.MatchStateEvent)) {
+        return super.equals(obj);
+      }
+      com.game.protocol.GameProto.MatchStateEvent other = (com.game.protocol.GameProto.MatchStateEvent) obj;
+
+      if (getPhase()
+          != other.getPhase()) return false;
+      if (getRemainMs()
+          != other.getRemainMs()) return false;
+      if (getRoundIndex()
+          != other.getRoundIndex()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + PHASE_FIELD_NUMBER;
+      hash = (53 * hash) + getPhase();
+      hash = (37 * hash) + REMAIN_MS_FIELD_NUMBER;
+      hash = (53 * hash) + getRemainMs();
+      hash = (37 * hash) + ROUND_INDEX_FIELD_NUMBER;
+      hash = (53 * hash) + getRoundIndex();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.game.protocol.GameProto.MatchStateEvent parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.MatchStateEvent parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.MatchStateEvent parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.MatchStateEvent parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.MatchStateEvent parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.MatchStateEvent parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.MatchStateEvent parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.MatchStateEvent parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static com.game.protocol.GameProto.MatchStateEvent parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.game.protocol.GameProto.MatchStateEvent parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.MatchStateEvent parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.MatchStateEvent parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.game.protocol.GameProto.MatchStateEvent prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * 本局状态与倒计时：每秒推送一次，阶段切换时立即推送
+     * </pre>
+     *
+     * Protobuf type {@code game.MatchStateEvent}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:game.MatchStateEvent)
+        com.game.protocol.GameProto.MatchStateEventOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.game.protocol.GameProto.internal_static_game_MatchStateEvent_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.game.protocol.GameProto.internal_static_game_MatchStateEvent_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.game.protocol.GameProto.MatchStateEvent.class, com.game.protocol.GameProto.MatchStateEvent.Builder.class);
+      }
+
+      // Construct using com.game.protocol.GameProto.MatchStateEvent.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        phase_ = 0;
+        remainMs_ = 0;
+        roundIndex_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.game.protocol.GameProto.internal_static_game_MatchStateEvent_descriptor;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.MatchStateEvent getDefaultInstanceForType() {
+        return com.game.protocol.GameProto.MatchStateEvent.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.MatchStateEvent build() {
+        com.game.protocol.GameProto.MatchStateEvent result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.MatchStateEvent buildPartial() {
+        com.game.protocol.GameProto.MatchStateEvent result = new com.game.protocol.GameProto.MatchStateEvent(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.game.protocol.GameProto.MatchStateEvent result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.phase_ = phase_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.remainMs_ = remainMs_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.roundIndex_ = roundIndex_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.game.protocol.GameProto.MatchStateEvent) {
+          return mergeFrom((com.game.protocol.GameProto.MatchStateEvent)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.game.protocol.GameProto.MatchStateEvent other) {
+        if (other == com.game.protocol.GameProto.MatchStateEvent.getDefaultInstance()) return this;
+        if (other.getPhase() != 0) {
+          setPhase(other.getPhase());
+        }
+        if (other.getRemainMs() != 0) {
+          setRemainMs(other.getRemainMs());
+        }
+        if (other.getRoundIndex() != 0) {
+          setRoundIndex(other.getRoundIndex());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                phase_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 16: {
+                remainMs_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 24: {
+                roundIndex_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int phase_ ;
+      /**
+       * <pre>
+       * 0=等待玩家 1=进行中 2=已结束（排行榜展示中）
+       * </pre>
+       *
+       * <code>int32 phase = 1;</code>
+       * @return The phase.
+       */
+      @java.lang.Override
+      public int getPhase() {
+        return phase_;
+      }
+      /**
+       * <pre>
+       * 0=等待玩家 1=进行中 2=已结束（排行榜展示中）
+       * </pre>
+       *
+       * <code>int32 phase = 1;</code>
+       * @param value The phase to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPhase(int value) {
+
+        phase_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 0=等待玩家 1=进行中 2=已结束（排行榜展示中）
+       * </pre>
+       *
+       * <code>int32 phase = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPhase() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        phase_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int remainMs_ ;
+      /**
+       * <pre>
+       * 本局剩余毫秒（phase=1 时有效）
+       * </pre>
+       *
+       * <code>int32 remain_ms = 2;</code>
+       * @return The remainMs.
+       */
+      @java.lang.Override
+      public int getRemainMs() {
+        return remainMs_;
+      }
+      /**
+       * <pre>
+       * 本局剩余毫秒（phase=1 时有效）
+       * </pre>
+       *
+       * <code>int32 remain_ms = 2;</code>
+       * @param value The remainMs to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRemainMs(int value) {
+
+        remainMs_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局剩余毫秒（phase=1 时有效）
+       * </pre>
+       *
+       * <code>int32 remain_ms = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRemainMs() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        remainMs_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int roundIndex_ ;
+      /**
+       * <pre>
+       * 第几局（从 1 开始，结束后自动开下一局）
+       * </pre>
+       *
+       * <code>int32 round_index = 3;</code>
+       * @return The roundIndex.
+       */
+      @java.lang.Override
+      public int getRoundIndex() {
+        return roundIndex_;
+      }
+      /**
+       * <pre>
+       * 第几局（从 1 开始，结束后自动开下一局）
+       * </pre>
+       *
+       * <code>int32 round_index = 3;</code>
+       * @param value The roundIndex to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRoundIndex(int value) {
+
+        roundIndex_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 第几局（从 1 开始，结束后自动开下一局）
+       * </pre>
+       *
+       * <code>int32 round_index = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRoundIndex() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        roundIndex_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:game.MatchStateEvent)
+    }
+
+    // @@protoc_insertion_point(class_scope:game.MatchStateEvent)
+    private static final com.game.protocol.GameProto.MatchStateEvent DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.game.protocol.GameProto.MatchStateEvent();
+    }
+
+    public static com.game.protocol.GameProto.MatchStateEvent getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<MatchStateEvent>
+        PARSER = new com.google.protobuf.AbstractParser<MatchStateEvent>() {
+      @java.lang.Override
+      public MatchStateEvent parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<MatchStateEvent> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<MatchStateEvent> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.game.protocol.GameProto.MatchStateEvent getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ScoreEntryOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:game.ScoreEntry)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * 玩家 ID
+     * </pre>
+     *
+     * <code>int64 player_id = 1;</code>
+     * @return The playerId.
+     */
+    long getPlayerId();
+
+    /**
+     * <pre>
+     * 昵称（AI 训练机显示「AI 训练机」）
+     * </pre>
+     *
+     * <code>string player_name = 2;</code>
+     * @return The playerName.
+     */
+    java.lang.String getPlayerName();
+    /**
+     * <pre>
+     * 昵称（AI 训练机显示「AI 训练机」）
+     * </pre>
+     *
+     * <code>string player_name = 2;</code>
+     * @return The bytes for playerName.
+     */
+    com.google.protobuf.ByteString
+        getPlayerNameBytes();
+
+    /**
+     * <pre>
+     * 总积分（排序依据）
+     * </pre>
+     *
+     * <code>int32 total_score = 3;</code>
+     * @return The totalScore.
+     */
+    int getTotalScore();
+
+    /**
+     * <pre>
+     * 金币分
+     * </pre>
+     *
+     * <code>int32 coin_score = 4;</code>
+     * @return The coinScore.
+     */
+    int getCoinScore();
+
+    /**
+     * <pre>
+     * 击杀分
+     * </pre>
+     *
+     * <code>int32 kill_score = 5;</code>
+     * @return The killScore.
+     */
+    int getKillScore();
+
+    /**
+     * <pre>
+     * 击杀数
+     * </pre>
+     *
+     * <code>int32 kills = 6;</code>
+     * @return The kills.
+     */
+    int getKills();
+
+    /**
+     * <pre>
+     * 死亡数
+     * </pre>
+     *
+     * <code>int32 deaths = 7;</code>
+     * @return The deaths.
+     */
+    int getDeaths();
+
+    /**
+     * <pre>
+     * 职业 ID
+     * </pre>
+     *
+     * <code>int32 class_id = 8;</code>
+     * @return The classId.
+     */
+    int getClassId();
+
+    /**
+     * <pre>
+     * 是否本局冠军
+     * </pre>
+     *
+     * <code>bool is_champion = 9;</code>
+     * @return The isChampion.
+     */
+    boolean getIsChampion();
+
+    /**
+     * <pre>
+     * 是否 AI 训练机
+     * </pre>
+     *
+     * <code>bool is_bot = 10;</code>
+     * @return The isBot.
+     */
+    boolean getIsBot();
+  }
+  /**
+   * <pre>
+   * 排行榜单条：结算面板与实时榜共用
+   * </pre>
+   *
+   * Protobuf type {@code game.ScoreEntry}
+   */
+  public static final class ScoreEntry extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:game.ScoreEntry)
+      ScoreEntryOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use ScoreEntry.newBuilder() to construct.
+    private ScoreEntry(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private ScoreEntry() {
+      playerName_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new ScoreEntry();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.game.protocol.GameProto.internal_static_game_ScoreEntry_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.game.protocol.GameProto.internal_static_game_ScoreEntry_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.game.protocol.GameProto.ScoreEntry.class, com.game.protocol.GameProto.ScoreEntry.Builder.class);
+    }
+
+    public static final int PLAYER_ID_FIELD_NUMBER = 1;
+    private long playerId_ = 0L;
+    /**
+     * <pre>
+     * 玩家 ID
+     * </pre>
+     *
+     * <code>int64 player_id = 1;</code>
+     * @return The playerId.
+     */
+    @java.lang.Override
+    public long getPlayerId() {
+      return playerId_;
+    }
+
+    public static final int PLAYER_NAME_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object playerName_ = "";
+    /**
+     * <pre>
+     * 昵称（AI 训练机显示「AI 训练机」）
+     * </pre>
+     *
+     * <code>string player_name = 2;</code>
+     * @return The playerName.
+     */
+    @java.lang.Override
+    public java.lang.String getPlayerName() {
+      java.lang.Object ref = playerName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        playerName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * 昵称（AI 训练机显示「AI 训练机」）
+     * </pre>
+     *
+     * <code>string player_name = 2;</code>
+     * @return The bytes for playerName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getPlayerNameBytes() {
+      java.lang.Object ref = playerName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        playerName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int TOTAL_SCORE_FIELD_NUMBER = 3;
+    private int totalScore_ = 0;
+    /**
+     * <pre>
+     * 总积分（排序依据）
+     * </pre>
+     *
+     * <code>int32 total_score = 3;</code>
+     * @return The totalScore.
+     */
+    @java.lang.Override
+    public int getTotalScore() {
+      return totalScore_;
+    }
+
+    public static final int COIN_SCORE_FIELD_NUMBER = 4;
+    private int coinScore_ = 0;
+    /**
+     * <pre>
+     * 金币分
+     * </pre>
+     *
+     * <code>int32 coin_score = 4;</code>
+     * @return The coinScore.
+     */
+    @java.lang.Override
+    public int getCoinScore() {
+      return coinScore_;
+    }
+
+    public static final int KILL_SCORE_FIELD_NUMBER = 5;
+    private int killScore_ = 0;
+    /**
+     * <pre>
+     * 击杀分
+     * </pre>
+     *
+     * <code>int32 kill_score = 5;</code>
+     * @return The killScore.
+     */
+    @java.lang.Override
+    public int getKillScore() {
+      return killScore_;
+    }
+
+    public static final int KILLS_FIELD_NUMBER = 6;
+    private int kills_ = 0;
+    /**
+     * <pre>
+     * 击杀数
+     * </pre>
+     *
+     * <code>int32 kills = 6;</code>
+     * @return The kills.
+     */
+    @java.lang.Override
+    public int getKills() {
+      return kills_;
+    }
+
+    public static final int DEATHS_FIELD_NUMBER = 7;
+    private int deaths_ = 0;
+    /**
+     * <pre>
+     * 死亡数
+     * </pre>
+     *
+     * <code>int32 deaths = 7;</code>
+     * @return The deaths.
+     */
+    @java.lang.Override
+    public int getDeaths() {
+      return deaths_;
+    }
+
+    public static final int CLASS_ID_FIELD_NUMBER = 8;
+    private int classId_ = 0;
+    /**
+     * <pre>
+     * 职业 ID
+     * </pre>
+     *
+     * <code>int32 class_id = 8;</code>
+     * @return The classId.
+     */
+    @java.lang.Override
+    public int getClassId() {
+      return classId_;
+    }
+
+    public static final int IS_CHAMPION_FIELD_NUMBER = 9;
+    private boolean isChampion_ = false;
+    /**
+     * <pre>
+     * 是否本局冠军
+     * </pre>
+     *
+     * <code>bool is_champion = 9;</code>
+     * @return The isChampion.
+     */
+    @java.lang.Override
+    public boolean getIsChampion() {
+      return isChampion_;
+    }
+
+    public static final int IS_BOT_FIELD_NUMBER = 10;
+    private boolean isBot_ = false;
+    /**
+     * <pre>
+     * 是否 AI 训练机
+     * </pre>
+     *
+     * <code>bool is_bot = 10;</code>
+     * @return The isBot.
+     */
+    @java.lang.Override
+    public boolean getIsBot() {
+      return isBot_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (playerId_ != 0L) {
+        output.writeInt64(1, playerId_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(playerName_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, playerName_);
+      }
+      if (totalScore_ != 0) {
+        output.writeInt32(3, totalScore_);
+      }
+      if (coinScore_ != 0) {
+        output.writeInt32(4, coinScore_);
+      }
+      if (killScore_ != 0) {
+        output.writeInt32(5, killScore_);
+      }
+      if (kills_ != 0) {
+        output.writeInt32(6, kills_);
+      }
+      if (deaths_ != 0) {
+        output.writeInt32(7, deaths_);
+      }
+      if (classId_ != 0) {
+        output.writeInt32(8, classId_);
+      }
+      if (isChampion_ != false) {
+        output.writeBool(9, isChampion_);
+      }
+      if (isBot_ != false) {
+        output.writeBool(10, isBot_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (playerId_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, playerId_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(playerName_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, playerName_);
+      }
+      if (totalScore_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, totalScore_);
+      }
+      if (coinScore_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, coinScore_);
+      }
+      if (killScore_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, killScore_);
+      }
+      if (kills_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, kills_);
+      }
+      if (deaths_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(7, deaths_);
+      }
+      if (classId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(8, classId_);
+      }
+      if (isChampion_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(9, isChampion_);
+      }
+      if (isBot_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(10, isBot_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.game.protocol.GameProto.ScoreEntry)) {
+        return super.equals(obj);
+      }
+      com.game.protocol.GameProto.ScoreEntry other = (com.game.protocol.GameProto.ScoreEntry) obj;
+
+      if (getPlayerId()
+          != other.getPlayerId()) return false;
+      if (!getPlayerName()
+          .equals(other.getPlayerName())) return false;
+      if (getTotalScore()
+          != other.getTotalScore()) return false;
+      if (getCoinScore()
+          != other.getCoinScore()) return false;
+      if (getKillScore()
+          != other.getKillScore()) return false;
+      if (getKills()
+          != other.getKills()) return false;
+      if (getDeaths()
+          != other.getDeaths()) return false;
+      if (getClassId()
+          != other.getClassId()) return false;
+      if (getIsChampion()
+          != other.getIsChampion()) return false;
+      if (getIsBot()
+          != other.getIsBot()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + PLAYER_ID_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getPlayerId());
+      hash = (37 * hash) + PLAYER_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getPlayerName().hashCode();
+      hash = (37 * hash) + TOTAL_SCORE_FIELD_NUMBER;
+      hash = (53 * hash) + getTotalScore();
+      hash = (37 * hash) + COIN_SCORE_FIELD_NUMBER;
+      hash = (53 * hash) + getCoinScore();
+      hash = (37 * hash) + KILL_SCORE_FIELD_NUMBER;
+      hash = (53 * hash) + getKillScore();
+      hash = (37 * hash) + KILLS_FIELD_NUMBER;
+      hash = (53 * hash) + getKills();
+      hash = (37 * hash) + DEATHS_FIELD_NUMBER;
+      hash = (53 * hash) + getDeaths();
+      hash = (37 * hash) + CLASS_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getClassId();
+      hash = (37 * hash) + IS_CHAMPION_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getIsChampion());
+      hash = (37 * hash) + IS_BOT_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getIsBot());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.game.protocol.GameProto.ScoreEntry parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.ScoreEntry parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.ScoreEntry parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.ScoreEntry parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.ScoreEntry parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.ScoreEntry parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.ScoreEntry parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.ScoreEntry parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static com.game.protocol.GameProto.ScoreEntry parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.game.protocol.GameProto.ScoreEntry parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.ScoreEntry parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.ScoreEntry parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.game.protocol.GameProto.ScoreEntry prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * 排行榜单条：结算面板与实时榜共用
+     * </pre>
+     *
+     * Protobuf type {@code game.ScoreEntry}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:game.ScoreEntry)
+        com.game.protocol.GameProto.ScoreEntryOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.game.protocol.GameProto.internal_static_game_ScoreEntry_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.game.protocol.GameProto.internal_static_game_ScoreEntry_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.game.protocol.GameProto.ScoreEntry.class, com.game.protocol.GameProto.ScoreEntry.Builder.class);
+      }
+
+      // Construct using com.game.protocol.GameProto.ScoreEntry.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        playerId_ = 0L;
+        playerName_ = "";
+        totalScore_ = 0;
+        coinScore_ = 0;
+        killScore_ = 0;
+        kills_ = 0;
+        deaths_ = 0;
+        classId_ = 0;
+        isChampion_ = false;
+        isBot_ = false;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.game.protocol.GameProto.internal_static_game_ScoreEntry_descriptor;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.ScoreEntry getDefaultInstanceForType() {
+        return com.game.protocol.GameProto.ScoreEntry.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.ScoreEntry build() {
+        com.game.protocol.GameProto.ScoreEntry result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.ScoreEntry buildPartial() {
+        com.game.protocol.GameProto.ScoreEntry result = new com.game.protocol.GameProto.ScoreEntry(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.game.protocol.GameProto.ScoreEntry result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.playerId_ = playerId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.playerName_ = playerName_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.totalScore_ = totalScore_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.coinScore_ = coinScore_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.killScore_ = killScore_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.kills_ = kills_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.deaths_ = deaths_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.classId_ = classId_;
+        }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.isChampion_ = isChampion_;
+        }
+        if (((from_bitField0_ & 0x00000200) != 0)) {
+          result.isBot_ = isBot_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.game.protocol.GameProto.ScoreEntry) {
+          return mergeFrom((com.game.protocol.GameProto.ScoreEntry)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.game.protocol.GameProto.ScoreEntry other) {
+        if (other == com.game.protocol.GameProto.ScoreEntry.getDefaultInstance()) return this;
+        if (other.getPlayerId() != 0L) {
+          setPlayerId(other.getPlayerId());
+        }
+        if (!other.getPlayerName().isEmpty()) {
+          playerName_ = other.playerName_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (other.getTotalScore() != 0) {
+          setTotalScore(other.getTotalScore());
+        }
+        if (other.getCoinScore() != 0) {
+          setCoinScore(other.getCoinScore());
+        }
+        if (other.getKillScore() != 0) {
+          setKillScore(other.getKillScore());
+        }
+        if (other.getKills() != 0) {
+          setKills(other.getKills());
+        }
+        if (other.getDeaths() != 0) {
+          setDeaths(other.getDeaths());
+        }
+        if (other.getClassId() != 0) {
+          setClassId(other.getClassId());
+        }
+        if (other.getIsChampion() != false) {
+          setIsChampion(other.getIsChampion());
+        }
+        if (other.getIsBot() != false) {
+          setIsBot(other.getIsBot());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                playerId_ = input.readInt64();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 18: {
+                playerName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 24: {
+                totalScore_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 32: {
+                coinScore_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 40: {
+                killScore_ = input.readInt32();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              case 48: {
+                kills_ = input.readInt32();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 48
+              case 56: {
+                deaths_ = input.readInt32();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 56
+              case 64: {
+                classId_ = input.readInt32();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 64
+              case 72: {
+                isChampion_ = input.readBool();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 72
+              case 80: {
+                isBot_ = input.readBool();
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 80
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private long playerId_ ;
+      /**
+       * <pre>
+       * 玩家 ID
+       * </pre>
+       *
+       * <code>int64 player_id = 1;</code>
+       * @return The playerId.
+       */
+      @java.lang.Override
+      public long getPlayerId() {
+        return playerId_;
+      }
+      /**
+       * <pre>
+       * 玩家 ID
+       * </pre>
+       *
+       * <code>int64 player_id = 1;</code>
+       * @param value The playerId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPlayerId(long value) {
+
+        playerId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 玩家 ID
+       * </pre>
+       *
+       * <code>int64 player_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPlayerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        playerId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object playerName_ = "";
+      /**
+       * <pre>
+       * 昵称（AI 训练机显示「AI 训练机」）
+       * </pre>
+       *
+       * <code>string player_name = 2;</code>
+       * @return The playerName.
+       */
+      public java.lang.String getPlayerName() {
+        java.lang.Object ref = playerName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          playerName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * 昵称（AI 训练机显示「AI 训练机」）
+       * </pre>
+       *
+       * <code>string player_name = 2;</code>
+       * @return The bytes for playerName.
+       */
+      public com.google.protobuf.ByteString
+          getPlayerNameBytes() {
+        java.lang.Object ref = playerName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          playerName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * 昵称（AI 训练机显示「AI 训练机」）
+       * </pre>
+       *
+       * <code>string player_name = 2;</code>
+       * @param value The playerName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPlayerName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        playerName_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 昵称（AI 训练机显示「AI 训练机」）
+       * </pre>
+       *
+       * <code>string player_name = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPlayerName() {
+        playerName_ = getDefaultInstance().getPlayerName();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 昵称（AI 训练机显示「AI 训练机」）
+       * </pre>
+       *
+       * <code>string player_name = 2;</code>
+       * @param value The bytes for playerName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPlayerNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        playerName_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private int totalScore_ ;
+      /**
+       * <pre>
+       * 总积分（排序依据）
+       * </pre>
+       *
+       * <code>int32 total_score = 3;</code>
+       * @return The totalScore.
+       */
+      @java.lang.Override
+      public int getTotalScore() {
+        return totalScore_;
+      }
+      /**
+       * <pre>
+       * 总积分（排序依据）
+       * </pre>
+       *
+       * <code>int32 total_score = 3;</code>
+       * @param value The totalScore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTotalScore(int value) {
+
+        totalScore_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 总积分（排序依据）
+       * </pre>
+       *
+       * <code>int32 total_score = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTotalScore() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        totalScore_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int coinScore_ ;
+      /**
+       * <pre>
+       * 金币分
+       * </pre>
+       *
+       * <code>int32 coin_score = 4;</code>
+       * @return The coinScore.
+       */
+      @java.lang.Override
+      public int getCoinScore() {
+        return coinScore_;
+      }
+      /**
+       * <pre>
+       * 金币分
+       * </pre>
+       *
+       * <code>int32 coin_score = 4;</code>
+       * @param value The coinScore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCoinScore(int value) {
+
+        coinScore_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 金币分
+       * </pre>
+       *
+       * <code>int32 coin_score = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCoinScore() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        coinScore_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int killScore_ ;
+      /**
+       * <pre>
+       * 击杀分
+       * </pre>
+       *
+       * <code>int32 kill_score = 5;</code>
+       * @return The killScore.
+       */
+      @java.lang.Override
+      public int getKillScore() {
+        return killScore_;
+      }
+      /**
+       * <pre>
+       * 击杀分
+       * </pre>
+       *
+       * <code>int32 kill_score = 5;</code>
+       * @param value The killScore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKillScore(int value) {
+
+        killScore_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 击杀分
+       * </pre>
+       *
+       * <code>int32 kill_score = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearKillScore() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        killScore_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int kills_ ;
+      /**
+       * <pre>
+       * 击杀数
+       * </pre>
+       *
+       * <code>int32 kills = 6;</code>
+       * @return The kills.
+       */
+      @java.lang.Override
+      public int getKills() {
+        return kills_;
+      }
+      /**
+       * <pre>
+       * 击杀数
+       * </pre>
+       *
+       * <code>int32 kills = 6;</code>
+       * @param value The kills to set.
+       * @return This builder for chaining.
+       */
+      public Builder setKills(int value) {
+
+        kills_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 击杀数
+       * </pre>
+       *
+       * <code>int32 kills = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearKills() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        kills_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int deaths_ ;
+      /**
+       * <pre>
+       * 死亡数
+       * </pre>
+       *
+       * <code>int32 deaths = 7;</code>
+       * @return The deaths.
+       */
+      @java.lang.Override
+      public int getDeaths() {
+        return deaths_;
+      }
+      /**
+       * <pre>
+       * 死亡数
+       * </pre>
+       *
+       * <code>int32 deaths = 7;</code>
+       * @param value The deaths to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeaths(int value) {
+
+        deaths_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 死亡数
+       * </pre>
+       *
+       * <code>int32 deaths = 7;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeaths() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        deaths_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int classId_ ;
+      /**
+       * <pre>
+       * 职业 ID
+       * </pre>
+       *
+       * <code>int32 class_id = 8;</code>
+       * @return The classId.
+       */
+      @java.lang.Override
+      public int getClassId() {
+        return classId_;
+      }
+      /**
+       * <pre>
+       * 职业 ID
+       * </pre>
+       *
+       * <code>int32 class_id = 8;</code>
+       * @param value The classId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClassId(int value) {
+
+        classId_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 职业 ID
+       * </pre>
+       *
+       * <code>int32 class_id = 8;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearClassId() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        classId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private boolean isChampion_ ;
+      /**
+       * <pre>
+       * 是否本局冠军
+       * </pre>
+       *
+       * <code>bool is_champion = 9;</code>
+       * @return The isChampion.
+       */
+      @java.lang.Override
+      public boolean getIsChampion() {
+        return isChampion_;
+      }
+      /**
+       * <pre>
+       * 是否本局冠军
+       * </pre>
+       *
+       * <code>bool is_champion = 9;</code>
+       * @param value The isChampion to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIsChampion(boolean value) {
+
+        isChampion_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 是否本局冠军
+       * </pre>
+       *
+       * <code>bool is_champion = 9;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearIsChampion() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        isChampion_ = false;
+        onChanged();
+        return this;
+      }
+
+      private boolean isBot_ ;
+      /**
+       * <pre>
+       * 是否 AI 训练机
+       * </pre>
+       *
+       * <code>bool is_bot = 10;</code>
+       * @return The isBot.
+       */
+      @java.lang.Override
+      public boolean getIsBot() {
+        return isBot_;
+      }
+      /**
+       * <pre>
+       * 是否 AI 训练机
+       * </pre>
+       *
+       * <code>bool is_bot = 10;</code>
+       * @param value The isBot to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIsBot(boolean value) {
+
+        isBot_ = value;
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 是否 AI 训练机
+       * </pre>
+       *
+       * <code>bool is_bot = 10;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearIsBot() {
+        bitField0_ = (bitField0_ & ~0x00000200);
+        isBot_ = false;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:game.ScoreEntry)
+    }
+
+    // @@protoc_insertion_point(class_scope:game.ScoreEntry)
+    private static final com.game.protocol.GameProto.ScoreEntry DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.game.protocol.GameProto.ScoreEntry();
+    }
+
+    public static com.game.protocol.GameProto.ScoreEntry getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ScoreEntry>
+        PARSER = new com.google.protobuf.AbstractParser<ScoreEntry>() {
+      @java.lang.Override
+      public ScoreEntry parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<ScoreEntry> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ScoreEntry> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.game.protocol.GameProto.ScoreEntry getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface MatchResultEventOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:game.MatchResultEvent)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * 已按总积分降序排好，直接按顺序展示即可
+     * </pre>
+     *
+     * <code>repeated .game.ScoreEntry entries = 1;</code>
+     */
+    java.util.List<com.game.protocol.GameProto.ScoreEntry> 
+        getEntriesList();
+    /**
+     * <pre>
+     * 已按总积分降序排好，直接按顺序展示即可
+     * </pre>
+     *
+     * <code>repeated .game.ScoreEntry entries = 1;</code>
+     */
+    com.game.protocol.GameProto.ScoreEntry getEntries(int index);
+    /**
+     * <pre>
+     * 已按总积分降序排好，直接按顺序展示即可
+     * </pre>
+     *
+     * <code>repeated .game.ScoreEntry entries = 1;</code>
+     */
+    int getEntriesCount();
+    /**
+     * <pre>
+     * 已按总积分降序排好，直接按顺序展示即可
+     * </pre>
+     *
+     * <code>repeated .game.ScoreEntry entries = 1;</code>
+     */
+    java.util.List<? extends com.game.protocol.GameProto.ScoreEntryOrBuilder> 
+        getEntriesOrBuilderList();
+    /**
+     * <pre>
+     * 已按总积分降序排好，直接按顺序展示即可
+     * </pre>
+     *
+     * <code>repeated .game.ScoreEntry entries = 1;</code>
+     */
+    com.game.protocol.GameProto.ScoreEntryOrBuilder getEntriesOrBuilder(
+        int index);
+
+    /**
+     * <pre>
+     * 冠军 playerId（无人得分时为 0）
+     * </pre>
+     *
+     * <code>int64 champion_id = 2;</code>
+     * @return The championId.
+     */
+    long getChampionId();
+
+    /**
+     * <pre>
+     * 本局序号
+     * </pre>
+     *
+     * <code>int32 round_index = 3;</code>
+     * @return The roundIndex.
+     */
+    int getRoundIndex();
+  }
+  /**
+   * <pre>
+   * 本局结算：时间到后广播全量排行榜，客户端据此弹出结算面板并冻结画面
+   * </pre>
+   *
+   * Protobuf type {@code game.MatchResultEvent}
+   */
+  public static final class MatchResultEvent extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:game.MatchResultEvent)
+      MatchResultEventOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use MatchResultEvent.newBuilder() to construct.
+    private MatchResultEvent(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private MatchResultEvent() {
+      entries_ = java.util.Collections.emptyList();
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new MatchResultEvent();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.game.protocol.GameProto.internal_static_game_MatchResultEvent_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.game.protocol.GameProto.internal_static_game_MatchResultEvent_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.game.protocol.GameProto.MatchResultEvent.class, com.game.protocol.GameProto.MatchResultEvent.Builder.class);
+    }
+
+    public static final int ENTRIES_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private java.util.List<com.game.protocol.GameProto.ScoreEntry> entries_;
+    /**
+     * <pre>
+     * 已按总积分降序排好，直接按顺序展示即可
+     * </pre>
+     *
+     * <code>repeated .game.ScoreEntry entries = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<com.game.protocol.GameProto.ScoreEntry> getEntriesList() {
+      return entries_;
+    }
+    /**
+     * <pre>
+     * 已按总积分降序排好，直接按顺序展示即可
+     * </pre>
+     *
+     * <code>repeated .game.ScoreEntry entries = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends com.game.protocol.GameProto.ScoreEntryOrBuilder> 
+        getEntriesOrBuilderList() {
+      return entries_;
+    }
+    /**
+     * <pre>
+     * 已按总积分降序排好，直接按顺序展示即可
+     * </pre>
+     *
+     * <code>repeated .game.ScoreEntry entries = 1;</code>
+     */
+    @java.lang.Override
+    public int getEntriesCount() {
+      return entries_.size();
+    }
+    /**
+     * <pre>
+     * 已按总积分降序排好，直接按顺序展示即可
+     * </pre>
+     *
+     * <code>repeated .game.ScoreEntry entries = 1;</code>
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.ScoreEntry getEntries(int index) {
+      return entries_.get(index);
+    }
+    /**
+     * <pre>
+     * 已按总积分降序排好，直接按顺序展示即可
+     * </pre>
+     *
+     * <code>repeated .game.ScoreEntry entries = 1;</code>
+     */
+    @java.lang.Override
+    public com.game.protocol.GameProto.ScoreEntryOrBuilder getEntriesOrBuilder(
+        int index) {
+      return entries_.get(index);
+    }
+
+    public static final int CHAMPION_ID_FIELD_NUMBER = 2;
+    private long championId_ = 0L;
+    /**
+     * <pre>
+     * 冠军 playerId（无人得分时为 0）
+     * </pre>
+     *
+     * <code>int64 champion_id = 2;</code>
+     * @return The championId.
+     */
+    @java.lang.Override
+    public long getChampionId() {
+      return championId_;
+    }
+
+    public static final int ROUND_INDEX_FIELD_NUMBER = 3;
+    private int roundIndex_ = 0;
+    /**
+     * <pre>
+     * 本局序号
+     * </pre>
+     *
+     * <code>int32 round_index = 3;</code>
+     * @return The roundIndex.
+     */
+    @java.lang.Override
+    public int getRoundIndex() {
+      return roundIndex_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < entries_.size(); i++) {
+        output.writeMessage(1, entries_.get(i));
+      }
+      if (championId_ != 0L) {
+        output.writeInt64(2, championId_);
+      }
+      if (roundIndex_ != 0) {
+        output.writeInt32(3, roundIndex_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < entries_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, entries_.get(i));
+      }
+      if (championId_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, championId_);
+      }
+      if (roundIndex_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, roundIndex_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.game.protocol.GameProto.MatchResultEvent)) {
+        return super.equals(obj);
+      }
+      com.game.protocol.GameProto.MatchResultEvent other = (com.game.protocol.GameProto.MatchResultEvent) obj;
+
+      if (!getEntriesList()
+          .equals(other.getEntriesList())) return false;
+      if (getChampionId()
+          != other.getChampionId()) return false;
+      if (getRoundIndex()
+          != other.getRoundIndex()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getEntriesCount() > 0) {
+        hash = (37 * hash) + ENTRIES_FIELD_NUMBER;
+        hash = (53 * hash) + getEntriesList().hashCode();
+      }
+      hash = (37 * hash) + CHAMPION_ID_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getChampionId());
+      hash = (37 * hash) + ROUND_INDEX_FIELD_NUMBER;
+      hash = (53 * hash) + getRoundIndex();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.game.protocol.GameProto.MatchResultEvent parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.MatchResultEvent parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.MatchResultEvent parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.MatchResultEvent parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.MatchResultEvent parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.MatchResultEvent parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.MatchResultEvent parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.MatchResultEvent parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static com.game.protocol.GameProto.MatchResultEvent parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.game.protocol.GameProto.MatchResultEvent parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.MatchResultEvent parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.MatchResultEvent parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.game.protocol.GameProto.MatchResultEvent prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * 本局结算：时间到后广播全量排行榜，客户端据此弹出结算面板并冻结画面
+     * </pre>
+     *
+     * Protobuf type {@code game.MatchResultEvent}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:game.MatchResultEvent)
+        com.game.protocol.GameProto.MatchResultEventOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.game.protocol.GameProto.internal_static_game_MatchResultEvent_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.game.protocol.GameProto.internal_static_game_MatchResultEvent_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.game.protocol.GameProto.MatchResultEvent.class, com.game.protocol.GameProto.MatchResultEvent.Builder.class);
+      }
+
+      // Construct using com.game.protocol.GameProto.MatchResultEvent.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (entriesBuilder_ == null) {
+          entries_ = java.util.Collections.emptyList();
+        } else {
+          entries_ = null;
+          entriesBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        championId_ = 0L;
+        roundIndex_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.game.protocol.GameProto.internal_static_game_MatchResultEvent_descriptor;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.MatchResultEvent getDefaultInstanceForType() {
+        return com.game.protocol.GameProto.MatchResultEvent.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.MatchResultEvent build() {
+        com.game.protocol.GameProto.MatchResultEvent result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.MatchResultEvent buildPartial() {
+        com.game.protocol.GameProto.MatchResultEvent result = new com.game.protocol.GameProto.MatchResultEvent(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(com.game.protocol.GameProto.MatchResultEvent result) {
+        if (entriesBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            entries_ = java.util.Collections.unmodifiableList(entries_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.entries_ = entries_;
+        } else {
+          result.entries_ = entriesBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(com.game.protocol.GameProto.MatchResultEvent result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.championId_ = championId_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.roundIndex_ = roundIndex_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.game.protocol.GameProto.MatchResultEvent) {
+          return mergeFrom((com.game.protocol.GameProto.MatchResultEvent)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.game.protocol.GameProto.MatchResultEvent other) {
+        if (other == com.game.protocol.GameProto.MatchResultEvent.getDefaultInstance()) return this;
+        if (entriesBuilder_ == null) {
+          if (!other.entries_.isEmpty()) {
+            if (entries_.isEmpty()) {
+              entries_ = other.entries_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureEntriesIsMutable();
+              entries_.addAll(other.entries_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.entries_.isEmpty()) {
+            if (entriesBuilder_.isEmpty()) {
+              entriesBuilder_.dispose();
+              entriesBuilder_ = null;
+              entries_ = other.entries_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              entriesBuilder_ = 
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getEntriesFieldBuilder() : null;
+            } else {
+              entriesBuilder_.addAllMessages(other.entries_);
+            }
+          }
+        }
+        if (other.getChampionId() != 0L) {
+          setChampionId(other.getChampionId());
+        }
+        if (other.getRoundIndex() != 0) {
+          setRoundIndex(other.getRoundIndex());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                com.game.protocol.GameProto.ScoreEntry m =
+                    input.readMessage(
+                        com.game.protocol.GameProto.ScoreEntry.parser(),
+                        extensionRegistry);
+                if (entriesBuilder_ == null) {
+                  ensureEntriesIsMutable();
+                  entries_.add(m);
+                } else {
+                  entriesBuilder_.addMessage(m);
+                }
+                break;
+              } // case 10
+              case 16: {
+                championId_ = input.readInt64();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 24: {
+                roundIndex_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<com.game.protocol.GameProto.ScoreEntry> entries_ =
+        java.util.Collections.emptyList();
+      private void ensureEntriesIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          entries_ = new java.util.ArrayList<com.game.protocol.GameProto.ScoreEntry>(entries_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          com.game.protocol.GameProto.ScoreEntry, com.game.protocol.GameProto.ScoreEntry.Builder, com.game.protocol.GameProto.ScoreEntryOrBuilder> entriesBuilder_;
+
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public java.util.List<com.game.protocol.GameProto.ScoreEntry> getEntriesList() {
+        if (entriesBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(entries_);
+        } else {
+          return entriesBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public int getEntriesCount() {
+        if (entriesBuilder_ == null) {
+          return entries_.size();
+        } else {
+          return entriesBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public com.game.protocol.GameProto.ScoreEntry getEntries(int index) {
+        if (entriesBuilder_ == null) {
+          return entries_.get(index);
+        } else {
+          return entriesBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public Builder setEntries(
+          int index, com.game.protocol.GameProto.ScoreEntry value) {
+        if (entriesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEntriesIsMutable();
+          entries_.set(index, value);
+          onChanged();
+        } else {
+          entriesBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public Builder setEntries(
+          int index, com.game.protocol.GameProto.ScoreEntry.Builder builderForValue) {
+        if (entriesBuilder_ == null) {
+          ensureEntriesIsMutable();
+          entries_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          entriesBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public Builder addEntries(com.game.protocol.GameProto.ScoreEntry value) {
+        if (entriesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEntriesIsMutable();
+          entries_.add(value);
+          onChanged();
+        } else {
+          entriesBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public Builder addEntries(
+          int index, com.game.protocol.GameProto.ScoreEntry value) {
+        if (entriesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEntriesIsMutable();
+          entries_.add(index, value);
+          onChanged();
+        } else {
+          entriesBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public Builder addEntries(
+          com.game.protocol.GameProto.ScoreEntry.Builder builderForValue) {
+        if (entriesBuilder_ == null) {
+          ensureEntriesIsMutable();
+          entries_.add(builderForValue.build());
+          onChanged();
+        } else {
+          entriesBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public Builder addEntries(
+          int index, com.game.protocol.GameProto.ScoreEntry.Builder builderForValue) {
+        if (entriesBuilder_ == null) {
+          ensureEntriesIsMutable();
+          entries_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          entriesBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public Builder addAllEntries(
+          java.lang.Iterable<? extends com.game.protocol.GameProto.ScoreEntry> values) {
+        if (entriesBuilder_ == null) {
+          ensureEntriesIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, entries_);
+          onChanged();
+        } else {
+          entriesBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public Builder clearEntries() {
+        if (entriesBuilder_ == null) {
+          entries_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          entriesBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public Builder removeEntries(int index) {
+        if (entriesBuilder_ == null) {
+          ensureEntriesIsMutable();
+          entries_.remove(index);
+          onChanged();
+        } else {
+          entriesBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public com.game.protocol.GameProto.ScoreEntry.Builder getEntriesBuilder(
+          int index) {
+        return getEntriesFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public com.game.protocol.GameProto.ScoreEntryOrBuilder getEntriesOrBuilder(
+          int index) {
+        if (entriesBuilder_ == null) {
+          return entries_.get(index);  } else {
+          return entriesBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public java.util.List<? extends com.game.protocol.GameProto.ScoreEntryOrBuilder> 
+           getEntriesOrBuilderList() {
+        if (entriesBuilder_ != null) {
+          return entriesBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(entries_);
+        }
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public com.game.protocol.GameProto.ScoreEntry.Builder addEntriesBuilder() {
+        return getEntriesFieldBuilder().addBuilder(
+            com.game.protocol.GameProto.ScoreEntry.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public com.game.protocol.GameProto.ScoreEntry.Builder addEntriesBuilder(
+          int index) {
+        return getEntriesFieldBuilder().addBuilder(
+            index, com.game.protocol.GameProto.ScoreEntry.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * 已按总积分降序排好，直接按顺序展示即可
+       * </pre>
+       *
+       * <code>repeated .game.ScoreEntry entries = 1;</code>
+       */
+      public java.util.List<com.game.protocol.GameProto.ScoreEntry.Builder> 
+           getEntriesBuilderList() {
+        return getEntriesFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          com.game.protocol.GameProto.ScoreEntry, com.game.protocol.GameProto.ScoreEntry.Builder, com.game.protocol.GameProto.ScoreEntryOrBuilder> 
+          getEntriesFieldBuilder() {
+        if (entriesBuilder_ == null) {
+          entriesBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              com.game.protocol.GameProto.ScoreEntry, com.game.protocol.GameProto.ScoreEntry.Builder, com.game.protocol.GameProto.ScoreEntryOrBuilder>(
+                  entries_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          entries_ = null;
+        }
+        return entriesBuilder_;
+      }
+
+      private long championId_ ;
+      /**
+       * <pre>
+       * 冠军 playerId（无人得分时为 0）
+       * </pre>
+       *
+       * <code>int64 champion_id = 2;</code>
+       * @return The championId.
+       */
+      @java.lang.Override
+      public long getChampionId() {
+        return championId_;
+      }
+      /**
+       * <pre>
+       * 冠军 playerId（无人得分时为 0）
+       * </pre>
+       *
+       * <code>int64 champion_id = 2;</code>
+       * @param value The championId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setChampionId(long value) {
+
+        championId_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 冠军 playerId（无人得分时为 0）
+       * </pre>
+       *
+       * <code>int64 champion_id = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearChampionId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        championId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int roundIndex_ ;
+      /**
+       * <pre>
+       * 本局序号
+       * </pre>
+       *
+       * <code>int32 round_index = 3;</code>
+       * @return The roundIndex.
+       */
+      @java.lang.Override
+      public int getRoundIndex() {
+        return roundIndex_;
+      }
+      /**
+       * <pre>
+       * 本局序号
+       * </pre>
+       *
+       * <code>int32 round_index = 3;</code>
+       * @param value The roundIndex to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRoundIndex(int value) {
+
+        roundIndex_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 本局序号
+       * </pre>
+       *
+       * <code>int32 round_index = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRoundIndex() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        roundIndex_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:game.MatchResultEvent)
+    }
+
+    // @@protoc_insertion_point(class_scope:game.MatchResultEvent)
+    private static final com.game.protocol.GameProto.MatchResultEvent DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.game.protocol.GameProto.MatchResultEvent();
+    }
+
+    public static com.game.protocol.GameProto.MatchResultEvent getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<MatchResultEvent>
+        PARSER = new com.google.protobuf.AbstractParser<MatchResultEvent>() {
+      @java.lang.Override
+      public MatchResultEvent parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<MatchResultEvent> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<MatchResultEvent> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.game.protocol.GameProto.MatchResultEvent getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface StreakEventOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:game.StreakEvent)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * 连杀者 playerId
+     * </pre>
+     *
+     * <code>int64 player_id = 1;</code>
+     * @return The playerId.
+     */
+    long getPlayerId();
+
+    /**
+     * <pre>
+     * 当前连杀数（2 起才广播）
+     * </pre>
+     *
+     * <code>int32 streak = 2;</code>
+     * @return The streak.
+     */
+    int getStreak();
+
+    /**
+     * <pre>
+     * 本次击杀分倍数（2/4/8）
+     * </pre>
+     *
+     * <code>int32 multiplier = 3;</code>
+     * @return The multiplier.
+     */
+    int getMultiplier();
+
+    /**
+     * <pre>
+     * 本次实际获得的击杀分（含倍数）
+     * </pre>
+     *
+     * <code>int32 bonus_score = 4;</code>
+     * @return The bonusScore.
+     */
+    int getBonusScore();
+  }
+  /**
+   * <pre>
+   * 连杀播报：连杀达成时广播，客户端播「双杀 / 三杀 / 四杀」提示
+   * </pre>
+   *
+   * Protobuf type {@code game.StreakEvent}
+   */
+  public static final class StreakEvent extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:game.StreakEvent)
+      StreakEventOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use StreakEvent.newBuilder() to construct.
+    private StreakEvent(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private StreakEvent() {
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new StreakEvent();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.game.protocol.GameProto.internal_static_game_StreakEvent_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.game.protocol.GameProto.internal_static_game_StreakEvent_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.game.protocol.GameProto.StreakEvent.class, com.game.protocol.GameProto.StreakEvent.Builder.class);
+    }
+
+    public static final int PLAYER_ID_FIELD_NUMBER = 1;
+    private long playerId_ = 0L;
+    /**
+     * <pre>
+     * 连杀者 playerId
+     * </pre>
+     *
+     * <code>int64 player_id = 1;</code>
+     * @return The playerId.
+     */
+    @java.lang.Override
+    public long getPlayerId() {
+      return playerId_;
+    }
+
+    public static final int STREAK_FIELD_NUMBER = 2;
+    private int streak_ = 0;
+    /**
+     * <pre>
+     * 当前连杀数（2 起才广播）
+     * </pre>
+     *
+     * <code>int32 streak = 2;</code>
+     * @return The streak.
+     */
+    @java.lang.Override
+    public int getStreak() {
+      return streak_;
+    }
+
+    public static final int MULTIPLIER_FIELD_NUMBER = 3;
+    private int multiplier_ = 0;
+    /**
+     * <pre>
+     * 本次击杀分倍数（2/4/8）
+     * </pre>
+     *
+     * <code>int32 multiplier = 3;</code>
+     * @return The multiplier.
+     */
+    @java.lang.Override
+    public int getMultiplier() {
+      return multiplier_;
+    }
+
+    public static final int BONUS_SCORE_FIELD_NUMBER = 4;
+    private int bonusScore_ = 0;
+    /**
+     * <pre>
+     * 本次实际获得的击杀分（含倍数）
+     * </pre>
+     *
+     * <code>int32 bonus_score = 4;</code>
+     * @return The bonusScore.
+     */
+    @java.lang.Override
+    public int getBonusScore() {
+      return bonusScore_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (playerId_ != 0L) {
+        output.writeInt64(1, playerId_);
+      }
+      if (streak_ != 0) {
+        output.writeInt32(2, streak_);
+      }
+      if (multiplier_ != 0) {
+        output.writeInt32(3, multiplier_);
+      }
+      if (bonusScore_ != 0) {
+        output.writeInt32(4, bonusScore_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (playerId_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, playerId_);
+      }
+      if (streak_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, streak_);
+      }
+      if (multiplier_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, multiplier_);
+      }
+      if (bonusScore_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, bonusScore_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.game.protocol.GameProto.StreakEvent)) {
+        return super.equals(obj);
+      }
+      com.game.protocol.GameProto.StreakEvent other = (com.game.protocol.GameProto.StreakEvent) obj;
+
+      if (getPlayerId()
+          != other.getPlayerId()) return false;
+      if (getStreak()
+          != other.getStreak()) return false;
+      if (getMultiplier()
+          != other.getMultiplier()) return false;
+      if (getBonusScore()
+          != other.getBonusScore()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + PLAYER_ID_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getPlayerId());
+      hash = (37 * hash) + STREAK_FIELD_NUMBER;
+      hash = (53 * hash) + getStreak();
+      hash = (37 * hash) + MULTIPLIER_FIELD_NUMBER;
+      hash = (53 * hash) + getMultiplier();
+      hash = (37 * hash) + BONUS_SCORE_FIELD_NUMBER;
+      hash = (53 * hash) + getBonusScore();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.game.protocol.GameProto.StreakEvent parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.StreakEvent parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.StreakEvent parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.StreakEvent parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.StreakEvent parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.game.protocol.GameProto.StreakEvent parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.StreakEvent parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.StreakEvent parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static com.game.protocol.GameProto.StreakEvent parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.game.protocol.GameProto.StreakEvent parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.game.protocol.GameProto.StreakEvent parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.game.protocol.GameProto.StreakEvent parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.game.protocol.GameProto.StreakEvent prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * 连杀播报：连杀达成时广播，客户端播「双杀 / 三杀 / 四杀」提示
+     * </pre>
+     *
+     * Protobuf type {@code game.StreakEvent}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:game.StreakEvent)
+        com.game.protocol.GameProto.StreakEventOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.game.protocol.GameProto.internal_static_game_StreakEvent_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.game.protocol.GameProto.internal_static_game_StreakEvent_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.game.protocol.GameProto.StreakEvent.class, com.game.protocol.GameProto.StreakEvent.Builder.class);
+      }
+
+      // Construct using com.game.protocol.GameProto.StreakEvent.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        playerId_ = 0L;
+        streak_ = 0;
+        multiplier_ = 0;
+        bonusScore_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.game.protocol.GameProto.internal_static_game_StreakEvent_descriptor;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.StreakEvent getDefaultInstanceForType() {
+        return com.game.protocol.GameProto.StreakEvent.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.StreakEvent build() {
+        com.game.protocol.GameProto.StreakEvent result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.game.protocol.GameProto.StreakEvent buildPartial() {
+        com.game.protocol.GameProto.StreakEvent result = new com.game.protocol.GameProto.StreakEvent(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.game.protocol.GameProto.StreakEvent result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.playerId_ = playerId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.streak_ = streak_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.multiplier_ = multiplier_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.bonusScore_ = bonusScore_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.game.protocol.GameProto.StreakEvent) {
+          return mergeFrom((com.game.protocol.GameProto.StreakEvent)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.game.protocol.GameProto.StreakEvent other) {
+        if (other == com.game.protocol.GameProto.StreakEvent.getDefaultInstance()) return this;
+        if (other.getPlayerId() != 0L) {
+          setPlayerId(other.getPlayerId());
+        }
+        if (other.getStreak() != 0) {
+          setStreak(other.getStreak());
+        }
+        if (other.getMultiplier() != 0) {
+          setMultiplier(other.getMultiplier());
+        }
+        if (other.getBonusScore() != 0) {
+          setBonusScore(other.getBonusScore());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                playerId_ = input.readInt64();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 16: {
+                streak_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 24: {
+                multiplier_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 32: {
+                bonusScore_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private long playerId_ ;
+      /**
+       * <pre>
+       * 连杀者 playerId
+       * </pre>
+       *
+       * <code>int64 player_id = 1;</code>
+       * @return The playerId.
+       */
+      @java.lang.Override
+      public long getPlayerId() {
+        return playerId_;
+      }
+      /**
+       * <pre>
+       * 连杀者 playerId
+       * </pre>
+       *
+       * <code>int64 player_id = 1;</code>
+       * @param value The playerId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPlayerId(long value) {
+
+        playerId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 连杀者 playerId
+       * </pre>
+       *
+       * <code>int64 player_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPlayerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        playerId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int streak_ ;
+      /**
+       * <pre>
+       * 当前连杀数（2 起才广播）
+       * </pre>
+       *
+       * <code>int32 streak = 2;</code>
+       * @return The streak.
+       */
+      @java.lang.Override
+      public int getStreak() {
+        return streak_;
+      }
+      /**
+       * <pre>
+       * 当前连杀数（2 起才广播）
+       * </pre>
+       *
+       * <code>int32 streak = 2;</code>
+       * @param value The streak to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStreak(int value) {
+
+        streak_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 当前连杀数（2 起才广播）
+       * </pre>
+       *
+       * <code>int32 streak = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStreak() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        streak_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int multiplier_ ;
+      /**
+       * <pre>
+       * 本次击杀分倍数（2/4/8）
+       * </pre>
+       *
+       * <code>int32 multiplier = 3;</code>
+       * @return The multiplier.
+       */
+      @java.lang.Override
+      public int getMultiplier() {
+        return multiplier_;
+      }
+      /**
+       * <pre>
+       * 本次击杀分倍数（2/4/8）
+       * </pre>
+       *
+       * <code>int32 multiplier = 3;</code>
+       * @param value The multiplier to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMultiplier(int value) {
+
+        multiplier_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 本次击杀分倍数（2/4/8）
+       * </pre>
+       *
+       * <code>int32 multiplier = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMultiplier() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        multiplier_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int bonusScore_ ;
+      /**
+       * <pre>
+       * 本次实际获得的击杀分（含倍数）
+       * </pre>
+       *
+       * <code>int32 bonus_score = 4;</code>
+       * @return The bonusScore.
+       */
+      @java.lang.Override
+      public int getBonusScore() {
+        return bonusScore_;
+      }
+      /**
+       * <pre>
+       * 本次实际获得的击杀分（含倍数）
+       * </pre>
+       *
+       * <code>int32 bonus_score = 4;</code>
+       * @param value The bonusScore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setBonusScore(int value) {
+
+        bonusScore_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * 本次实际获得的击杀分（含倍数）
+       * </pre>
+       *
+       * <code>int32 bonus_score = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearBonusScore() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        bonusScore_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:game.StreakEvent)
+    }
+
+    // @@protoc_insertion_point(class_scope:game.StreakEvent)
+    private static final com.game.protocol.GameProto.StreakEvent DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.game.protocol.GameProto.StreakEvent();
+    }
+
+    public static com.game.protocol.GameProto.StreakEvent getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<StreakEvent>
+        PARSER = new com.google.protobuf.AbstractParser<StreakEvent>() {
+      @java.lang.Override
+      public StreakEvent parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<StreakEvent> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<StreakEvent> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.game.protocol.GameProto.StreakEvent getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_game_Packet_descriptor;
   private static final 
@@ -24173,6 +32963,41 @@ public final class GameProto {
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_game_ClassSelectEvent_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_game_Coin_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_game_Coin_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_game_CoinSync_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_game_CoinSync_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_game_CoinPickEvent_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_game_CoinPickEvent_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_game_MatchStateEvent_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_game_MatchStateEvent_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_game_ScoreEntry_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_game_ScoreEntry_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_game_MatchResultEvent_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_game_MatchResultEvent_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_game_StreakEvent_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_game_StreakEvent_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -24182,7 +33007,7 @@ public final class GameProto {
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\ngame.proto\022\004game\"\337\007\n\006Packet\022,\n\016heart_b" +
+      "\n\ngame.proto\022\004game\"\311\t\n\006Packet\022,\n\016heart_b" +
       "eat_req\030\001 \001(\0132\022.game.HeartBeatReqH\000\022,\n\016h" +
       "eart_beat_rsp\030\002 \001(\0132\022.game.HeartBeatRspH" +
       "\000\022#\n\tlogin_req\030\003 \001(\0132\016.game.LoginReqH\000\022#" +
@@ -24207,48 +33032,75 @@ public final class GameProto {
       "game.CooldownEventH\000\0220\n\020class_select_req" +
       "\030\024 \001(\0132\024.game.ClassSelectReqH\000\0224\n\022class_" +
       "select_event\030\025 \001(\0132\026.game.ClassSelectEve" +
-      "ntH\000B\006\n\004body\"#\n\014HeartBeatReq\022\023\n\013client_t" +
-      "ime\030\001 \001(\003\"8\n\014HeartBeatRsp\022\023\n\013client_time" +
-      "\030\001 \001(\003\022\023\n\013server_time\030\002 \001(\003\"-\n\010LoginReq\022" +
-      "\017\n\007account\030\001 \001(\t\022\020\n\010password\030\002 \001(\t\"<\n\010Lo" +
-      "ginRsp\022\014\n\004code\030\001 \001(\005\022\017\n\007message\030\002 \001(\t\022\021\n" +
-      "\tplayer_id\030\003 \001(\003\"W\n\nRoomPlayer\022\021\n\tplayer" +
-      "_id\030\001 \001(\003\022\023\n\013player_name\030\002 \001(\t\022\017\n\007is_hos" +
-      "t\030\003 \001(\010\022\020\n\010is_ready\030\004 \001(\010\"\"\n\rCreateRoomR" +
-      "eq\022\021\n\troom_name\030\001 \001(\t\"Q\n\rCreateRoomRsp\022\014" +
-      "\n\004code\030\001 \001(\005\022\017\n\007message\030\002 \001(\t\022\017\n\007room_id" +
-      "\030\003 \001(\t\022\020\n\010owner_id\030\004 \001(\003\"\036\n\013JoinRoomReq\022" +
-      "\017\n\007room_id\030\001 \001(\t\"e\n\027RoomPlayerListBroadc" +
-      "ast\022\017\n\007room_id\030\001 \001(\t\022\026\n\016host_player_id\030\002" +
-      " \001(\003\022!\n\007players\030\003 \003(\0132\020.game.RoomPlayer\"" +
-      ".\n\014MoveInputReq\022\016\n\006move_x\030\001 \001(\005\022\016\n\006move_" +
-      "y\030\002 \001(\005\"\256\001\n\013PlayerState\022\021\n\tplayer_id\030\001 \001" +
-      "(\003\022\r\n\005pos_x\030\002 \001(\002\022\r\n\005pos_y\030\003 \001(\002\022\016\n\006faci" +
-      "ng\030\004 \001(\002\022\n\n\002hp\030\005 \001(\005\022\016\n\006max_hp\030\006 \001(\005\022\r\n\005" +
-      "alive\030\007 \001(\010\022\r\n\005score\030\010 \001(\005\022\022\n\nbuff_flags" +
-      "\030\t \001(\005\022\020\n\010class_id\030\n \001(\005\"Q\n\027PlayerPositi" +
-      "onBroadcast\022!\n\006states\030\001 \003(\0132\021.game.Playe" +
-      "rState\022\023\n\013server_time\030\002 \001(\003\"C\n\tAttackReq" +
-      "\022\021\n\tplayer_id\030\001 \001(\005\022\016\n\006facing\030\002 \001(\002\022\023\n\013a" +
-      "ttack_type\030\003 \001(\005\"X\n\013DamageEvent\022\021\n\ttarge" +
-      "t_id\030\001 \001(\005\022\023\n\013attacker_id\030\002 \001(\005\022\016\n\006damag" +
-      "e\030\003 \001(\005\022\021\n\tremain_hp\030\004 \001(\005\"1\n\tKillEvent\022" +
-      "\021\n\tkiller_id\030\001 \001(\005\022\021\n\tvictim_id\030\002 \001(\005\"\037\n" +
-      "\nRespawnReq\022\021\n\tplayer_id\030\001 \001(\005\"K\n\014Respaw" +
-      "nEvent\022\021\n\tplayer_id\030\001 \001(\005\022\r\n\005pos_x\030\002 \001(\002" +
-      "\022\r\n\005pos_y\030\003 \001(\002\022\n\n\002hp\030\004 \001(\005\"G\n\016ZoneClaim" +
-      "Event\022\021\n\tplayer_id\030\001 \001(\005\022\017\n\007zone_id\030\002 \001(" +
-      "\005\022\021\n\tbuff_type\030\003 \001(\005\"?\n\010SkillReq\022\021\n\tplay" +
-      "er_id\030\001 \001(\005\022\020\n\010skill_id\030\002 \001(\005\022\016\n\006facing\030" +
-      "\003 \001(\002\"z\n\nSkillEvent\022\021\n\tcaster_id\030\001 \001(\005\022\020" +
-      "\n\010skill_id\030\002 \001(\005\022\t\n\001x\030\003 \001(\002\022\t\n\001y\030\004 \001(\002\022\016" +
-      "\n\006radius\030\005 \001(\002\022\016\n\006damage\030\006 \001(\005\022\021\n\thit_co" +
-      "unt\030\007 \001(\005\"J\n\rCooldownEvent\022\021\n\tplayer_id\030" +
-      "\001 \001(\005\022\023\n\013attack_type\030\002 \001(\005\022\021\n\tremain_ms\030" +
-      "\003 \001(\005\"5\n\016ClassSelectReq\022\021\n\tplayer_id\030\001 \001" +
-      "(\005\022\020\n\010class_id\030\002 \001(\005\"G\n\020ClassSelectEvent" +
-      "\022\021\n\tplayer_id\030\001 \001(\005\022\020\n\010class_id\030\002 \001(\005\022\016\n" +
-      "\006max_hp\030\003 \001(\005B0\n\021com.game.protocolB\tGame" +
+      "ntH\000\022#\n\tcoin_sync\030\026 \001(\0132\016.game.CoinSyncH" +
+      "\000\022.\n\017coin_pick_event\030\027 \001(\0132\023.game.CoinPi" +
+      "ckEventH\000\0222\n\021match_state_event\030\030 \001(\0132\025.g" +
+      "ame.MatchStateEventH\000\0224\n\022match_result_ev" +
+      "ent\030\031 \001(\0132\026.game.MatchResultEventH\000\022)\n\014s" +
+      "treak_event\030\032 \001(\0132\021.game.StreakEventH\000B\006" +
+      "\n\004body\"#\n\014HeartBeatReq\022\023\n\013client_time\030\001 " +
+      "\001(\003\"8\n\014HeartBeatRsp\022\023\n\013client_time\030\001 \001(\003" +
+      "\022\023\n\013server_time\030\002 \001(\003\"-\n\010LoginReq\022\017\n\007acc" +
+      "ount\030\001 \001(\t\022\020\n\010password\030\002 \001(\t\"<\n\010LoginRsp" +
+      "\022\014\n\004code\030\001 \001(\005\022\017\n\007message\030\002 \001(\t\022\021\n\tplaye" +
+      "r_id\030\003 \001(\003\"W\n\nRoomPlayer\022\021\n\tplayer_id\030\001 " +
+      "\001(\003\022\023\n\013player_name\030\002 \001(\t\022\017\n\007is_host\030\003 \001(" +
+      "\010\022\020\n\010is_ready\030\004 \001(\010\"\"\n\rCreateRoomReq\022\021\n\t" +
+      "room_name\030\001 \001(\t\"Q\n\rCreateRoomRsp\022\014\n\004code" +
+      "\030\001 \001(\005\022\017\n\007message\030\002 \001(\t\022\017\n\007room_id\030\003 \001(\t" +
+      "\022\020\n\010owner_id\030\004 \001(\003\"\036\n\013JoinRoomReq\022\017\n\007roo" +
+      "m_id\030\001 \001(\t\"e\n\027RoomPlayerListBroadcast\022\017\n" +
+      "\007room_id\030\001 \001(\t\022\026\n\016host_player_id\030\002 \001(\003\022!" +
+      "\n\007players\030\003 \003(\0132\020.game.RoomPlayer\".\n\014Mov" +
+      "eInputReq\022\016\n\006move_x\030\001 \001(\005\022\016\n\006move_y\030\002 \001(" +
+      "\005\"\232\002\n\013PlayerState\022\021\n\tplayer_id\030\001 \001(\003\022\r\n\005" +
+      "pos_x\030\002 \001(\002\022\r\n\005pos_y\030\003 \001(\002\022\016\n\006facing\030\004 \001" +
+      "(\002\022\n\n\002hp\030\005 \001(\005\022\016\n\006max_hp\030\006 \001(\005\022\r\n\005alive\030" +
+      "\007 \001(\010\022\r\n\005score\030\010 \001(\005\022\022\n\nbuff_flags\030\t \001(\005" +
+      "\022\020\n\010class_id\030\n \001(\005\022\023\n\013total_score\030\013 \001(\005\022" +
+      "\022\n\ncoin_score\030\014 \001(\005\022\022\n\nkill_score\030\r \001(\005\022" +
+      "\r\n\005kills\030\016 \001(\005\022\016\n\006deaths\030\017 \001(\005\022\016\n\006streak" +
+      "\030\020 \001(\005\"Q\n\027PlayerPositionBroadcast\022!\n\006sta" +
+      "tes\030\001 \003(\0132\021.game.PlayerState\022\023\n\013server_t" +
+      "ime\030\002 \001(\003\"C\n\tAttackReq\022\021\n\tplayer_id\030\001 \001(" +
+      "\005\022\016\n\006facing\030\002 \001(\002\022\023\n\013attack_type\030\003 \001(\005\"X" +
+      "\n\013DamageEvent\022\021\n\ttarget_id\030\001 \001(\005\022\023\n\013atta" +
+      "cker_id\030\002 \001(\005\022\016\n\006damage\030\003 \001(\005\022\021\n\tremain_" +
+      "hp\030\004 \001(\005\"1\n\tKillEvent\022\021\n\tkiller_id\030\001 \001(\005" +
+      "\022\021\n\tvictim_id\030\002 \001(\005\"\037\n\nRespawnReq\022\021\n\tpla" +
+      "yer_id\030\001 \001(\005\"K\n\014RespawnEvent\022\021\n\tplayer_i" +
+      "d\030\001 \001(\005\022\r\n\005pos_x\030\002 \001(\002\022\r\n\005pos_y\030\003 \001(\002\022\n\n" +
+      "\002hp\030\004 \001(\005\"G\n\016ZoneClaimEvent\022\021\n\tplayer_id" +
+      "\030\001 \001(\005\022\017\n\007zone_id\030\002 \001(\005\022\021\n\tbuff_type\030\003 \001" +
+      "(\005\"?\n\010SkillReq\022\021\n\tplayer_id\030\001 \001(\005\022\020\n\010ski" +
+      "ll_id\030\002 \001(\005\022\016\n\006facing\030\003 \001(\002\"z\n\nSkillEven" +
+      "t\022\021\n\tcaster_id\030\001 \001(\005\022\020\n\010skill_id\030\002 \001(\005\022\t" +
+      "\n\001x\030\003 \001(\002\022\t\n\001y\030\004 \001(\002\022\016\n\006radius\030\005 \001(\002\022\016\n\006" +
+      "damage\030\006 \001(\005\022\021\n\thit_count\030\007 \001(\005\"J\n\rCoold" +
+      "ownEvent\022\021\n\tplayer_id\030\001 \001(\005\022\023\n\013attack_ty" +
+      "pe\030\002 \001(\005\022\021\n\tremain_ms\030\003 \001(\005\"5\n\016ClassSele" +
+      "ctReq\022\021\n\tplayer_id\030\001 \001(\005\022\020\n\010class_id\030\002 \001" +
+      "(\005\"G\n\020ClassSelectEvent\022\021\n\tplayer_id\030\001 \001(" +
+      "\005\022\020\n\010class_id\030\002 \001(\005\022\016\n\006max_hp\030\003 \001(\005\"E\n\004C" +
+      "oin\022\017\n\007coin_id\030\001 \001(\005\022\r\n\005pos_x\030\002 \001(\002\022\r\n\005p" +
+      "os_y\030\003 \001(\002\022\016\n\006active\030\004 \001(\010\"M\n\010CoinSync\022\031" +
+      "\n\005coins\030\001 \003(\0132\n.game.Coin\022\022\n\nrespawn_ms\030" +
+      "\002 \001(\005\022\022\n\npick_score\030\003 \001(\005\"z\n\rCoinPickEve" +
+      "nt\022\017\n\007coin_id\030\001 \001(\005\022\021\n\tplayer_id\030\002 \001(\003\022\022" +
+      "\n\ngain_score\030\003 \001(\005\022\r\n\005pos_x\030\004 \001(\002\022\r\n\005pos" +
+      "_y\030\005 \001(\002\022\023\n\013total_score\030\006 \001(\005\"H\n\017MatchSt" +
+      "ateEvent\022\r\n\005phase\030\001 \001(\005\022\021\n\tremain_ms\030\002 \001" +
+      "(\005\022\023\n\013round_index\030\003 \001(\005\"\307\001\n\nScoreEntry\022\021" +
+      "\n\tplayer_id\030\001 \001(\003\022\023\n\013player_name\030\002 \001(\t\022\023" +
+      "\n\013total_score\030\003 \001(\005\022\022\n\ncoin_score\030\004 \001(\005\022" +
+      "\022\n\nkill_score\030\005 \001(\005\022\r\n\005kills\030\006 \001(\005\022\016\n\006de" +
+      "aths\030\007 \001(\005\022\020\n\010class_id\030\010 \001(\005\022\023\n\013is_champ" +
+      "ion\030\t \001(\010\022\016\n\006is_bot\030\n \001(\010\"_\n\020MatchResult" +
+      "Event\022!\n\007entries\030\001 \003(\0132\020.game.ScoreEntry" +
+      "\022\023\n\013champion_id\030\002 \001(\003\022\023\n\013round_index\030\003 \001" +
+      "(\005\"Y\n\013StreakEvent\022\021\n\tplayer_id\030\001 \001(\003\022\016\n\006" +
+      "streak\030\002 \001(\005\022\022\n\nmultiplier\030\003 \001(\005\022\023\n\013bonu" +
+      "s_score\030\004 \001(\005B0\n\021com.game.protocolB\tGame" +
       "ProtoP\000\252\002\rGame.Protocolb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
@@ -24260,7 +33112,7 @@ public final class GameProto {
     internal_static_game_Packet_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_game_Packet_descriptor,
-        new java.lang.String[] { "HeartBeatReq", "HeartBeatRsp", "LoginReq", "LoginRsp", "CreateRoomReq", "CreateRoomRsp", "JoinRoomReq", "RoomPlayerListBroadcast", "MoveInputReq", "PlayerPositionBroadcast", "AttackReq", "DamageEvent", "KillEvent", "RespawnReq", "RespawnEvent", "ZoneClaimEvent", "SkillReq", "SkillEvent", "CooldownEvent", "ClassSelectReq", "ClassSelectEvent", "Body", });
+        new java.lang.String[] { "HeartBeatReq", "HeartBeatRsp", "LoginReq", "LoginRsp", "CreateRoomReq", "CreateRoomRsp", "JoinRoomReq", "RoomPlayerListBroadcast", "MoveInputReq", "PlayerPositionBroadcast", "AttackReq", "DamageEvent", "KillEvent", "RespawnReq", "RespawnEvent", "ZoneClaimEvent", "SkillReq", "SkillEvent", "CooldownEvent", "ClassSelectReq", "ClassSelectEvent", "CoinSync", "CoinPickEvent", "MatchStateEvent", "MatchResultEvent", "StreakEvent", "Body", });
     internal_static_game_HeartBeatReq_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_game_HeartBeatReq_fieldAccessorTable = new
@@ -24326,7 +33178,7 @@ public final class GameProto {
     internal_static_game_PlayerState_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_game_PlayerState_descriptor,
-        new java.lang.String[] { "PlayerId", "PosX", "PosY", "Facing", "Hp", "MaxHp", "Alive", "Score", "BuffFlags", "ClassId", });
+        new java.lang.String[] { "PlayerId", "PosX", "PosY", "Facing", "Hp", "MaxHp", "Alive", "Score", "BuffFlags", "ClassId", "TotalScore", "CoinScore", "KillScore", "Kills", "Deaths", "Streak", });
     internal_static_game_PlayerPositionBroadcast_descriptor =
       getDescriptor().getMessageTypes().get(12);
     internal_static_game_PlayerPositionBroadcast_fieldAccessorTable = new
@@ -24399,6 +33251,48 @@ public final class GameProto {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_game_ClassSelectEvent_descriptor,
         new java.lang.String[] { "PlayerId", "ClassId", "MaxHp", });
+    internal_static_game_Coin_descriptor =
+      getDescriptor().getMessageTypes().get(24);
+    internal_static_game_Coin_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_game_Coin_descriptor,
+        new java.lang.String[] { "CoinId", "PosX", "PosY", "Active", });
+    internal_static_game_CoinSync_descriptor =
+      getDescriptor().getMessageTypes().get(25);
+    internal_static_game_CoinSync_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_game_CoinSync_descriptor,
+        new java.lang.String[] { "Coins", "RespawnMs", "PickScore", });
+    internal_static_game_CoinPickEvent_descriptor =
+      getDescriptor().getMessageTypes().get(26);
+    internal_static_game_CoinPickEvent_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_game_CoinPickEvent_descriptor,
+        new java.lang.String[] { "CoinId", "PlayerId", "GainScore", "PosX", "PosY", "TotalScore", });
+    internal_static_game_MatchStateEvent_descriptor =
+      getDescriptor().getMessageTypes().get(27);
+    internal_static_game_MatchStateEvent_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_game_MatchStateEvent_descriptor,
+        new java.lang.String[] { "Phase", "RemainMs", "RoundIndex", });
+    internal_static_game_ScoreEntry_descriptor =
+      getDescriptor().getMessageTypes().get(28);
+    internal_static_game_ScoreEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_game_ScoreEntry_descriptor,
+        new java.lang.String[] { "PlayerId", "PlayerName", "TotalScore", "CoinScore", "KillScore", "Kills", "Deaths", "ClassId", "IsChampion", "IsBot", });
+    internal_static_game_MatchResultEvent_descriptor =
+      getDescriptor().getMessageTypes().get(29);
+    internal_static_game_MatchResultEvent_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_game_MatchResultEvent_descriptor,
+        new java.lang.String[] { "Entries", "ChampionId", "RoundIndex", });
+    internal_static_game_StreakEvent_descriptor =
+      getDescriptor().getMessageTypes().get(30);
+    internal_static_game_StreakEvent_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_game_StreakEvent_descriptor,
+        new java.lang.String[] { "PlayerId", "Streak", "Multiplier", "BonusScore", });
   }
 
   // @@protoc_insertion_point(outer_class_scope)

@@ -90,6 +90,12 @@ namespace Game.Battle
         public int LocalDeaths { get; private set; }
         public float SurviveSeconds { get; private set; }
         public bool ResultShown { get; private set; }
+        // 第 22 轮：暴露我方 playerId 与 20Hz PlayerState 里的计分数据，供 HUD 与 CoinField 展示
+        public long LocalPlayerId => localPlayerId;
+        public int LocalTotalScore { get; private set; }
+        public int LocalCoinScore { get; private set; }
+        public int LocalKillScore { get; private set; }
+        public int LocalStreak { get; private set; }
         /// <summary>战场表现层是否被冻结（结算卡片展示期间为 true）</summary>
         public bool Frozen => BattleFreeze.Frozen;
 
@@ -404,6 +410,11 @@ namespace Game.Battle
                 LocalAlive = st.Alive;
                 LocalScore = st.Score;
                 LocalBuffFlags = st.BuffFlags;
+                // 第 22 轮：同步计分赛数据（总积分/金币分/击杀分/连杀）
+                LocalTotalScore = st.TotalScore;
+                LocalCoinScore = st.CoinScore;
+                LocalKillScore = st.KillScore;
+                LocalStreak = st.Streak;
                 if (ClassId != st.ClassId)
                 {
                     ClassId = st.ClassId;

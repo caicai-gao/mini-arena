@@ -373,6 +373,12 @@ namespace Game.Net
                 case Packet.BodyOneofCase.SkillEvent:
                 case Packet.BodyOneofCase.CooldownEvent:
                 case Packet.BodyOneofCase.ClassSelectEvent:
+                // 第 22 轮：抢金币与 3 分钟计分赛业务消息，交由 CoinField / BattleHud 通过 OnPacket 处理
+                case Packet.BodyOneofCase.CoinSync:
+                case Packet.BodyOneofCase.CoinPickEvent:
+                case Packet.BodyOneofCase.MatchStateEvent:
+                case Packet.BodyOneofCase.MatchResultEvent:
+                case Packet.BodyOneofCase.StreakEvent:
                     break;
 
                 // 以下是客户端 -> 服务端的请求类型，正常情况下客户端不会收到，直接忽略
