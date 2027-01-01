@@ -1,6 +1,8 @@
 package com.game.server;
 
 import com.game.protocol.GameProto;
+import com.game.server.db.MatchRecordStore;
+import com.game.server.db.RecordHttpServer;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelInitializer;
@@ -27,6 +29,12 @@ public class GameServer {
     public static final int READ_IDLE_SECONDS = 15;         // 读空闲 15 秒判定掉线（客户端 5 秒发一次心跳）
 
     public static void main(String[] args) throws InterruptedException {
+        // 持久层必须先于 tick 起来：对局结束时直接用，避免第一局丢记录
+        MatchRecordStore store = MatchRecordStore.getInstance();
+        store.init();
+        RecordHttpServer recordHttp = new RecordHttpServer(store);
+        recordHttp.start(store.httpPort());
+
         // boss 负责接收连接，worker 负责处理连接上的读写事件
         EventLoopGroup bossGroup = new NioEventLoopGroup(1);
         EventLoopGroup workerGroup = new NioEventLoopGroup();
@@ -82,6 +90,8 @@ public class GameServer {
             serverChannel.closeFuture().sync();
         } finally {
             GameTickLoop.getInstance().stop();
+            recordHttp.stop();
+            store.shutdown();
             bossGroup.shutdownGracefully();
             workerGroup.shutdownGracefully();
         }

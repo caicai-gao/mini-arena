@@ -1,6 +1,7 @@
 package com.game.server;
 
 import com.game.protocol.GameProto;
+import com.game.server.db.MatchRecordStore;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -447,6 +448,15 @@ public final class ArenaWorld {
                         .setChampionId(championId)
                         .setRoundIndex(room.roundIndex))
                 .build());
+        // 本局结束即落库：entries 已经排好序、冠军也标过了，直接交给持久层异步写入，
+        // 队列化后不占 tick 时间（数据库再慢也只影响入库时机，不影响对局结算）
+        MatchRecordStore.getInstance().recordAsync(
+                room.getRoomId(),
+                room.roundIndex,
+                room.matchEndMs - Room.MATCH_DURATION_MS,
+                nowMs,
+                entries,
+                championId);
         System.out.println("[比赛] 房间 " + room.getRoomId() + " 第 " + room.roundIndex
                 + " 局结束，champion=" + championId + " 定格 15 秒");
     }
