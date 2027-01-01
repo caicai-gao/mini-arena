@@ -4,7 +4,7 @@
 
 个人独立开发。
 
-## 直接下载试玩（Windows，免安装、免装 JDK）
+## 直接下载试玩（Windows，免安装、免装 JDK、免装数据库）
 
 不想编译？到 **[Releases](https://github.com/caicai-gao/mini-arena/releases/latest)** 下这两个包：
 
@@ -12,8 +12,6 @@
 | --- | --- | --- |
 | `MiniArena-Server-v1.0.zip` | 38 MB | 服务端，自带精简 JRE 17，双击 `启动服务端.bat` 即可，**不需要装数据库** |
 | `MiniArena-Client-v1.0.zip` | 28 MB | 客户端，双击 `MiniArena.exe` 即可 |
-
-**下载试玩（Windows，免安装）**
 
 两个包解压后：
 1. 先双击服务端的 `启动服务端.bat`，看到 `游戏服务器已启动，监听端口 8888` 就别关
