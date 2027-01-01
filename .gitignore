@@ -71,3 +71,6 @@ README_*.md
 
 
 dist/
+
+# 本机操作笔记，不进仓库
+docs/Git使用指南.md
