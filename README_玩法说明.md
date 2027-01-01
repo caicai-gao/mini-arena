@@ -33,7 +33,7 @@
 
 | 包 | 大小 | 说明 |
 | --- | --- | --- |
-| `MiniArena-Server-v1.0.zip` | 20 MB | 服务端，自带精简 JRE 17，无需另装 Java |
+| `MiniArena-Server-v1.0.zip` | 38 MB | 服务端，自带精简 JRE 17 与本地数据库，无需另装 Java 或 MySQL |
 | `MiniArena-Client-v1.0.zip` | 28 MB | 客户端，双击即可运行 |
 
 启动步骤：
@@ -160,6 +160,26 @@ mvn dependency:copy-dependencies -DoutputDirectory=target/lib -DincludeScope=run
 | --- | --- |
 | 再来一局 | 解除定格并立刻开始新的一局，积分清零、金币刷新 |
 | 返回主菜单 | 退出当前对局，返回大厅 |
+
+### 4.6 赛后查历史战绩
+
+每一局结束，服务端会把这一局的名次、总分、金币分、击杀分、击杀/死亡数记下来。打完对局后，浏览器打开：
+
+```
+http://127.0.0.1:8081
+```
+
+会看到本机记录的全部历史对局，按下局顺序倒序排列。只想看某个账号的战绩，可以访问：
+
+```
+http://127.0.0.1:8081/records?player=你的账号&limit=10
+```
+
+几点说明：
+
+- 服务端要保持运行，关掉后网页打不开（战绩不会丢）
+- 战绩存在服务端目录下的 `data/mini_arena.db` 里，一个文件，拷走就是全部数据
+- 换一台电脑玩，看到的是那台电脑自己记的战绩，不会同步
 
 ---
 
@@ -301,6 +321,9 @@ mvn dependency:copy-dependencies -DoutputDirectory=target/lib -DincludeScope=run
 **Q：窗口没有响应、画面停住？**
 结算阶段会定格 15 秒，属于正常表现，点击「再来一局」可立即继续。
 
+**Q：战绩网页 `127.0.0.1:8081` 打不开？**
+先确认服务端窗口仍在运行；端口被占用时可在 `db.properties` 里把 `db.http.port` 改成别的值（改成 `0` 表示关闭该网页）。若这一局没打完就退出，不会产生战绩记录。
+
 ---
 
 ## 十一、版本
@@ -311,6 +334,7 @@ mvn dependency:copy-dependencies -DoutputDirectory=target/lib -DincludeScope=run
 - 4 个职业、轻击 / 重击 / 突进 / 技能四种战斗手段
 - 3 处占点 Buff、每房 2 个 AI 训练机
 - 1~4 人联机，服务端权威计算，断线清理与重复登录保护
+- 对局战绩落库（本地 SQLite，可切 MySQL），内置网页查询历史战绩
 
 **设计取舍**
 
